@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; font-family: "Inter", sans-serif; color: #fff4e0; }
+    .clip { position: absolute; inset: 0; }
+    .in { position: absolute; }
+    .full { position: absolute; inset: 0; }
+    .full img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shade { background: linear-gradient(180deg, rgba(29,20,14,0.15) 0%, rgba(29,20,14,0.55) 55%, rgba(29,20,14,0.92) 100%); }
+    .kicker { font-weight: 700; font-size: 28px; letter-spacing: 0.22em; text-transform: uppercase; color: #d9822b; }
+    .title { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 118px; line-height: 1.02; letter-spacing: -0.02em; color: #fff4e0; }
+    .h2 { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 84px; line-height: 1.05; color: #fff4e0; }
+    .lead { font-size: 34px; line-height: 1.35; color: rgba(255,244,224,0.78); }
+    .bullet { display: flex; align-items: center; font-size: 44px; font-weight: 600; color: #fff4e0; padding: 22px 34px; border-radius: 18px; background: rgba(255,244,224,0.08); border-left: 8px solid #d9822b; width: 1100px; }
+  </style>
+  <div data-hf-id="hf-3pu3" id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-61jd" id="s1-bg" class="clip" data-start="0" data-duration="25" data-track-index="0">
+      <div data-hf-id="hf-528n" class="full"><img data-hf-id="hf-rull" id="s1-img" src="assets/img/bakery_bg.jpg" alt="" /></div>
+      <div data-hf-id="hf-nrx8" class="full shade"></div>
+    </div>
+    <div data-hf-id="hf-jp7f" id="s1-title" class="clip" data-start="0.4" data-duration="9" data-track-index="1">
+      <div data-hf-id="hf-5qz5" class="in" style="left:120px; top:300px; width:1680px;">
+        <div data-hf-id="hf-9p3s" class="kicker">Proyecto académico · Ingeniería de Software</div>
+        <div data-hf-id="hf-fqtc" class="title" style="margin-top:26px;">Panadería<br data-hf-id="hf-x5px"/>El Dorado</div>
+        <div data-hf-id="hf-jcle" class="lead" style="margin-top:34px;">Sistema de Inventario</div>
+      </div>
+    </div>
+    <div data-hf-id="hf-pxtv" id="s1-problems" class="clip" data-start="9.2" data-duration="15.8" data-track-index="1">
+      <div data-hf-id="hf-8qwx" class="in" style="left:120px; top:250px; width:1000px;">
+        <div data-hf-id="hf-jmb0" class="kicker">El problema</div>
+        <div data-hf-id="hf-y145" class="h2" style="margin-top:20px; margin-bottom:46px;">Operación dispersa</div>
+        <div data-hf-id="hf-7p8b" class="bullet p1" style="margin-bottom:24px;">Control de inventario manual o disperso</div>
+        <div data-hf-id="hf-g7s8" class="bullet p2" style="margin-bottom:24px;">Trazabilidad de la información difícil de mantener</div>
+        <div data-hf-id="hf-txlm" class="bullet p3">Seguimiento de encargos pendientes</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const fadeIn = (sel, t, d = 0.7, y = 26) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const fadeOut = (sel, t, d = 0.5) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    tl.fromTo("#s1-img", { scale: 1.05 }, { scale: 1, duration: 25, ease: "none" }, 0);
+    fadeIn("#s1-title .in", 0.4, 1.0);
+    fadeOut("#s1-title .in", 8.2, 0.7);
+    fadeIn("#s1-problems .kicker", 0.2, 0.6);
+    fadeIn("#s1-problems .h2", 0.5, 0.7);
+    fadeIn("#s1-problems .p1", 1.2, 0.6, 30);
+    fadeIn("#s1-problems .p2", 4.0, 0.6, 30);
+    fadeIn("#s1-problems .p3", 6.8, 0.6, 30);
+    fadeOut("#s1-problems .in", 14.6, 0.8);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

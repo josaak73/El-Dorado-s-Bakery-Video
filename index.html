@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!--
+      Video v3 con locución (2:42, 162.113 s; recortes de silencio para no pasar de 3 min). Escenas en compositions/:
+      A  0–14     panadería concurrida (ilustración animada)
+      B  14–25    complejidad: registros dispersos que se conectan
+      C  25–39    transformación: rejilla, módulos y revelado del panel
+      D  39–51    tecnologías: arquitectura en profundidad
+      D2 51–68.2    ingeniería: capas de una venta y matriz de requisitos
+      E  68.2–156.3 demostración real: acceso, panel, estadísticas, ventas, órdenes, productos, POS en vivo
+      F  156.3–171.2 cierre con logo
+      Versiones anteriores: versiones/v1/ y versiones/v2/.
+    -->
+    <div data-hf-id="hf-611f" id="root" data-composition-id="main" data-start="0" data-duration="162.113" data-width="1920" data-height="1080">
+      
+      
+      <div data-hf-id="hf-lfsl" id="a" data-composition-id="a" data-composition-src="compositions/a-concurrida.html" data-start="0" data-duration="12.554542" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-wzav" id="b" data-composition-id="b" data-composition-src="compositions/b-complejidad.html" data-start="12.555" data-duration="13.305563" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-5i46" id="c" data-composition-id="c" data-composition-src="compositions/c-transformacion.html" data-start="25.86" data-duration="13.402771" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-xgjh" id="d" data-composition-id="d" data-composition-src="compositions/d-tecnologias.html" data-start="39.263" data-duration="14.532625" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-cb1o" id="d2" data-composition-id="d2" data-composition-src="compositions/d2-ingenieria.html" data-start="53.796" data-duration="16.512104" data-track-index="5" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-t85d" id="e" data-composition-id="e" data-composition-src="compositions/e-demo.html" data-start="70.308" data-duration="80.178" data-track-index="6" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-yww4" id="f" data-composition-id="f" data-composition-src="compositions/f-cierre.html" data-start="150.486" data-duration="11.627" data-track-index="7" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+
+      <!-- Locución (audios/limpios): cada toma empieza donde su escena la necesita -->
+      <audio id="voz-01" src="audios/pro/rec/01.wav" data-start="0.35" data-duration="11.855" data-track-index="20" data-volume="1"></audio>
+      <audio id="voz-02" src="audios/pro/rec/02.wav" data-start="12.905" data-duration="12.606" data-track-index="21" data-volume="1"></audio>
+      <audio id="voz-03" src="audios/pro/rec/03.wav" data-start="26.21" data-duration="12.703" data-track-index="22" data-volume="1"></audio>
+      <audio id="voz-04" src="audios/pro/rec/04.wav" data-start="39.613" data-duration="13.833" data-track-index="23" data-volume="1"></audio>
+      <audio id="voz-05a" src="audios/pro/rec/05a.wav" data-start="54.146" data-duration="5.766" data-track-index="24" data-volume="1"></audio>
+      <audio id="voz-05b" src="audios/pro/rec/05b.wav" data-start="60.396" data-duration="9.562" data-track-index="25" data-volume="1"></audio>
+      <audio id="voz-06" src="audios/pro/rec/06.wav" data-start="70.658" data-duration="7.959" data-track-index="26" data-volume="1"></audio>
+      <audio id="voz-07" src="audios/pro/rec/07.wav" data-start="79.317" data-duration="8.74" data-track-index="27" data-volume="1"></audio>
+      <audio id="voz-08" src="audios/pro/rec/08.wav" data-start="88.757" data-duration="10.44" data-track-index="28" data-volume="1"></audio>
+      <audio id="voz-09" src="audios/pro/rec/09.wav" data-start="99.897" data-duration="10.861" data-track-index="29" data-volume="1"></audio>
+      <audio id="voz-10" src="audios/pro/rec/10.wav" data-start="111.458" data-duration="6.595" data-track-index="30" data-volume="1"></audio>
+      <audio id="voz-11" src="audios/pro/rec/11.wav" data-start="118.753" data-duration="5.731" data-track-index="31" data-volume="1"></audio>
+      <audio id="voz-12a" src="audios/pro/rec/12a.wav" data-start="125.184" data-duration="7.876" data-track-index="32" data-volume="1"></audio>
+      <audio id="voz-12b" src="audios/pro/rec/12b.wav" data-start="133.762" data-duration="5.076" data-track-index="33" data-volume="1"></audio>
+      <audio id="voz-12c" src="audios/pro/rec/12c.wav" data-start="142.131" data-duration="6.2" data-track-index="34" data-volume="1"></audio>
+      <audio id="voz-13" src="audios/pro/rec/13.wav" data-start="150.836" data-duration="10.777" data-track-index="35" data-volume="1"></audio>
+      <!-- Soundtrack "Groove" (Ehrling), con ducking contra la voz: tools/build-music.py -->
+      <audio id="musica" src="audios/musica-ducking.wav" data-start="0" data-duration="162.113" data-track-index="19" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

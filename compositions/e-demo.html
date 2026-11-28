@@ -1,0 +1,253 @@
+<template>
+  <style>
+    #root { --night:#0B1F2A; --cream:#FFF3DF; --coral:#F26B3A; --gold:#F5B642; --aqua:#2EC4B6; --violet:#7A4FD6; --sky:#8EC9D6; --lime:#D6F26B;
+      position:absolute; inset:0; overflow:hidden; background:#0B1F2A; font-family:"Inter",sans-serif; color:var(--cream); }
+    #e-ground { position:absolute; inset:0; background:#0B1F2A; overflow:hidden; }
+    #e-dots { position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.22) 2.2px, transparent 2.4px); background-size:44px 44px; opacity:0.55; }
+    .e-blob { position:absolute; border-radius:50%; }
+    #e-b1 { left:1180px; top:-380px; width:1100px; height:1100px; background:rgba(255,255,255,0.13); }
+    #e-b2 { left:-420px; top:560px; width:900px; height:900px; background:rgba(11,31,42,0.14); }
+    #e-b3 { left:1500px; top:760px; width:560px; height:560px; border:34px solid rgba(255,255,255,0.18); }
+    #e-cam { position:absolute; inset:0; }
+    .frame { position:absolute; left:0; top:0; border-radius:26px; overflow:hidden; background:var(--cream); box-shadow:0 50px 90px rgba(11,31,42,0.45), 0 12px 24px rgba(11,31,42,0.3); transform-origin:0 0; }
+    #e-fw { left:192px; top:80px; width:1536px; height:900px; }
+    #e-fp { left:352px; top:100px; width:1215px; height:837px; opacity:0; }
+    .scaler { position:absolute; left:0; top:0; transform-origin:0 0; }
+    #e-fw .scaler { width:1920px; height:1125px; transform:scale(0.8); }
+    #e-fp .scaler { width:1350px; height:930px; transform:scale(0.9); }
+    .bar { position:absolute; left:0; top:0; right:0; background:#F6EBD8; display:flex; align-items:center; gap:14px; padding:0 22px; box-sizing:border-box; }
+    #e-fw .bar { height:45px; } #e-fp .bar { height:40px; background:#16303C; color:var(--cream); }
+    .dot { width:15px; height:15px; border-radius:50%; } .d1 { background:#F26B3A; } .d2 { background:#F5B642; } .d3 { background:#2EC4B6; }
+    .url { margin-left:20px; flex:0 0 auto; padding:5px 20px; border-radius:20px; background:rgba(11,31,42,0.08); font-size:20px; font-weight:500; color:#3A4B57; }
+    #e-fp .url { background:rgba(255,255,255,0.1); color:var(--cream); }
+    .screen { position:absolute; left:0; overflow:hidden; background:#fff; }
+    #e-fw .screen { top:45px; width:1920px; height:1080px; } #e-fp .screen { top:40px; width:1350px; height:890px; background:#D5822D; }
+    .seg { position:absolute; left:0; top:0; width:100%; height:100%; }
+    .seg video { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:fill; }
+    #e-zoom { position:absolute; left:0; top:0; width:1920px; height:1080px; background:#009865; opacity:0; }
+    #e-pcur { position:absolute; left:0; top:0; z-index:20; opacity:0; filter:drop-shadow(0 5px 9px rgba(11,31,42,0.45)); }
+    #e-ui { position:absolute; inset:0; pointer-events:none; }
+    .chip { position:absolute; left:192px; top:24px; height:44px; padding:0 22px 0 18px; border-radius:22px; background:rgba(11,31,42,0.9); color:var(--cream); font-family:"Outfit",sans-serif; font-weight:700; font-size:24px; letter-spacing:0.08em; text-transform:uppercase; display:flex; align-items:center; gap:12px; opacity:0; }
+    .chip i { width:14px; height:14px; border-radius:50%; display:block; }
+    .cap { position:absolute; left:192px; top:994px; font-family:"Outfit",sans-serif; font-weight:700; font-size:33px; letter-spacing:-0.005em; opacity:0; white-space:nowrap; background:rgba(11,31,42,0.92); color:var(--cream); padding:11px 30px 13px; border-radius:30px; box-shadow:0 10px 24px rgba(11,31,42,0.35); }
+    .cap.pos, .chip.pos { left:352px; }
+    .cap.pos { top:953px; }
+    .cap .w { display:inline-block; }
+    #e-note { position:absolute; right:60px; top:34px; font-size:20px; font-weight:600; letter-spacing:0.04em; opacity:0; color:var(--night); background:rgba(255,243,223,0.92); padding:8px 18px; border-radius:20px; }
+    #e-dip { position:absolute; inset:0; background:#0B1F2A; opacity:0; pointer-events:none; z-index:30; }
+  </style>
+  <div id="root" data-composition-id="e" data-width="1920" data-height="1080">
+    <div id="e-world" style="position:absolute; inset:0;">
+      <div id="e-ground"><div id="e-dots"></div><div class="e-blob" id="e-b1"></div><div class="e-blob" id="e-b2"></div><div class="e-blob" id="e-b3"></div></div>
+      <div id="e-cam" data-layout-allow-overflow>
+        <div class="frame" id="e-fw" data-layout-allow-overflow><div class="scaler">
+          <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="url">panaderia-el-dorado.netlify.app</span></div>
+          <div class="screen">
+            <div class="seg" id="e-sg-w1"><video id="e-v-w1" class="clip" src="assets/videos/seg/w1.mp4" data-start="0" data-duration="9.666" data-media-start="0" data-playback-rate="0.7448897101281903" muted playsinline></video></div>
+            <div class="seg" id="e-sg-w2"><video id="e-v-w2" class="clip" src="assets/videos/seg/w2.mp4" data-start="8.659" data-duration="10.261" data-media-start="0" data-playback-rate="1.1694915254237286" muted playsinline></video></div>
+            <div class="seg" id="e-sg-w3a"><video id="e-v-w3a" class="clip" src="assets/videos/seg/w3a.mp4" data-start="18.099" data-duration="2.883" data-media-start="0" data-playback-rate="1.1445242369838418" muted playsinline></video></div>
+            <div class="seg" id="e-sg-w3b"><video id="e-v-w3b" class="clip" src="assets/videos/seg/w3b.mp4" data-start="20.982" data-duration="5.854" data-media-start="0" data-playback-rate="1.1445242369838418" muted playsinline></video></div>
+            <div class="seg" id="e-sg-w3c"><video id="e-v-w3c" class="clip" src="assets/videos/seg/w3c.mp4" data-start="26.836" data-duration="3.32" data-media-start="0" data-playback-rate="1.1445242369838418" muted playsinline></video></div>
+            <div class="seg" id="e-sg-w4a"><video id="e-v-w4a" class="clip" src="assets/videos/seg/w4a.mp4" data-start="29.239" data-duration="4.374" data-media-start="0" data-playback-rate="1.1201453161491226" muted playsinline></video></div>
+            <div class="seg" id="e-sg-w4b"><video id="e-v-w4b" class="clip" src="assets/videos/seg/w4b.mp4" data-start="33.613" data-duration="7.491" data-media-start="0" data-playback-rate="1.288167113571491" muted playsinline></video></div>
+            <div class="seg" id="e-sg-w5a"><video id="e-v-w5a" class="clip" src="assets/videos/seg/w5a.mp4" data-start="40.8" data-duration="5.131" data-media-start="0" data-playback-rate="1.1692940370116516" muted playsinline></video></div>
+            <div class="seg" id="e-sg-w5b"><video id="e-v-w5b" class="clip" src="assets/videos/seg/w5b.mp4" data-start="45.931" data-duration="2.566" data-media-start="0" data-playback-rate="1.1692940370116516" muted playsinline></video></div>
+            <div class="seg" id="e-sg-w6"><video id="e-v-w6" class="clip" src="assets/videos/seg/w6.mp4" data-start="48.095" data-duration="7.208" data-media-start="0" data-playback-rate="1.0682631006064365" muted playsinline></video></div>
+          </div>
+        </div></div>
+        <div class="frame" id="e-fp" data-layout-allow-overflow><div class="scaler">
+          <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="url">Orion POS · aplicación de escritorio</span></div>
+          <div class="screen">
+            <div class="seg" id="e-sg-p1"><video id="e-v-p1" class="clip" src="assets/videos/seg/p1.mp4" data-start="54.526" data-duration="8.578" data-media-start="0" data-playback-rate="1.667" muted playsinline></video></div>
+            <div class="seg" id="e-sg-p2"><video id="e-v-p2" class="clip" src="assets/videos/seg/p2.mp4" data-start="63.104" data-duration="8.368" data-media-start="0" data-playback-rate="1.9" muted playsinline></video></div>
+            <div class="seg" id="e-sg-p3"><video id="e-v-p3" class="clip" src="assets/videos/seg/p3.mp4" data-start="71.473" data-duration="8.611" data-media-start="0" data-playback-rate="1.8" muted playsinline></video></div>
+            <div id="e-pcur"><svg width="40" height="48" viewBox="0 0 34 42"><path d="M2 2 L2 34 L8.5 27.5 L12.5 38.5 L17 36.5 L13.5 26 L21.5 26 Z" fill="#FFF6E9" stroke="#0B1F2A" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div></div>
+        <div id="e-zoom"></div>
+      </div>
+      <div id="e-ui">
+        <div class="chip " id="e-chip-login" data-layout-allow-overlap><i style="background:#F26B3A"></i>01 · Acceso</div>
+        <div class="cap " id="e-cap-login" data-layout-allow-overlap><span class="w">Inicio</span> <span class="w">de</span> <span class="w">sesión</span> <span class="w">con</span> <span class="w">usuario</span> <span class="w">y</span> <span class="w">contraseña</span></div>
+        <div class="chip " id="e-chip-panel" data-layout-allow-overlap><i style="background:#2EC4B6"></i>02 · Panel</div>
+        <div class="cap " id="e-cap-panel" data-layout-allow-overlap><span class="w">Resumen</span> <span class="w">operativo:</span> <span class="w">ventas</span> <span class="w">del</span> <span class="w">día,</span> <span class="w">órdenes</span> <span class="w">y</span> <span class="w">bajo</span> <span class="w">stock</span></div>
+        <div class="chip " id="e-chip-stats" data-layout-allow-overlap><i style="background:#7A4FD6"></i>03 · Estadísticas</div>
+        <div class="cap " id="e-cap-stats" data-layout-allow-overlap><span class="w">Ventas</span> <span class="w">y</span> <span class="w">mermas</span> <span class="w">por</span> <span class="w">rango</span> <span class="w">de</span> <span class="w">fechas</span></div>
+        <div class="chip " id="e-chip-ventas" data-layout-allow-overlap><i style="background:#F5B642"></i>04 · Ventas</div>
+        <div class="cap " id="e-cap-ventas" data-layout-allow-overlap><span class="w">Historial</span> <span class="w">por</span> <span class="w">fecha</span> <span class="w">y</span> <span class="w">detalle</span> <span class="w">de</span> <span class="w">cada</span> <span class="w">venta</span></div>
+        <div class="chip " id="e-chip-ordenes" data-layout-allow-overlap><i style="background:#8EC9D6"></i>05 · Órdenes</div>
+        <div class="cap " id="e-cap-ordenes" data-layout-allow-overlap><span class="w">Encargos</span> <span class="w">con</span> <span class="w">estado</span> <span class="w">y</span> <span class="w">detalle</span></div>
+        <div class="chip " id="e-chip-prod" data-layout-allow-overlap><i style="background:#D6F26B"></i>06 · Productos</div>
+        <div class="cap " id="e-cap-prod" data-layout-allow-overlap><span class="w">Catálogo</span> <span class="w">con</span> <span class="w">stock</span> <span class="w">y</span> <span class="w">precio,</span> <span class="w">con</span> <span class="w">búsqueda</span></div>
+        <div class="chip pos" id="e-chip-pos1" data-layout-allow-overlap><i style="background:#F5B642"></i>07 · Punto de venta</div>
+        <div class="cap pos" id="e-cap-pos1" data-layout-allow-overlap><span class="w">Aplicación</span> <span class="w">de</span> <span class="w">escritorio:</span> <span class="w">acceso</span> <span class="w">con</span> <span class="w">usuario</span> <span class="w">y</span> <span class="w">PIN</span></div>
+        <div class="chip pos" id="e-chip-pos2" data-layout-allow-overlap><i style="background:#F5B642"></i>07 · Punto de venta</div>
+        <div class="cap pos" id="e-cap-pos2" data-layout-allow-overlap><span class="w">Catálogo</span> <span class="w">táctil</span> <span class="w">con</span> <span class="w">categorías</span> <span class="w">y</span> <span class="w">stock</span></div>
+        <div class="chip pos" id="e-chip-pos3" data-layout-allow-overlap><i style="background:#F5B642"></i>07 · Punto de venta</div>
+        <div class="cap pos" id="e-cap-pos3" data-layout-allow-overlap><span class="w">Historial</span> <span class="w">de</span> <span class="w">ventas</span> <span class="w">del</span> <span class="w">día,</span> <span class="w">sincronizadas</span></div>
+        <div id="e-note-w" class="chip" data-layout-allow-overlap style="left:auto; right:192px; background:rgba(255,243,223,0.94); color:#0B1F2A; font-size:19px; letter-spacing:0.04em; text-transform:none; font-family:'Inter',sans-serif; font-weight:600">Grabación real del sistema desplegado · datos de prueba</div>
+        <div id="e-note-p" class="chip" data-layout-allow-overlap style="left:auto; right:352px; background:rgba(255,243,223,0.94); color:#0B1F2A; font-size:19px; letter-spacing:0.04em; text-transform:none; font-family:'Inter',sans-serif; font-weight:600">Grabación real de la aplicación de escritorio</div>
+      </div>
+      <div id="e-dip"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const ST = { x: 0, y: 0, z: 1 };            // camera state
+    tl.set("#e-cam", { transformOrigin: "960px 540px" }, 0);
+    const camTo = (t, x, y, z, d, ease) => { tl.fromTo("#e-cam", { x: ST.x, y: ST.y, scale: ST.z }, { x, y, scale: z, duration: d, ease: ease || "power2.inOut", immediateRender: false }, t); ST.x = x; ST.y = y; ST.z = z; };
+    const MOVES = [{"t":0.47,"d":1.745,"type":"web","vx":960,"vy":740,"z":1.5,"T":[960,540]},{"t":6.914,"d":1.275,"type":"web","vx":960,"vy":806,"z":2,"T":[960,540]},{"t":9.129,"d":1.069,"type":"web","vx":800,"vy":330,"z":1.5,"T":[960,540]},{"t":11.267,"d":0.941,"type":"web","vx":760,"vy":440,"z":1.5,"T":[960,540]},{"t":13.02,"d":1.026,"type":"web","vx":560,"vy":740,"z":1.45,"T":[960,540]},{"t":15.2,"d":1.026,"type":"web","vx":1330,"vy":330,"z":1.4,"T":[960,540]},{"t":17.167,"d":0.855,"type":"web","vx":220,"vy":240,"z":1.35,"T":[740,540]},{"t":18.186,"d":0.874,"type":"web","vx":587,"vy":283,"z":1.5,"T":[960,540]},{"t":21.113,"d":0.961,"type":"web","vx":640,"vy":340,"z":1.5,"T":[960,540]},{"t":23.254,"d":1.048,"type":"web","vx":700,"vy":610,"z":1.4,"T":[960,540]},{"t":25.569,"d":0.83,"type":"web","vx":560,"vy":500,"z":1.5,"T":[960,540]},{"t":26.967,"d":1.048,"type":"web","vx":900,"vy":620,"z":1.2,"T":[960,540]},{"t":28.278,"d":0.874,"type":"web","vx":230,"vy":320,"z":1.4,"T":[740,540]},{"t":29.284,"d":0.893,"type":"web","vx":953,"vy":343,"z":1.55,"T":[960,540]},{"t":31.292,"d":1.339,"type":"web","vx":1000,"vy":560,"z":1.2,"T":[960,540]},{"t":33.652,"d":0.776,"type":"web","vx":1250,"vy":580,"z":1.45,"T":[960,540]},{"t":34.778,"d":0.776,"type":"web","vx":960,"vy":520,"z":1.45,"T":[960,540]},{"t":38.038,"d":0.699,"type":"web","vx":1250,"vy":160,"z":1.55,"T":[960,540]},{"t":39.63,"d":0.699,"type":"web","vx":230,"vy":360,"z":1.4,"T":[740,540]},{"t":40.843,"d":0.855,"type":"web","vx":800,"vy":420,"z":1.5,"T":[960,540]},{"t":42.425,"d":0.855,"type":"web","vx":960,"vy":520,"z":1.4,"T":[960,540]},{"t":45.974,"d":0.599,"type":"web","vx":1250,"vy":260,"z":1.55,"T":[960,540]},{"t":47,"d":0.812,"type":"web","vx":230,"vy":250,"z":1.4,"T":[740,540]},{"t":48.142,"d":0.936,"type":"web","vx":1100,"vy":320,"z":1.55,"T":[960,540]},{"t":50.622,"d":1.123,"type":"web","vx":960,"vy":620,"z":1.15,"T":[960,540]},{"t":54.766,"d":0.6,"type":"pos","vx":675,"vy":450,"z":1.5,"T":[960,540]},{"t":55.216,"d":0.42,"type":"pos","vx":675,"vy":450,"z":1.15,"T":[960,540]},{"t":57.825,"d":0.6,"type":"pos","vx":675,"vy":450,"z":1.55,"T":[960,540]},{"t":58.905,"d":0.6,"type":"pos","vx":560,"vy":450,"z":1.35,"T":[960,540]},{"t":63.315,"d":0.316,"type":"pos","vx":675,"vy":450,"z":1,"T":[960,540]},{"t":64.315,"d":0.526,"type":"pos","vx":300,"vy":120,"z":1.55,"T":[740,540]},{"t":66.631,"d":0.526,"type":"pos","vx":560,"vy":430,"z":1.3,"T":[960,540]},{"t":69.894,"d":0.526,"type":"pos","vx":200,"vy":440,"z":1.55,"T":[740,540]},{"t":71.5,"d":0.389,"type":"pos","vx":130,"vy":300,"z":1.5,"T":[740,540]},{"t":73.695,"d":0.667,"type":"pos","vx":600,"vy":300,"z":1.15,"T":[960,540]},{"t":75.084,"d":0.556,"type":"pos","vx":520,"vy":230,"z":1.4,"T":[960,540]},{"t":76.695,"d":0.556,"type":"pos","vx":1150,"vy":330,"z":1.5,"T":[960,540]},{"t":79.528,"d":0.667,"type":"pos","vx":700,"vy":420,"z":1.1,"T":[960,540]}];
+    const WEB = (vx, vy) => [192 + vx * 0.8, 80 + (45 + vy) * 0.8];
+    const POS = (px, py) => [352 + px * 0.9, 100 + (40 + py) * 0.9];
+    let lastEnd = 0;
+    MOVES.forEach(m => {
+      const [X, Y] = (m.type === "web" ? WEB : POS)(m.vx, m.vy);
+      const x = m.T[0] - (960 + (X - 960) * m.z), y = m.T[1] - (540 + (Y - 540) * m.z);
+      const t = Math.max(m.t, lastEnd + 0.02);
+      camTo(t, x, y, m.z, m.d);
+      lastEnd = t + m.d;
+    });
+
+    // ---- ground colour floods ----
+    tl.fromTo("#e-ground", { backgroundColor: "#0B1F2A" }, { backgroundColor: "#F26B3A", duration: 0.7, ease: "power2.inOut" }, 0.05);
+    tl.fromTo("#e-ground", { backgroundColor: "#F26B3A" }, { backgroundColor: "#2EC4B6", duration: 0.6, ease: "power2.inOut", immediateRender: false }, 8.173);
+    tl.fromTo("#e-ground", { backgroundColor: "#2EC4B6" }, { backgroundColor: "#7A4FD6", duration: 0.45, ease: "power2.inOut", immediateRender: false }, 18.061);
+    tl.fromTo("#e-ground", { backgroundColor: "#7A4FD6" }, { backgroundColor: "#F5B642", duration: 0.6, ease: "power2.inOut", immediateRender: false }, 29.239);
+    tl.fromTo("#e-ground", { backgroundColor: "#F5B642" }, { backgroundColor: "#8EC9D6", duration: 0.55, ease: "power2.inOut", immediateRender: false }, 40.451);
+    tl.fromTo("#e-ground", { backgroundColor: "#8EC9D6" }, { backgroundColor: "#D6F26B", duration: 0.5, ease: "power2.inOut", immediateRender: false }, 47.93);
+    tl.fromTo("#e-ground", { backgroundColor: "#D6F26B" }, { backgroundColor: "#0B1F2A", duration: 0.7, ease: "power2.inOut", immediateRender: false }, 54.117);
+    // decorative shapes drift slowly and jump a little at every flood (energy without noise)
+    tl.fromTo("#e-b1", { x: 0, y: 0 }, { x: -140, y: 90, duration: 80.128, ease: "none" }, 0);
+    tl.fromTo("#e-b2", { x: 0, y: 0 }, { x: 160, y: -70, duration: 80.128, ease: "none" }, 0);
+    tl.fromTo("#e-b3", { rotation: 0 }, { rotation: 90, duration: 80.128, ease: "none", transformOrigin: "50% 50%" }, 0);
+    tl.fromTo("#e-b1", { scale: 1 }, { scale: 1.12, duration: 0.6, ease: "power2.inOut", yoyo: true, repeat: 1, immediateRender: false, transformOrigin: "50% 50%" }, 8.173);
+    tl.fromTo("#e-b2", { scale: 1 }, { scale: 1.2200000000000002, duration: 0.45, ease: "power2.inOut", yoyo: true, repeat: 1, immediateRender: false, transformOrigin: "50% 50%" }, 18.061);
+    tl.fromTo("#e-b3", { scale: 1 }, { scale: 1.12, duration: 0.6, ease: "power2.inOut", yoyo: true, repeat: 1, immediateRender: false, transformOrigin: "50% 50%" }, 29.239);
+    tl.fromTo("#e-b1", { scale: 1 }, { scale: 1.2200000000000002, duration: 0.55, ease: "power2.inOut", yoyo: true, repeat: 1, immediateRender: false, transformOrigin: "50% 50%" }, 40.451);
+    tl.fromTo("#e-b2", { scale: 1 }, { scale: 1.12, duration: 0.5, ease: "power2.inOut", yoyo: true, repeat: 1, immediateRender: false, transformOrigin: "50% 50%" }, 47.93);
+    tl.fromTo("#e-b3", { scale: 1 }, { scale: 1.2200000000000002, duration: 0.7, ease: "power2.inOut", yoyo: true, repeat: 1, immediateRender: false, transformOrigin: "50% 50%" }, 54.117);
+
+    // ---- opening: the frame rises into place ----
+    tl.fromTo("#e-fw", { y: 160, opacity: 0, scale: 0.94, rotation: 2.5 }, { y: 0, opacity: 1, scale: 1, rotation: 0, duration: 1.0, ease: "power3.out" }, 0.1);
+
+    // ---- T1 login -> panel: the camera lands on the button, the button's green becomes the next frame ----
+    { const b = {"x":769,"y":798,"w":382,"h":36}; const [L, T] = WEB(b.x, b.y); const R = 1920 - (L + b.w * 0.8), B = 1080 - (T + b.h * 0.8);
+      const tc = 8.173;
+      tl.fromTo("#e-zoom", { opacity: 1, clipPath: "inset(" + T + "px " + R + "px " + B + "px " + L + "px round 6px)" }, { opacity: 1, clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.55, ease: "power3.in", immediateRender: false }, tc + 0.02);
+      tl.fromTo("#e-zoom", { opacity: 1 }, { opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, tc + 0.62);
+      tl.set("#e-zoom", { opacity: 0 }, 0); }
+
+    // ---- T2 panel -> estadísticas: whip ----
+    { const tc = 18.061;
+      tl.fromTo("#e-fw", { x: 0, filter: "blur(0px)" }, { x: -1700, filter: "blur(18px)", duration: 0.36, ease: "power3.in", immediateRender: false }, tc);
+      tl.fromTo("#e-fw", { x: 1700, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, tc + 0.4); }
+
+    // ---- T3 estadísticas -> ventas: iris from the click on the sidebar ----
+    { const n = {"x":155,"y":306};
+      tl.fromTo("#e-sg-w4a", { clipPath: "circle(0px at " + n.x + "px " + n.y + "px)" }, { clipPath: "circle(2600px at " + n.x + "px " + n.y + "px)", duration: 0.85, ease: "power2.inOut", immediateRender: false }, 29.239); }
+
+    // ---- T4 ventas -> órdenes: the frame is carried off and a new one arrives ----
+    { const tc = 40.451;
+      tl.fromTo("#e-fw", { x: 0, y: 0, rotation: 0, filter: "blur(0px)" }, { x: -1650, y: 140, rotation: -9, filter: "blur(10px)", duration: 0.5, ease: "power3.in", immediateRender: false }, tc);
+      tl.fromTo("#e-fw", { x: 1650, y: -120, rotation: 9, filter: "blur(10px)" }, { x: 0, y: 0, rotation: 0, filter: "blur(0px)", duration: 0.75, ease: "power3.out", immediateRender: false }, tc + 0.5); }
+
+    // ---- T5 órdenes -> productos: blur swap on the same stage ----
+    { const tc = 47.93;
+      tl.fromTo("#e-fw", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in", immediateRender: false }, tc);
+      tl.fromTo("#e-fw", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", immediateRender: false }, tc + 0.2); }
+
+    // ---- T6 web -> desktop POS ----
+    { const tc = 54.117;
+      tl.fromTo("#e-fw", { y: 0, x: 0, scale: 1, rotation: 0, opacity: 1, filter: "blur(0px)" }, { y: -1250, scale: 0.7, rotation: 6, duration: 0.75, ease: "power3.in", immediateRender: false }, tc);
+      tl.fromTo("#e-fp", { y: 1250, scale: 0.8, rotation: -5, opacity: 1 }, { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.95, ease: "power3.out", immediateRender: false }, tc + 0.3);
+      tl.set("#e-fp", { opacity: 0 }, 0); tl.set("#e-fp", { opacity: 1 }, tc + 0.29); }
+    // closing: the desktop window settles back before the next scene
+    tl.fromTo("#e-fp", { scale: 1, opacity: 1 }, { scale: 0.94, opacity: 0, duration: 0.55, ease: "power2.in", immediateRender: false }, 79.528);
+
+    // ---- dip cuts (the outgoing plane darkens just before the cut) ----
+    tl.fromTo("#e-dip", { opacity: 0 }, { opacity: 0.5, duration: 0.1, ease: "power1.in", immediateRender: false }, 20.882); tl.fromTo("#e-dip", { opacity: 0.5 }, { opacity: 0, duration: 0.16, ease: "power1.out", immediateRender: false }, 20.982);
+    tl.fromTo("#e-dip", { opacity: 0 }, { opacity: 0.5, duration: 0.1, ease: "power1.in", immediateRender: false }, 26.736); tl.fromTo("#e-dip", { opacity: 0.5 }, { opacity: 0, duration: 0.16, ease: "power1.out", immediateRender: false }, 26.836);
+    tl.fromTo("#e-dip", { opacity: 0 }, { opacity: 0.5, duration: 0.1, ease: "power1.in", immediateRender: false }, 45.831); tl.fromTo("#e-dip", { opacity: 0.5 }, { opacity: 0, duration: 0.16, ease: "power1.out", immediateRender: false }, 45.931);
+
+    // ---- chips and captions: blur in per word, hold, blur out ----
+    { const w = "#e-cap-login .w";
+      tl.fromTo("#e-chip-login", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.5);
+      tl.fromTo("#e-cap-login", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.65);
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power2.out", stagger: 0.06 }, 0.75);
+      tl.to("#e-cap-login", { opacity: 0, duration: 0.25, ease: "power2.in" }, 8.073);
+      tl.to("#e-chip-login", { opacity: 0, duration: 0.25, ease: "power2.in" }, 8.123); }
+    { const w = "#e-cap-panel .w";
+      tl.fromTo("#e-chip-panel", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.873);
+      tl.fromTo("#e-cap-panel", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 9.023);
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power2.out", stagger: 0.06 }, 9.123);
+      tl.to("#e-cap-panel", { opacity: 0, duration: 0.25, ease: "power2.in" }, 17.761);
+      tl.to("#e-chip-panel", { opacity: 0, duration: 0.25, ease: "power2.in" }, 17.811); }
+    { const w = "#e-cap-stats .w";
+      tl.fromTo("#e-chip-stats", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 18.561);
+      tl.fromTo("#e-cap-stats", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 18.711);
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power2.out", stagger: 0.06 }, 18.811);
+      tl.to("#e-cap-stats", { opacity: 0, duration: 0.25, ease: "power2.in" }, 29.039);
+      tl.to("#e-chip-stats", { opacity: 0, duration: 0.25, ease: "power2.in" }, 29.089); }
+    { const w = "#e-cap-ventas .w";
+      tl.fromTo("#e-chip-ventas", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 29.839);
+      tl.fromTo("#e-cap-ventas", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 29.988999999999997);
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power2.out", stagger: 0.06 }, 30.089);
+      tl.to("#e-cap-ventas", { opacity: 0, duration: 0.25, ease: "power2.in" }, 40.151);
+      tl.to("#e-chip-ventas", { opacity: 0, duration: 0.25, ease: "power2.in" }, 40.201); }
+    { const w = "#e-cap-ordenes .w";
+      tl.fromTo("#e-chip-ordenes", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 41.351);
+      tl.fromTo("#e-cap-ordenes", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 41.501);
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power2.out", stagger: 0.06 }, 41.601);
+      tl.to("#e-cap-ordenes", { opacity: 0, duration: 0.25, ease: "power2.in" }, 47.63);
+      tl.to("#e-chip-ordenes", { opacity: 0, duration: 0.25, ease: "power2.in" }, 47.68); }
+    { const w = "#e-cap-prod .w";
+      tl.fromTo("#e-chip-prod", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 48.53);
+      tl.fromTo("#e-cap-prod", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 48.68);
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power2.out", stagger: 0.06 }, 48.78);
+      tl.to("#e-cap-prod", { opacity: 0, duration: 0.25, ease: "power2.in" }, 53.817);
+      tl.to("#e-chip-prod", { opacity: 0, duration: 0.25, ease: "power2.in" }, 53.867); }
+    { const w = "#e-cap-pos1 .w";
+      tl.fromTo("#e-chip-pos1", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 55.226);
+      tl.fromTo("#e-cap-pos1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 55.376);
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power2.out", stagger: 0.06 }, 55.476);
+      tl.to("#e-cap-pos1", { opacity: 0, duration: 0.25, ease: "power2.in" }, 62.804);
+      tl.to("#e-chip-pos1", { opacity: 0, duration: 0.25, ease: "power2.in" }, 62.854); }
+    { const w = "#e-cap-pos2 .w";
+      tl.fromTo("#e-chip-pos2", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 63.304);
+      tl.fromTo("#e-cap-pos2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 63.454);
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power2.out", stagger: 0.06 }, 63.554);
+      tl.to("#e-cap-pos2", { opacity: 0, duration: 0.25, ease: "power2.in" }, 71.173);
+      tl.to("#e-chip-pos2", { opacity: 0, duration: 0.25, ease: "power2.in" }, 71.223); }
+    { const w = "#e-cap-pos3 .w";
+      tl.fromTo("#e-chip-pos3", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 71.673);
+      tl.fromTo("#e-cap-pos3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 71.82300000000001);
+      tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power2.out", stagger: 0.06 }, 71.923);
+      tl.to("#e-cap-pos3", { opacity: 0, duration: 0.25, ease: "power2.in" }, 79.328);
+      tl.to("#e-chip-pos3", { opacity: 0, duration: 0.25, ease: "power2.in" }, 79.378); }
+        tl.fromTo("#e-note-w", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.2); tl.to("#e-note-w", { opacity: 0, duration: 0.4 }, 6.2);
+    tl.fromTo("#e-note-p", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 55.726); tl.to("#e-note-p", { opacity: 0, duration: 0.4 }, 61.326);
+
+    // ---- POS pointer redrawn from the recorded glides ----
+    { const t0 = 54.526, t1 = 79.528;
+      const P = [[720,450],[720,450],[720,450],[720,450],[720,450],[720,450],[720,450],[720,450],[719,449],[718,448],[717,445],[714,442],[710,437],[705,431],[699,424],[692,417],[686,412],[682,408],[679,405],[677,404],[676,403],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[675,402],[677,403],[681,406],[687,410],[697,417],[710,428],[727,443],[740,455],[749,465],[755,471],[758,475],[759,476],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[760,477],[762,477],[765,478],[772,479],[783,480],[799,481],[821,483],[851,483],[880,482],[902,481],[917,480],[927,478],[934,478],[937,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[938,477],[936,477],[931,479],[922,481],[907,484],[884,488],[852,494],[810,499],[766,502],[732,504],[708,504],[692,504],[682,503],[677,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[675,503],[676,503],[681,503],[696,504],[726,505],[776,503],[829,497],[860,492],[876,489],[881,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[882,488],[883,484],[884,472],[886,448],[888,407],[887,361],[885,333],[883,318],[882,313],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,312],[882,315],[884,323],[887,340],[893,369],[905,413],[923,472],[940,518],[953,547],[961,565],[965,573],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[966,576],[962,574],[948,568],[915,553],[855,526],[763,481],[633,410],[466,310],[333,221],[242,154],[184,109],[150,83],[135,70],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[130,66],[131,67],[135,69],[143,74],[157,82],[179,94],[209,108],[234,118],[250,124],[259,127],[264,128],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[266,129],[263,129],[256,130],[242,132],[218,133],[184,134],[157,132],[141,131],[132,130],[129,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[128,129],[129,130],[133,134],[146,145],[170,166],[210,199],[271,247],[358,309],[445,365],[510,403],[554,426],[580,440],[594,447],[599,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[600,450],[596,451],[585,452],[564,454],[528,458],[475,462],[402,466],[309,467],[215,464],[144,459],[93,454],[57,450],[36,447],[24,445],[19,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[18,444],[19,442],[22,437],[28,428],[38,411],[52,386],[71,349],[92,302],[108,263],[118,234],[124,215],[127,203],[129,197],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[130,195],[131,195],[136,193],[148,189],[170,181],[204,171],[253,157],[322,141],[391,128],[442,121],[478,117],[500,115],[513,114],[519,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,115],[520,118],[519,124],[517,136],[516,156],[515,184],[515,216],[517,239],[518,255],[519,264],[520,268],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,270],[520,268],[519,264],[518,256],[517,244],[516,226],[515,200],[515,171],[516,149],[518,134],[519,124],[519,118],[520,115],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114],[520,114]];
+      tl.set("#e-pcur", { x: P[0][0] - 2, y: P[0][1] - 2, opacity: 0 }, 0);
+      tl.set("#e-pcur", { opacity: 1 }, t0 + 0.9);
+      for (let i = 1; i < P.length; i++) tl.fromTo("#e-pcur", { x: P[i - 1][0] - 2, y: P[i - 1][1] - 2 }, { x: P[i][0] - 2, y: P[i][1] - 2, duration: 1 / 30, ease: "none", immediateRender: false }, t0 + (i - 1) / 30);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 55.286);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 57.724);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 59.094);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 60.257);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 60.875);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 61.493);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 62.113);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 62.819);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 71.8);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 73.125);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 66.473);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 67.783);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 76.009);
+      tl.fromTo("#e-pcur svg", { scale: 1, transformOrigin: "3px 3px" }, { scale: 0.8, duration: 0.08, ease: "power1.out", yoyo: true, repeat: 1, immediateRender: false }, 78.271);
+      tl.to("#e-pcur", { opacity: 0, duration: 0.4 }, 79.228); }
+    window.__timelines["e"] = tl;
+  </script>
+</template>

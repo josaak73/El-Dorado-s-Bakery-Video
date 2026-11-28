@@ -1,0 +1,154 @@
+<template>
+  <style>
+    #root {
+      --night:#0B1F2A; --night2:#14303D; --coral:#F26B3A; --gold:#F5B642; --aqua:#2EC4B6; --violet:#7A4FD6; --sky:#8EC9D6; --cream:#FFF3DF;
+      position:absolute; inset:0; overflow:hidden; background:var(--night); font-family:"Inter",sans-serif; color:var(--cream);
+    }
+    #x-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 60% 40%, #1D3F4E 0%, #0B1F2A 70%); }
+    #x-dots { position:absolute; inset:0; background-image:radial-gradient(rgba(142,201,214,0.2) 2px, transparent 2.3px); background-size:46px 46px; opacity:0.45; }
+    .x-blob { position:absolute; border-radius:50%; }
+    #x-b1 { left:1300px; top:-260px; width:900px; height:900px; background:rgba(122,79,214,0.13); }
+    #x-b2 { left:-300px; top:700px; width:820px; height:820px; background:rgba(242,107,58,0.10); }
+    .x-head { position:absolute; left:110px; top:58px; z-index:6; }
+    .x-kicker { font-weight:700; font-size:28px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+    .x-h2 { font-family:"Outfit",sans-serif; font-weight:800; font-size:74px; line-height:1.03; letter-spacing:-0.02em; margin-top:10px; white-space:nowrap; }
+    .x-h2 .hl { color:var(--aqua); }
+    /* part 1: the four layers */
+    .layer { position:absolute; width:620px; height:112px; border-radius:26px; box-shadow:0 26px 50px rgba(0,0,0,0.5); opacity:0; display:flex; align-items:center; padding:0 26px 0 22px; box-sizing:border-box; gap:20px; }
+    .layer .n { flex:0 0 58px; height:58px; border-radius:50%; background:rgba(11,31,42,0.88); color:var(--cream); font-family:"Outfit",sans-serif; font-weight:800; font-size:34px; display:flex; align-items:center; justify-content:center; }
+    .layer .t { font-family:"Outfit",sans-serif; font-weight:800; font-size:36px; line-height:1.05; }
+    .layer .s { font-size:22px; font-weight:600; opacity:0.85; margin-top:4px; }
+    .l1 { background:var(--coral); color:var(--cream); } .l2 { background:var(--aqua); color:var(--night); } .l3 { background:var(--violet); color:var(--cream); } .l4 { background:var(--gold); color:var(--night); }
+    .ann { position:absolute; width:790px; font-size:31px; font-weight:500; line-height:1.28; opacity:0; color:var(--cream); }
+    .ann b { color:var(--gold); font-weight:700; }
+    #x-wires { position:absolute; left:0; top:0; width:1920px; height:1080px; z-index:1; }
+    #x-wires path { fill:none; stroke:rgba(255,243,223,0.4); stroke-width:4; stroke-dasharray:4 12; stroke-linecap:round; }
+    #x-coin { position:absolute; left:0; top:0; width:78px; height:78px; margin:-39px 0 0 -39px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FFF6D6, #F5B642 60%, #C98B1E); color:var(--night); font-family:"Outfit",sans-serif; font-weight:800; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 34px 8px rgba(245,182,66,0.6); z-index:7; opacity:0; }
+    /* part 2: requirements traceability matrix */
+    #x-stage2 { position:absolute; inset:0; perspective:2000px; perspective-origin:50% 30%; }
+    #x-rtm { position:absolute; left:170px; top:276px; width:1580px; transform-origin:50% 0%; opacity:0; }
+    .row { display:grid; grid-template-columns:96px 560px 280px 250px 290px 104px; align-items:stretch; height:80px; margin-bottom:6px; border-radius:14px; overflow:hidden; background:rgba(255,243,223,0.09); }
+    .row.hd { height:56px; background:var(--cream); color:var(--night); font-family:"Outfit",sans-serif; font-weight:800; font-size:23px; letter-spacing:0.06em; text-transform:uppercase; }
+    .row > div { padding:6px 14px; font-size:24px; font-weight:500; line-height:1.16; display:flex; align-items:center; overflow:hidden; }
+    .row > div span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .row .id { font-family:"Outfit",sans-serif; font-weight:800; font-size:25px; color:var(--gold); }
+    .row.hd .id { color:var(--night); }
+    .row.hit { background:rgba(242,107,58,0.92); box-shadow:0 0 0 3px #FFD9C4, 0 20px 50px rgba(242,107,58,0.55); }
+    .row.hit .id { color:var(--cream); }
+    .row .cell { transition:none; }
+    .cell.on { background:var(--gold); color:var(--night); }
+    #x-classes { position:absolute; left:170px; top:926px; width:1580px; display:flex; gap:14px; align-items:center; opacity:0; }
+    #x-classes .g { font-family:"Outfit",sans-serif; font-weight:800; font-size:22px; letter-spacing:0.06em; text-transform:uppercase; margin-right:2px; }
+    #x-classes b { padding:8px 18px; border-radius:20px; font-size:23px; font-weight:700; opacity:0; }
+    .cf { background:var(--aqua); color:var(--night); } .cc { background:var(--violet); color:var(--cream); } .ce { background:var(--gold); color:var(--night); }
+    #x-stats { position:absolute; left:110px; right:110px; top:318px; display:grid; grid-template-columns:repeat(5, 1fr); gap:22px; z-index:5; }
+    .st { border-radius:26px; padding:26px 26px 22px; background:rgba(255,243,223,0.1); box-shadow:inset 0 0 0 2px rgba(255,243,223,0.18); opacity:0; }
+    .st .v { font-family:"Outfit",sans-serif; font-weight:800; font-size:110px; line-height:1; }
+    .st .k { font-size:27px; font-weight:600; margin-top:10px; line-height:1.2; color:var(--sky); }
+    .st:nth-child(1) .v { color:var(--coral); } .st:nth-child(2) .v { color:var(--aqua); } .st:nth-child(3) .v { color:var(--gold); } .st:nth-child(4) .v { color:#B79DFA; } .st:nth-child(5) .v { color:var(--cream); }
+    #x-mods { position:absolute; left:110px; right:110px; top:640px; z-index:5; display:flex; flex-wrap:wrap; gap:14px; }
+    #x-mods b { padding:10px 22px; border-radius:24px; font-size:27px; font-weight:700; background:rgba(11,31,42,0.7); box-shadow:inset 0 0 0 2px rgba(255,243,223,0.25); opacity:0; }
+    #x-mods b i { font-style:normal; color:var(--gold); margin-left:10px; font-family:"Outfit",sans-serif; font-weight:800; }
+    #x-src { position:absolute; left:110px; bottom:44px; font-size:23px; font-weight:600; color:var(--sky); opacity:0; z-index:6; }
+  </style>
+
+  <div id="root" data-composition-id="d2" data-width="1920" data-height="1080">
+    <div id="x-world" class="clip" data-start="0" data-duration="16.512" data-track-index="0">
+      <div id="x-bg"><div id="x-dots"></div><div class="x-blob" id="x-b1"></div><div class="x-blob" id="x-b2"></div></div>
+
+      <!-- PART 1 -->
+      <div id="x-p1">
+        <div class="x-head" id="x-h1"><div class="x-kicker">Ingeniería detrás del sistema</div><div class="x-h2">Una venta <span class="hl">atraviesa cuatro capas</span></div></div>
+        <svg id="x-wires" viewBox="0 0 1920 1080">
+          <path id="x-w1" d="M 190 362 V 384 H 280 V 410"/>
+          <path id="x-w2" d="M 280 522 V 544 H 370 V 570"/>
+          <path id="x-w3" d="M 370 682 V 704 H 460 V 730"/>
+        </svg>
+        <div class="layer l1" id="x-ly1" style="left:120px; top:250px;"><div class="n">1</div><div><div class="t">POS o panel web</div><div class="s">donde nace la venta</div></div></div>
+        <div class="layer l2" id="x-ly2" style="left:210px; top:410px;"><div class="n">2</div><div><div class="t">API REST · .NET 10</div><div class="s">autenticación y reglas de acceso</div></div></div>
+        <div class="layer l3" id="x-ly3" style="left:300px; top:570px;"><div class="n">3</div><div><div class="t">Función en PostgreSQL</div><div class="s">register_sale, dentro de la base</div></div></div>
+        <div class="layer l4" id="x-ly4" style="left:390px; top:730px;"><div class="n">4</div><div><div class="t">Tablas y audit_log</div><div class="s">dato guardado y auditado</div></div></div>
+        <div class="ann" id="x-an1" style="left:790px; top:262px;">El POS guarda la venta <b>en local</b> si se pierde la conexión y la <b>sincroniza</b> al volver.</div>
+        <div class="ann" id="x-an2" style="left:880px; top:422px;">Sesión con <b>JWT de 8 horas</b>; contraseñas con <b>BCrypt</b>; datos de entrada y salida mediante <b>DTO</b>.</div>
+        <div class="ann" id="x-an3" style="left:970px; top:572px;">La venta se ejecuta completa en <b>una transacción</b>; <b>client_reference</b> evita registrarla dos veces.</div>
+        <div class="ann" id="x-an4" style="left:1050px; top:742px; width:760px;">El trabajador del token viaja a la base: cada cambio queda con <b>quién lo hizo</b>.</div>
+        <div id="x-coin">venta</div>
+      </div>
+
+      <!-- PART 2 -->
+      <div id="x-p2">
+        <div class="x-head" id="x-h2b" style="opacity:0"><div class="x-kicker">Trazabilidad de requisitos</div><div class="x-h2">Del requisito al <span class="hl">diagrama y la clase</span></div></div>
+        <div id="x-stage2">
+          <div id="x-rtm">
+            <div class="row hd"><div class="id">ID</div><div><span>Requisito funcional</span></div><div><span>Caso de uso</span></div><div><span>Secuencia</span></div><div><span>Actividades</span></div><div><span>Interfaz</span></div></div>
+            <div class="row r" data-layout-ignore><div class="id">RF3.1</div><div><span>Registrar una venta seleccionando productos y cantidades desde una interfaz táctil.</span></div><div><span>CU-02: Registrar Venta</span></div><div><span>DS-02: Registrar Venta</span></div><div><span>DA-02: Registro de Venta en POS</span></div><div><span>IU-14</span></div></div>
+            <div class="row r" data-layout-ignore><div class="id">RF3.2</div><div><span>Calcular automáticamente el subtotal, los descuentos aplicables y el total de cada venta.</span></div><div><span>CU-02: Registrar Venta</span></div><div><span>DS-02: Registrar Venta</span></div><div><span>DA-02: Registro de Venta en POS</span></div><div><span>IU-14</span></div></div>
+            <div class="row r" data-layout-ignore><div class="id">RF3.3</div><div><span>Descontar automáticamente el inventario al confirmar la venta y emitir el recibo correspondiente.</span></div><div><span>CU-02: Registrar Venta («include» Aplicar Método de Pago)</span></div><div><span>DS-02: Registrar Venta</span></div><div><span>DA-02: Registro de Venta en POS</span></div><div><span>IU-14 IU-15</span></div></div>
+            <div class="row r" data-layout-ignore><div class="id">RF3.4</div><div><span>Bloquear la confirmación de la venta si la cantidad solicitada supera el stock disponible, notificando el faltante.</span></div><div><span>CU-02: Registrar Venta (FA-1)</span></div><div><span>DS-02: Registrar Venta</span></div><div><span>DA-02: Registro de Venta en POS</span></div><div><span>IU-14</span></div></div>
+            <div class="row r hit" id="x-hit"><div class="id cell">RF3.5</div><div class="cell"><span>Almacenar la venta localmente ante pérdida de conectividad y sincronizarla al restablecerse la conexión.</span></div><div class="cell"><span>CU-14: Sincronizar Venta Offline</span></div><div class="cell"><span>DS-14: Sincronizar Venta Offline</span></div><div class="cell"><span>DA-14: Sincronización de Ventas Pendientes</span></div><div class="cell"><span>IU-18 IU-14</span></div></div>
+            <div class="row r" data-layout-ignore><div class="id">RF3.6</div><div><span>Consultar el historial completo de ventas por autor, fecha o identificador.</span></div><div><span>CU-12: Consultar Historial de Ventas</span></div><div><span>DS-12: Consultar Historial de Ventas</span></div><div><span>DA-12: Consulta Filtrada de Ventas</span></div><div><span>IU-16</span></div></div>
+            <div class="row r" data-layout-ignore><div class="id">RF3.7</div><div><span>Anular o editar una venta registrada solicitando motivo, revirtiendo inventario y dejando registro de auditoría.</span></div><div><span>CU-03: Anular / Editar Venta</span></div><div><span>DS-03: Anular Venta</span></div><div><span>DA-03: Anulación / Corrección de Venta</span></div><div><span>IU-17 IU-16</span></div></div>
+          </div>
+        </div>
+        <div id="x-classes"><span class="g" style="color:var(--aqua)">Frontera</span><b class="cf">FrmPuntoVenta</b><b class="cf">IndicadorSincronizacion</b><span class="g" style="color:#B79DFA">Control</span><b class="cc">SincronizacionController</b><span class="g" style="color:var(--gold)">Entidad</span><b class="ce">VentaLocal</b><b class="ce">Venta</b></div>
+        <div id="x-stats">
+          <div class="st"><div class="v">44</div><div class="k">requisitos funcionales</div></div>
+          <div class="st"><div class="v">17</div><div class="k">casos de uso</div></div>
+          <div class="st"><div class="v">17</div><div class="k">diagramas de secuencia</div></div>
+          <div class="st"><div class="v">21</div><div class="k">diagramas de actividades</div></div>
+          <div class="st"><div class="v">22</div><div class="k">prototipos de interfaz</div></div>
+        </div>
+        <div id="x-mods"><b>Seguridad<i>7</i></b><b>Productos e inventario<i>6</i></b><b>Mermas<i>5</i></b><b>Ventas<i>7</i></b><b>Encargos<i>7</i></b><b>Clientes<i>4</i></b><b>Reportes y estadísticas<i>8</i></b></div>
+        <div id="x-src">Fuente: Matriz de Trazabilidad de Requisitos (RTM) del documento de ingeniería del proyecto</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ["x-w1", "x-w2", "x-w3"].forEach(id => { const el = document.getElementById(id); el.style.strokeDasharray = "4 12"; });
+
+    tl.fromTo("#x-b1", { x: 0, y: 0 }, { x: -120, y: 80, duration: 17.2, ease: "none" }, 0);
+    tl.fromTo("#x-b2", { x: 0, y: 0 }, { x: 140, y: -60, duration: 17.2, ease: "none" }, 0);
+
+    /* ---------- PART 1: a sale crosses four layers ---------- */
+    tl.fromTo("#x-h1", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out" }, 0.2);
+    const cards = [["#x-ly1", "#x-an1", 0.7], ["#x-ly2", "#x-an2", 1.3], ["#x-ly3", "#x-an3", 1.9], ["#x-ly4", "#x-an4", 2.5]];
+    cards.forEach(([ly, an, t]) => {
+      tl.fromTo(ly, { opacity: 0, x: -60, rotation: -2 }, { opacity: 1, x: 0, rotation: 0, duration: 0.7, ease: "power3.out" }, t);
+      tl.fromTo(an, { opacity: 0, x: 30, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, t + 0.35);
+    });
+    // the coin travels down the wires and lights each layer on arrival
+    const hop = (x, y, t, d) => tl.to("#x-coin", { x, y, duration: d, ease: "power2.inOut" }, t);
+    tl.set("#x-coin", { x: 190, y: 205 }, 0);
+    tl.fromTo("#x-coin", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 1.0);
+    hop(190, 384, 1.5, 0.4); hop(280, 384, 1.9, 0.25); hop(280, 466, 2.15, 0.35);
+    hop(280, 544, 2.5, 0.3); hop(370, 544, 2.8, 0.25); hop(370, 626, 3.05, 0.35);
+    hop(370, 704, 3.4, 0.3); hop(460, 704, 3.7, 0.25); hop(460, 786, 3.95, 0.35);
+    [[1, 1.8], [2, 2.5], [3, 3.3], [4, 4.2]].forEach(([n, t]) => tl.fromTo("#x-ly" + n, { scale: 1 }, { scale: 1.04, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false, transformOrigin: "0% 50%" }, t));
+    tl.fromTo("#x-coin", { opacity: 1 }, { opacity: 0, scale: 1.8, duration: 0.4, ease: "power2.in", immediateRender: false }, 4.6);
+    tl.to("#x-p1", { opacity: 0, x: -140, filter: "blur(12px)", duration: 0.6, ease: "power3.in" }, 6.4);
+
+    /* ---------- PART 2: the traceability matrix ---------- */
+    tl.fromTo("#x-h2b", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out" }, 6.7);
+    tl.fromTo("#x-rtm", { opacity: 0, y: 220, rotationX: 38, rotationZ: -4 }, { opacity: 1, y: 0, rotationX: 12, rotationZ: -1.5, duration: 1.1, ease: "power3.out" }, 6.8);
+    tl.fromTo("#x-rtm .row", { x: 70 }, { x: 0, duration: 0.6, ease: "power3.out", stagger: 0.07 }, 7.0);
+    // the matrix settles flat while the real row RF3.5 is followed cell by cell
+    tl.to("#x-rtm", { rotationX: 4, rotationZ: 0, y: -30, duration: 1.0, ease: "power2.inOut" }, 7.9);
+    tl.to("#x-rtm .row.r:not(.hit)", { opacity: 0.32, duration: 0.5, ease: "power2.out" }, 8.0);
+    const cells = document.querySelectorAll("#x-hit .cell");
+    [...cells].forEach((c, i) => tl.to(c, { backgroundColor: "#F5B642", color: "#0B1F2A", duration: 0.2, ease: "power1.out" }, 8.6 + i * 0.38));
+    tl.fromTo("#x-classes", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 10.6);
+    tl.fromTo("#x-classes b", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.5)", stagger: 0.12 }, 10.7);
+    tl.fromTo("#x-src", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 11.1);
+    tl.to(["#x-stage2", "#x-classes"], { opacity: 0, filter: "blur(10px)", duration: 0.45, ease: "power2.in" }, 13.9);
+
+    /* ---------- the numbers, from the same matrix ---------- */
+    tl.fromTo(".st", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out", stagger: 0.1 }, 14.3);
+    tl.fromTo("#x-mods b", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 14.9);
+    tl.to(["#x-stats", "#x-mods", "#x-h2b", "#x-src"], { opacity: 0, duration: 0.35, ease: "power2.in" }, 16.6);
+    // retimed to the voice-over: the scene's 17.2 s of motion now last 16.512 s
+    tl.paused(false).timeScale(17.2 / 16.512);
+    window.__timelines["d2"] = gsap.timeline({ paused: true }).add(tl, 0);
+  </script>
+</template>

@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; font-family: "Inter", sans-serif; color: #fff4e0; }
+    .clip { position: absolute; inset: 0; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 40%, #3a2716 0%, #1d140e 68%); }
+    .mod { position: absolute; width: 300px; height: 120px; border-radius: 20px; background: rgba(31,111,106,0.9); color: #fff4e0; font-family: "Outfit", sans-serif; font-weight: 700; font-size: 38px; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .logo { position: absolute; left: 150px; top: 170px; width: 420px; height: 594px; }
+    .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .copy { position: absolute; left: 720px; top: 330px; width: 1080px; }
+    .kicker { font-weight: 700; font-size: 32px; letter-spacing: 0.18em; text-transform: uppercase; color: #d9822b; }
+    .name { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 118px; line-height: 1.02; letter-spacing: -0.02em; margin-top: 14px; }
+    .name .accent { color: #d9822b; display: block; }
+    .val { font-size: 38px; color: rgba(255,244,224,0.9); margin-top: 26px; }
+    .rule { height: 6px; width: 0px; background: #d9822b; margin-top: 34px; border-radius: 3px; }
+  </style>
+  <div id="root" data-composition-id="f" data-width="1920" data-height="1080">
+    <div id="f-bg" class="clip" data-start="0" data-duration="20" data-track-index="0"><div class="bg"></div></div>
+    <div id="f-mods" class="clip" data-layout-allow-overlap data-layout-allow-occlusion data-start="0" data-duration="20" data-track-index="1">
+      <div class="mod" id="f-m0" style="left:120px; top:200px;">Inventario</div>
+      <div class="mod" id="f-m1" style="left:520px; top:200px;">Ventas</div>
+      <div class="mod" id="f-m2" style="left:920px; top:200px;">Encargos</div>
+      <div class="mod" id="f-m3" style="left:120px; top:420px;">Estadísticas</div>
+      <div class="mod" id="f-m4" style="left:520px; top:420px;">Mermas</div>
+      <div class="mod" id="f-m5" style="left:920px; top:420px;">Clientes</div>
+    </div>
+    <div id="f-main" class="clip" data-layout-allow-overflow data-start="0" data-duration="20" data-track-index="2">
+      <div class="logo" id="f-logo"><img src="assets/img/bakery_logo.svg" alt="Logo Panadería El Dorado" /></div>
+      <div class="copy" id="f-copy">
+        <div class="kicker">Sistema de Inventario</div>
+        <div class="name">Panadería<span class="accent">El Dorado</span></div>
+        <div class="rule" id="f-rule"></div>
+        <div class="val">Control, trazabilidad y seguimiento de la operación</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Modules drift in, then gather into a quiet row behind the name
+    ["f-m0","f-m1","f-m2","f-m3","f-m4","f-m5"].forEach((id, i) => {
+      tl.fromTo("#" + id, { opacity: 0, scale: 1.2 }, { opacity: 0.14, scale: 1, duration: 1.0, ease: "power3.out" }, 0.4 + i * 0.12);
+    });
+    tl.to("#f-mods", { scale: 0.92, duration: 6, ease: "power2.inOut" }, 4);
+    tl.fromTo("#f-logo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }, 1.4);
+    tl.fromTo("#f-copy .kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 2.4);
+    tl.fromTo("#f-copy .name", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }, 3.0);
+    tl.fromTo("#f-rule", { width: 0 }, { width: 640, duration: 1.2, ease: "power3.inOut" }, 4.4);
+    tl.fromTo("#f-copy .val", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 5.4);
+    // Slow final push to hold the closing frame
+    tl.fromTo("#f-main", { scale: 1.0 }, { scale: 1.03, duration: 20, ease: "none" }, 0);
+    window.__timelines["f"] = tl;
+  </script>
+</template>

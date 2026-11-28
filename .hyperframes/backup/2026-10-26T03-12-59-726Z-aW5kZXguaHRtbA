@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!--
+      Video v3 (2:51, 171.2 s). Escenas en compositions/:
+      A  0–14     panadería concurrida (ilustración animada)
+      B  14–25    complejidad: registros dispersos que se conectan
+      C  25–39    transformación: rejilla, módulos y revelado del panel
+      D  39–51    tecnologías: arquitectura en profundidad
+      D2 51–68.2    ingeniería: capas de una venta y matriz de requisitos
+      E  68.2–156.3 demostración real: acceso, panel, estadísticas, ventas, órdenes, productos, POS en vivo
+      F  156.3–171.2 cierre con logo
+      Versiones anteriores: versiones/v1/ y versiones/v2/.
+    -->
+    <div data-hf-id="hf-611f" id="root" data-composition-id="main" data-start="0" data-duration="171.2" data-width="1920" data-height="1080">
+      <img id="whatsapp_image_2026-10-25_at_9_2_03_14_pm" data-hf-id="hf-5e793991-fc66-431d-9fa8-a1fb9dd513ce" class="clip" src="WhatsApp%20Image%202026-10-25%20at%209%20%282%29.03.14%20PM.jpeg" data-start="159.21" data-duration="3" data-track-index="1" style="position: absolute; left: 0px; top: 0px; width: 1920px; height: 1080px; object-fit: contain; z-index: 8">
+      
+      <div data-hf-id="hf-lfsl" id="a" data-composition-id="a" data-composition-src="compositions/a-concurrida.html" data-start="0" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-wzav" id="b" data-composition-id="b" data-composition-src="compositions/b-complejidad.html" data-start="14" data-duration="11" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-5i46" id="c" data-composition-id="c" data-composition-src="compositions/c-transformacion.html" data-start="25" data-duration="14" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-xgjh" id="d" data-composition-id="d" data-composition-src="compositions/d-tecnologias.html" data-start="39" data-duration="12" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-cb1o" id="d2" data-composition-id="d2" data-composition-src="compositions/d2-ingenieria.html" data-start="51" data-duration="17.2" data-track-index="5" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-t85d" id="e" data-composition-id="e" data-composition-src="compositions/e-demo.html" data-start="68.2" data-duration="88.1" data-track-index="6" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-yww4" id="f" data-composition-id="f" data-composition-src="compositions/f-cierre.html" data-start="156.3" data-duration="14.9" data-track-index="7" data-track-kind="graphics" data-width="1920" data-height="1080" class="clip"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

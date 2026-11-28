@@ -1,0 +1,151 @@
+<template>
+  <style>
+    #root {
+      --night:#0B1F2A; --night2:#14303D; --coral:#F26B3A; --gold:#F5B642; --aqua:#2EC4B6; --violet:#7A4FD6; --sky:#8EC9D6; --cream:#FFF3DF;
+      position:absolute; inset:0; overflow:hidden; background:var(--night); font-family:"Inter",sans-serif; color:var(--cream);
+    }
+    #d-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 45%, #1B4250 0%, #0B1F2A 70%); }
+    #d-dots { position:absolute; inset:0; background-image:radial-gradient(rgba(142,201,214,0.22) 2px, transparent 2.3px); background-size:46px 46px; opacity:0.5; }
+    .d-blob { position:absolute; border-radius:50%; }
+    #d-bl1 { left:-300px; top:-300px; width:900px; height:900px; background:rgba(46,196,182,0.10); }
+    #d-bl2 { left:1350px; top:620px; width:800px; height:800px; background:rgba(242,107,58,0.10); }
+    #d-head { position:absolute; left:110px; top:62px; z-index:6; }
+    .d-kicker { font-weight:700; font-size:28px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+    .d-h2 { font-family:"Outfit",sans-serif; font-weight:800; font-size:78px; line-height:1.03; letter-spacing:-0.02em; margin-top:10px; }
+    .d-h2 .w { display:inline-block; opacity:0; }
+    .d-h2 .hl { color:var(--aqua); }
+    #d-stage { position:absolute; inset:0; perspective:1900px; perspective-origin:50% 40%; }
+    .win { position:absolute; width:560px; border-radius:22px; overflow:hidden; background:var(--cream); box-shadow:0 40px 70px rgba(0,0,0,0.5), 0 0 0 2px rgba(255,243,223,0.12); opacity:0; }
+    .win .bar { height:36px; background:#F1E4CE; display:flex; align-items:center; gap:9px; padding:0 14px; }
+    .win .bar i { width:12px; height:12px; border-radius:50%; display:block; } .win .bar .a { background:#F26B3A; } .win .bar .b { background:#F5B642; } .win .bar .c { background:#2EC4B6; }
+    .win .bar span { margin-left:12px; /* window chrome, decorative */ font-size:15px; font-weight:600; color:#3A4B57; }
+    .win img { display:block; width:560px; height:341px; object-fit:cover; object-position:top left; }
+    #d-pos .bar { background:#16303C; } #d-pos .bar span { color:var(--cream); }
+    .tag { position:absolute; z-index:5; padding:9px 22px; border-radius:24px; font-family:"Outfit",sans-serif; font-weight:800; font-size:30px; letter-spacing:0.02em; opacity:0; }
+    .t-web { background:var(--coral); color:var(--night); } .t-pos { background:var(--gold); color:var(--night); } .t-api { background:var(--aqua); color:var(--night); } .t-db { background:var(--violet); color:var(--cream); }
+    .chips { position:absolute; display:flex; flex-wrap:wrap; gap:10px; width:600px; }
+    .chips b { padding:6px 15px; border-radius:18px; background:rgba(255,243,223,0.1); border:1.5px solid rgba(255,243,223,0.3); font-size:25px; font-weight:600; opacity:0; }
+    #d-api { position:absolute; left:690px; top:250px; width:540px; height:250px; border-radius:30px; background:linear-gradient(150deg,#2EC4B6 0%,#12807F 100%); box-shadow:0 40px 80px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.25); opacity:0; color:var(--night); }
+    #d-api .t { position:absolute; left:36px; top:26px; font-family:"Outfit",sans-serif; font-weight:800; font-size:52px; line-height:1; }
+    #d-api .s { position:absolute; left:38px; top:90px; font-size:26px; font-weight:600; opacity:0.85; }
+    #d-api .chips { left:30px; top:140px; width:490px; }
+    #d-api .chips b { background:rgba(255,243,223,0.34); border-color:rgba(11,31,42,0.45); color:var(--night); }
+    #d-db { position:absolute; left:760px; top:790px; width:400px; height:170px; opacity:0; }
+    #d-db .cyl { position:absolute; left:0; top:20px; width:400px; height:140px; border-radius:30px / 28px; background:linear-gradient(180deg,#9E80F0,#5B3FB0); box-shadow:0 30px 60px rgba(0,0,0,0.5); }
+    #d-db .top { position:absolute; left:0; top:0; width:400px; height:56px; border-radius:50%; background:#B79DFA; box-shadow:inset 0 0 0 3px rgba(255,255,255,0.3); }
+    #d-db .lbl { position:absolute; left:0; top:62px; width:400px; text-align:center; font-family:"Outfit",sans-serif; font-weight:800; font-size:38px; color:var(--cream); }
+    #d-db .sub { position:absolute; left:0; top:108px; width:400px; text-align:center; font-size:23px; font-weight:600; color:#E7DEFF; }
+    #d-sql { position:absolute; left:1550px; top:925px; width:300px; height:100px; opacity:0; }
+    #d-sql .cyl { position:absolute; left:0; top:14px; width:300px; height:86px; border-radius:22px / 20px; background:linear-gradient(180deg,#F8CD6B,#C98B1E); box-shadow:0 20px 40px rgba(0,0,0,0.5); }
+    #d-sql .top { position:absolute; left:0; top:0; width:300px; height:38px; border-radius:50%; background:#FFE3A0; box-shadow:inset 0 0 0 3px rgba(255,255,255,0.35); }
+    #d-sql .lbl { position:absolute; left:0; top:42px; width:300px; text-align:center; font-family:"Outfit",sans-serif; font-weight:800; font-size:26px; color:var(--night); }
+    #d-lines { position:absolute; left:0; top:0; width:1920px; height:1080px; z-index:2; }
+    .ln { fill:none; stroke-width:6; stroke-linecap:round; }
+    .pkt { position:absolute; left:0; top:0; width:20px; height:20px; margin:-10px 0 0 -10px; border-radius:50%; opacity:0; z-index:4; box-shadow:0 0 18px 4px rgba(255,255,255,0.7); offset-rotate:0deg; }
+    #d-note { position:absolute; left:110px; bottom:46px; z-index:6; font-size:26px; font-weight:600; color:var(--sky); opacity:0; letter-spacing:0.02em; }
+  </style>
+
+  <div id="root" data-composition-id="d" data-width="1920" data-height="1080">
+    <div id="d-world" class="clip" data-start="0" data-duration="14.533" data-track-index="0">
+      <div id="d-bg"><div id="d-dots"></div><div class="d-blob" id="d-bl1"></div><div class="d-blob" id="d-bl2"></div></div>
+      <div id="d-head">
+        <div class="d-kicker" id="d-kicker">Tecnologías verificadas en el código</div>
+        <div class="d-h2" id="d-h2"><span class="w">Tres</span> <span class="w">aplicaciones,</span> <span class="w hl">una</span> <span class="w hl">misma</span> <span class="w hl">API</span></div>
+      </div>
+      <div id="d-stage">
+        <svg id="d-lines" viewBox="0 0 1920 1080">
+          <path class="ln" id="d-l1" d="M 760 500 C 760 590 720 660 650 650" stroke="#FF9A70"/>
+          <path class="ln" id="d-l2" d="M 1160 500 C 1160 590 1200 660 1270 650" stroke="#F5B642"/>
+          <path class="ln" id="d-l3" d="M 960 500 L 960 792" stroke="#B79DFA"/>
+          <path class="ln" id="d-l4" d="M 1700 847 L 1700 930" stroke="#FFE3A0" stroke-dasharray="2 14"/>
+        </svg>
+
+        <div class="win" id="d-web" style="left:90px; top:470px;">
+          <div class="bar" data-layout-ignore><i class="a"></i><i class="b"></i><i class="c"></i><span>Panel administrativo</span></div>
+          <img src="assets/img/ui-panel.jpg" alt="Panel administrativo (captura real)"/>
+        </div>
+        <div class="tag t-web" id="d-tweb" style="left:110px; top:420px;">Panel web</div>
+        <div class="chips" id="d-cweb" style="left:90px; top:872px; width:560px;"><b>Astro 6</b><b>Vue 3</b><b>TypeScript</b><b>Tailwind 4</b><b>Chart.js</b></div>
+
+        <div class="win" id="d-pos" style="left:1270px; top:470px;">
+          <div class="bar" data-layout-ignore><i class="a"></i><i class="b"></i><i class="c"></i><span>Orion POS · escritorio</span></div>
+          <img src="assets/img/ui-pos.jpg" alt="Punto de venta (captura real)"/>
+        </div>
+        <div class="tag t-pos" id="d-tpos" style="left:1290px; top:420px;">Punto de venta</div>
+        <div class="chips" id="d-cpos" style="left:1270px; top:872px; width:400px;"><b>Flutter</b><b>Dart</b><b>Riverpod</b></div>
+
+        <div id="d-api">
+          <div class="t">API REST</div>
+          <div class="s">13 controladores REST</div>
+          <div class="chips"><b>.NET 10</b><b>ASP.NET Core</b><b>Entity Framework Core 10</b><b>JWT</b></div>
+        </div>
+        <div class="tag t-api" id="d-tapi" style="left:710px; top:202px;">Backend</div>
+
+        <div id="d-db"><div class="cyl"></div><div class="top"></div><div class="lbl">PostgreSQL</div><div class="sub">alojado en Supabase</div></div>
+        <div id="d-sql"><div class="cyl"></div><div class="top"></div><div class="lbl">SQLite local</div></div>
+        <div class="chips" id="d-csql" style="left:1330px; top:960px; width:200px;"><b style="font-size:21px">cola de ventas</b></div>
+
+        <div class="pkt" id="d-p1" style="background:#FF9A70; offset-path:path('M 650 650 C 720 660 760 590 760 500');"></div>
+        <div class="pkt" id="d-p2" style="background:#F5B642; offset-path:path('M 1270 650 C 1200 660 1160 590 1160 500');"></div>
+        <div class="pkt" id="d-p3" style="background:#B79DFA; offset-path:path('M 960 500 L 960 792');"></div>
+        <div class="pkt" id="d-p4" style="background:#FFE3A0; offset-path:path('M 1700 847 L 1700 930');"></div>
+      </div>
+      <div id="d-note"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const $ = (s) => document.querySelector(s);
+    // lines start undrawn
+    ["d-l1", "d-l2", "d-l3"].forEach(id => { const el = document.getElementById(id); const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L; el.dataset.len = L; });
+
+    // title: per word blur-in, then it stays still
+    tl.fromTo("#d-kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+    tl.fromTo("#d-h2 .w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out", stagger: 0.12 }, 0.4);
+
+    // slow orbit of the stage keeps depth alive without moving the title
+    tl.fromTo("#d-stage", { rotationY: -2.5, x: -14 }, { rotationY: 2.5, x: 14, duration: 12, ease: "sine.inOut", transformOrigin: "50% 50%" }, 0);
+
+    // windows arrive from the sides with a 3D turn; the backend rises between them
+    tl.fromTo("#d-web", { x: -240, rotationY: 28, opacity: 0, transformPerspective: 1800 }, { x: 0, rotationY: 8, opacity: 1, duration: 1.1, ease: "power3.out" }, 1.0);
+    tl.fromTo("#d-tweb", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.5);
+    tl.fromTo("#d-api", { y: 70, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1.0, ease: "power3.out" }, 2.2);
+    tl.fromTo("#d-tapi", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.7);
+    tl.fromTo("#d-pos", { x: 240, rotationY: -28, opacity: 0, transformPerspective: 1800 }, { x: 0, rotationY: -8, opacity: 1, duration: 1.1, ease: "power3.out" }, 3.2);
+    tl.fromTo("#d-tpos", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.7);
+    tl.fromTo("#d-db", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 4.4);
+    tl.fromTo("#d-sql", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 5.0);
+
+    // connectors are drawn once their two ends exist
+    tl.to("#d-l1", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 3.0);
+    tl.to("#d-l2", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 4.2);
+    tl.to("#d-l3", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 5.1);
+    tl.fromTo("#d-l4", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 5.5);
+
+    // technology chips pop in one by one (position may spring, opacity never does)
+    [["#d-cweb b", 1.9], ["#d-api .chips b", 3.1], ["#d-cpos b", 4.5], ["#d-csql b", 5.6]].forEach(([sel, t]) => {
+      tl.fromTo(sel, { opacity: 0, y: 14, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)", stagger: 0.16 }, t);
+    });
+
+    // data packets travel the connectors (finite loops, request and answer)
+    [["#d-p1", 6.0, 1.3, 3], ["#d-p2", 6.5, 1.3, 3], ["#d-p3", 6.9, 1.0, 4], ["#d-p4", 7.4, 1.2, 2]].forEach(([id, t, d, n]) => {
+      tl.set(id, { opacity: 1, offsetDistance: "0%" }, t);
+      tl.fromTo(id, { offsetDistance: "0%" }, { offsetDistance: "100%", duration: d, ease: "power1.inOut", repeat: n - 1, repeatDelay: 0.5, immediateRender: false }, t);
+      tl.set(id, { opacity: 0 }, t + n * d + (n - 1) * 0.5 + 0.05);
+    });
+
+    // note: what each side is, said once the picture is complete
+    const note = $("#d-note");
+    note.textContent = "Una API central atiende al panel web y al punto de venta; el POS guarda ventas en local y las sincroniza.";
+    tl.fromTo("#d-note", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 5.9);
+
+    // exit: everything blurs away together
+    tl.to("#d-stage", { opacity: 0, filter: "blur(10px)", duration: 0.5, ease: "power2.in" }, 11.4);
+    tl.to("#d-head", { opacity: 0, duration: 0.4, ease: "power2.in" }, 11.4);
+    tl.to("#d-note", { opacity: 0, duration: 0.4, ease: "power2.in" }, 11.5);
+    // retimed to the voice-over: the scene's 12 s of motion now last 14.533 s
+    tl.paused(false).timeScale(12 / 14.533);
+    window.__timelines["d"] = gsap.timeline({ paused: true }).add(tl, 0);
+  </script>
+</template>

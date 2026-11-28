@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!--
+      Escenas (ver STORYBOARD.md). Cada host tiene el mismo id que su sub-composición.
+      Tiempos en segundos del video completo (2:35 de contenido).
+    -->
+    <div data-hf-id="hf-mqdp" id="root" data-composition-id="main" data-start="0" data-duration="155" data-width="1920" data-height="1080">
+      <div data-hf-id="hf-anz4" id="s1" data-composition-id="s1" data-composition-src="compositions/s1-problema.html"
+           data-start="0" data-duration="25" data-track-index="1" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-kxov" id="s2" data-composition-id="s2" data-composition-src="compositions/s2-solucion.html"
+           data-start="25" data-duration="30" data-track-index="2" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-4hd6" id="s3" data-composition-id="s3" data-composition-src="compositions/s3-ingenieria.html"
+           data-start="55" data-duration="35" data-track-index="3" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-gwt8" id="s4" data-composition-id="s4" data-composition-src="compositions/s4-demo.html"
+           data-start="90" data-duration="30" data-track-index="4" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+      <div data-hf-id="hf-ffx8" id="s5" data-composition-id="s5" data-composition-src="compositions/s5-cierre.html"
+           data-start="120" data-duration="35" data-track-index="5" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

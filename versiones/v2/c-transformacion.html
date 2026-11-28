@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; font-family: "Inter", sans-serif; color: #fff4e0; }
+    .clip { position: absolute; inset: 0; }
+    .field { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 40%, #2b1d13 0%, #140d08 75%); }
+    .card { position: absolute; width: 360px; padding: 22px 26px; border-radius: 18px; background: #fff4e0; color: #2a1c12; font-size: 30px; font-weight: 700; box-shadow: 0 14px 30px rgba(0,0,0,0.35); border-left: 10px solid #d9822b; }
+    .card small { display: block; font-size: 28px; font-weight: 600; color: #8a5a2e; margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .card.alt { border-left-color: #1f6f6a; }
+    .card.warn { border-left-color: #b23a3a; }
+    .title-wrap { position: absolute; left: 120px; top: 330px; width: 880px; }
+    .kicker { font-weight: 700; font-size: 30px; letter-spacing: 0.18em; text-transform: uppercase; color: #d9822b; }
+    .line { display: block; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 80px; white-space: nowrap; line-height: 1.06; letter-spacing: -0.02em; margin-top: 8px; }
+    .line.accent { color: #d9822b; }
+    .w { display: inline-block; opacity: 0; }
+    .frame { position: absolute; left: 1020px; top: 330px; width: 810px; height: 456px; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.5); border: 2px solid rgba(255,244,224,0.25); clip-path: inset(0 100% 0 0); }
+    .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .frame-label { position: absolute; left: 1020px; top: 804px; font-size: 28px; font-weight: 700; color: #fff4e0; }
+    .mod { position: absolute; width: 260px; height: 120px; border-radius: 20px; background: rgba(31,111,106,0.92); color: #fff4e0; font-family: "Outfit", sans-serif; font-weight: 700; font-size: 38px; display: flex; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="c" data-width="1920" data-height="1080">
+    <div id="c-field" class="clip" data-start="0" data-duration="15" data-track-index="0">
+      <div class="field"></div>
+    </div>
+    <div id="c-cards" class="clip" data-start="0" data-duration="8" data-track-index="1"></div>
+    <div id="c-mods" class="clip" data-start="5" data-duration="8" data-track-index="1"></div>
+    <div id="c-title" class="clip" data-start="3.8" data-duration="11.2" data-track-index="2">
+      <div class="title-wrap">
+        <div class="kicker">Solución</div>
+        <div class="line" id="c-line1">Sistema de Inventario</div>
+        <div class="line accent" id="c-line2">Panadería El Dorado</div>
+      </div>
+    </div>
+    <div id="c-frame" class="clip" data-start="5" data-duration="10" data-track-index="3">
+      <div class="frame" id="c-shot"><img src="assets/capturas/v2/dashboard-01-cargado.png" alt="Panel administrativo" /></div>
+      <div class="frame-label">Panel administrativo · captura real</div>
+    </div>
+  </div>
+  <script>
+    const CARDS = [
+      ["Stock", "Pan de yema · ¿cuánto queda?", "", 170, 150],
+      ["Venta", "Registro pendiente", "alt", 640, 110],
+      ["Encargo", "Anticipo por confirmar", "warn", 1160, 170],
+      ["Merma", "Motivo sin anotar", "warn", 1580, 380],
+      ["Lista", "Hoja de cálculo 3", "", 300, 470],
+      ["Pedido", "Entregar ¿cuándo?", "alt", 900, 430],
+      ["Inventario", "Conteo sin cuadrar", "warn", 1330, 610],
+      ["Cliente", "Teléfono en nota", "", 120, 760],
+      ["Recibo", "Sin registrar", "alt", 620, 800]
+    ];
+    // Final grid: 3 columns x 3 rows on the left, matching the module layout
+    const GRID = [[120,200],[510,200],[900,200],[120,380],[510,380],[900,380],[120,560],[510,560],[900,560]];
+    const wrap = document.getElementById("c-cards");
+    const cards = CARDS.map(([tag, text, kind, x, y], i) => {
+      const d = document.createElement("div"); d.className = "card " + kind; d.id = "c-card" + i;
+      d.style.left = x + "px"; d.style.top = y + "px";
+      d.innerHTML = "<small>" + tag + "</small>" + text; wrap.appendChild(d);
+      return { el: d, x, y };
+    });
+    const mods = ["Inventario", "Ventas", "Encargos", "Estadísticas", "Mermas", "Clientes"];
+    const modWrap = document.getElementById("c-mods");
+    const modEls = mods.map((m, i) => {
+      const d = document.createElement("div"); d.className = "mod"; d.id = "c-mod" + i; d.textContent = m;
+      d.style.left = (100 + (i % 3) * 300) + "px"; d.style.top = (200 + Math.floor(i / 3) * 180) + "px";
+      modWrap.appendChild(d); return d;
+    });
+    // Split the two title lines into words for a staggered kinetic entrance
+    ["c-line1", "c-line2"].forEach(id => {
+      const el = document.getElementById(id);
+      const words = el.textContent.trim().split(" ");
+      el.innerHTML = words.map(w => '<span class="w">' + w + '</span>').join(" ");
+    });
+
+    const tl = gsap.timeline({ paused: true });
+    // 1) Scattered records slide into a grid
+    cards.forEach((c, i) => {
+      const [gx, gy] = GRID[i];
+      tl.to(c.el, { x: gx - c.x, y: gy - c.y, rotation: 0, duration: 1.4, ease: "power3.inOut" }, 0.2 + i * 0.05);
+    });
+    // 2) Records fold away; the grid becomes modules
+    cards.forEach((c, i) => {
+      tl.to(c.el, { opacity: 0, scale: 0.85, duration: 0.5, ease: "power2.in" }, 2.8 + i * 0.05);
+    });
+    modEls.forEach((m, i) => {
+      tl.fromTo(m, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 8.2 + i * 0.12);
+    });
+    // 3) Kinetic title: words rise into place
+    tl.fromTo("#c-line1 .w", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.14 }, 4.2);
+    tl.fromTo("#c-line2 .w", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.16 }, 5.0);
+    // 4) Real dashboard is revealed from the left edge and pushes in slightly
+    tl.to("#c-shot", { clipPath: "inset(0 0% 0 0%)", duration: 1.6, ease: "power3.inOut" }, 6.0);
+    tl.fromTo("#c-shot img", { scale: 1.12 }, { scale: 1.0, duration: 6.0, ease: "none" }, 6.0);
+    tl.fromTo(".frame-label", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 7.2);
+    // 5) Everything clears toward the next scene
+    tl.to(".title-wrap", { opacity: 0, duration: 0.5, ease: "power2.in" }, 7.9);
+    tl.to("#c-shot", { clipPath: "inset(0 0 0 100%)", duration: 0.9, ease: "power2.inOut" }, 13.1);
+    tl.to(".frame-label", { opacity: 0, duration: 0.5 }, 12.6);
+    tl.to("#c-mods", { opacity: 0, duration: 0.6 }, 13.0);
+    window.__timelines["c"] = tl;
+  </script>
+</template>

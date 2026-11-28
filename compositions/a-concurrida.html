@@ -1,0 +1,366 @@
+<template>
+  <style>
+    #root {
+      --night: #0B1F2A; --night2: #14303D; --coral: #F26B3A; --gold: #F5B642; --aqua: #2EC4B6;
+      --sky: #8EC9D6; --cream: #FFF3DF; --peach: #FFC9A3; --plum: #5B2A6E; --violet: #7A4FD6;
+      position: absolute; inset: 0; overflow: hidden; background: var(--night);
+      font-family: "Inter", sans-serif; color: var(--cream);
+    }
+    #root svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .a-layer { position: absolute; inset: 0; }
+    .a-title { position: absolute; left: 110px; top: 58px; width: 900px; z-index: 6; }
+    .a-kicker { font-weight: 700; font-size: 30px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .a-h1 { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 84px; line-height: 1.0; letter-spacing: -0.02em; margin-top: 10px; }
+    .a-h1 .w { display: inline-block; opacity: 0; }
+    .a-h1 .hl { color: var(--coral); }
+    .a-sub { font-size: 32px; font-weight: 500; margin-top: 16px; color: var(--peach); opacity: 0; }
+    .a-bubble { position: absolute; z-index: 7; padding: 16px 26px; border-radius: 28px; background: var(--cream); color: var(--night);
+      font-family: "Outfit", sans-serif; font-weight: 700; font-size: 34px; line-height: 1.1; box-shadow: 0 14px 30px rgba(11,31,42,0.45); opacity: 0; white-space: nowrap; }
+    .a-bubble::after { content: ""; position: absolute; left: 34px; bottom: -16px; border: 14px solid transparent; border-top-color: var(--cream); border-bottom: 0; }
+    .a-bubble.alt { background: var(--gold); } .a-bubble.alt::after { border-top-color: var(--gold); }
+    .a-bubble.cor { background: var(--coral); color: var(--night); } .a-bubble.cor::after { border-top-color: var(--coral); }
+    #a-vignette { position: absolute; inset: 0; z-index: 8; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 55%, rgba(11,31,42,0) 55%, rgba(11,31,42,0.62) 100%); }
+    #a-scrim { position: absolute; left: 0; top: 0; width: 1180px; height: 470px; z-index: 5;
+      background: linear-gradient(105deg, rgba(11,31,42,0.9) 0%, rgba(11,31,42,0.72) 52%, rgba(11,31,42,0) 100%); }
+    #a-curtain { position: absolute; inset: 0; z-index: 9; background: var(--night); }
+  </style>
+
+  <div id="root" data-composition-id="a" data-width="1920" data-height="1080">
+    <div id="a-world" class="clip" data-start="0" data-duration="12.555" data-track-index="0">
+      <div id="a-cam" class="a-layer">
+        <svg id="a-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="a-g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2733"/><stop offset="1" stop-color="#1C3F4C"/></linearGradient>
+            <linearGradient id="a-g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EC9D6"/><stop offset="0.65" stop-color="#FFC9A3"/><stop offset="1" stop-color="#F5B642"/></linearGradient>
+            <linearGradient id="a-g-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3F2D"/><stop offset="1" stop-color="#3A1E1B"/></linearGradient>
+            <linearGradient id="a-g-counter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F8C93"/><stop offset="1" stop-color="#0F4F5C"/></linearGradient>
+            <linearGradient id="a-g-case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD28A" stop-opacity="0.55"/><stop offset="1" stop-color="#F28F4B" stop-opacity="0.25"/></linearGradient>
+            <radialGradient id="a-g-lamp" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#FFE3A8" stop-opacity="0.85"/><stop offset="1" stop-color="#FFC9A3" stop-opacity="0"/></radialGradient>
+            <radialGradient id="a-g-oven" cx="0.5" cy="0.7" r="0.7"><stop offset="0" stop-color="#FFE08A"/><stop offset="0.45" stop-color="#F5B642"/><stop offset="1" stop-color="#F26B3A"/></radialGradient>
+            <radialGradient id="a-g-ovenglow" cx="0.5" cy="0.6" r="0.6"><stop offset="0" stop-color="#F5B642" stop-opacity="0.55"/><stop offset="1" stop-color="#F26B3A" stop-opacity="0"/></radialGradient>
+            <linearGradient id="a-g-shaft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3B8" stop-opacity="0.34"/><stop offset="1" stop-color="#FFE3B8" stop-opacity="0"/></linearGradient>
+            <filter id="a-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+            <filter id="a-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+
+          <!-- WALL, WINDOW, LAMPS, MENU BOARD -->
+          <g id="a-wall">
+            <rect x="-60" y="-40" width="2040" height="900" fill="url(#a-g-wall)"/>
+            <g id="a-tiles" opacity="0.18" stroke="#8EC9D6" stroke-width="2"></g>
+            <!-- window -->
+            <g id="a-window">
+              <rect x="1010" y="70" width="400" height="290" rx="8" fill="url(#a-g-sky)"/>
+              <circle cx="1230" cy="250" r="62" fill="#F26B3A" opacity="0.92"/>
+              <path d="M1010 360 L1010 292 L1050 292 L1050 252 L1096 252 L1096 300 L1150 300 L1150 232 L1208 232 L1208 300 L1290 300 L1290 266 L1340 266 L1340 310 L1410 310 L1410 360Z" fill="#0E2733" opacity="0.88"/>
+              <rect x="1010" y="70" width="400" height="290" rx="8" fill="none" stroke="#2A1A14" stroke-width="16"/>
+              <path d="M1210 70 V360 M1010 215 H1410" stroke="#2A1A14" stroke-width="10"/>
+            </g>
+            <polygon id="a-shaft" points="1040,360 1400,360 1040,880 520,880" fill="url(#a-g-shaft)"/>
+            <!-- chalkboard -->
+            <g id="a-board">
+              <rect x="1500" y="86" width="360" height="270" rx="10" fill="#2A1A14"/>
+              <rect x="1514" y="100" width="332" height="242" rx="6" fill="#15343F"/>
+              <text x="1680" y="156" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="34" fill="#F5B642" letter-spacing="2">HOY HORNEAMOS</text>
+              <g font-family="Outfit" font-weight="600" font-size="31" fill="#FFF3DF" opacity="0.92">
+                <text x="1546" y="206">Baguette</text><text x="1546" y="247">Conchas</text><text x="1546" y="288">Cuernitos</text><text x="1546" y="329" fill="#FFC9A3">Pan de yema</text>
+              </g>
+              <path d="M1752 196 q16 -10 32 0 M1752 237 q16 -10 32 0 M1752 278 q16 -10 32 0" stroke="#F26B3A" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- pendant lamps -->
+            <g id="a-lamps"></g>
+          </g>
+
+          <!-- BACK AREA: shelves, oven, bread racks -->
+          <g id="a-back">
+            <g id="a-oven-glow"><ellipse cx="300" cy="560" rx="330" ry="260" fill="url(#a-g-ovenglow)"/></g>
+            <!-- oven -->
+            <g id="a-oven">
+              <rect x="90" y="400" width="420" height="400" rx="14" fill="#8C3B2B"/>
+              <g id="a-bricks" stroke="#5E261D" stroke-width="3" opacity="0.7"></g>
+              <path d="M150 800 V610 Q150 470 300 470 Q450 470 450 610 V800Z" fill="#1D0F12"/>
+              <path d="M178 800 V620 Q178 500 300 500 Q422 500 422 620 V800Z" fill="url(#a-g-oven)"/>
+              <rect id="a-oven-pulse" x="178" y="500" width="244" height="300" fill="#FFE08A" opacity="0" />
+              <rect x="150" y="676" width="300" height="12" fill="#3A1E1B"/>
+              <rect x="120" y="396" width="360" height="22" rx="6" fill="#5E261D"/>
+              <rect x="226" y="340" width="68" height="60" fill="#5E261D"/>
+              <g id="a-oven-tray"></g>
+            </g>
+            <!-- racks with baskets (right of oven) -->
+            <g id="a-racks"></g>
+            <g id="a-steam"></g>
+          </g>
+
+          <!-- FLOOR -->
+          <g id="a-floor">
+            <rect x="-60" y="800" width="2040" height="300" fill="url(#a-g-floor)"/>
+            <g id="a-floortiles" opacity="0.22" stroke="#FFC9A3" stroke-width="2"></g>
+          </g>
+
+          <!-- COUNTER + DISPLAY CASE -->
+          <g id="a-counter">
+            <g id="a-case">
+              <rect x="690" y="410" width="900" height="340" rx="10" fill="#1B0F10"/>
+              <rect x="712" y="432" width="856" height="296" fill="url(#a-g-case)"/>
+              <g id="a-shelves"></g>
+              <g id="a-case-bread"></g>
+              <g id="a-tags"></g>
+              <polygon points="740,432 880,432 790,728 712,728" fill="#FFFFFF" opacity="0.13"/>
+              <polygon points="930,432 1000,432 912,728 862,728" fill="#FFFFFF" opacity="0.08"/>
+              <rect x="690" y="410" width="900" height="340" rx="10" fill="none" stroke="#3B2417" stroke-width="22"/>
+              <rect x="690" y="410" width="900" height="14" fill="#5A3622"/>
+            </g>
+            <g id="a-staff"></g>
+            <!-- counter body -->
+            <rect x="560" y="742" width="1500" height="26" rx="8" fill="#FFF3DF"/>
+            <rect x="570" y="768" width="1500" height="142" fill="url(#a-g-counter)"/>
+            <g id="a-countertiles" stroke="#0A3944" stroke-width="2" opacity="0.7"></g>
+            <rect x="570" y="898" width="1500" height="18" fill="#0B2F38"/>
+            <!-- register + bags -->
+            <g id="a-register">
+              <rect x="1640" y="660" width="132" height="84" rx="8" fill="#2A1A14"/>
+              <rect x="1654" y="672" width="104" height="34" rx="4" fill="#8EC9D6"/>
+              <rect x="1650" y="712" width="112" height="22" rx="4" fill="#F5B642"/>
+              <rect x="1600" y="690" width="26" height="54" fill="#F26B3A"/>
+              <g id="a-bags"></g>
+            </g>
+            <g id="a-cloche">
+              <ellipse cx="610" cy="738" rx="70" ry="9" fill="#2A1A14"/>
+              <path d="M548 736 Q548 640 610 640 Q672 640 672 736Z" fill="#8EC9D6" opacity="0.4"/>
+              <path d="M548 736 Q548 640 610 640 Q672 640 672 736Z" fill="none" stroke="#FFF3DF" stroke-width="4" opacity="0.8"/>
+              <circle cx="610" cy="634" r="9" fill="#FFF3DF"/>
+              <g id="a-cloche-bread"></g>
+            </g>
+          </g>
+
+          <!-- CUSTOMERS -->
+          <g id="a-people"></g>
+
+          <!-- FOREGROUND -->
+          <g id="a-fore">
+            <g filter="url(#a-blur)" opacity="0.95">
+              <path d="M-40 1100 L-40 880 Q60 840 220 880 L300 1100Z" fill="#7A3F2D"/>
+              <circle cx="40" cy="880" r="68" fill="#C97A2E"/><circle cx="150" cy="905" r="58" fill="#E8A04A"/>
+              <ellipse cx="260" cy="880" rx="90" ry="26" fill="#C97A2E" transform="rotate(-24 260 880)"/>
+            </g>
+            <g filter="url(#a-blur)" opacity="0.9">
+              <path d="M1830 1100 Q1850 900 1960 860 L1960 1100Z" fill="#0F4F5C"/>
+              <path d="M1860 900 Q1840 800 1790 760 Q1900 780 1910 900Z" fill="#2EC4B6"/>
+              <path d="M1880 900 Q1900 780 1860 700 Q1960 760 1940 900Z" fill="#1F8C93"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div id="a-scrim"></div>
+      <div id="a-vignette"></div>
+      <div class="a-title" id="a-title">
+        <div class="a-kicker" id="a-kicker">Una mañana en la panadería</div>
+        <div class="a-h1" id="a-h1"><span class="w">Mucha</span> <span class="w">gente,</span><br/><span class="w hl">muchos</span> <span class="w hl">pedidos</span></div>
+        <div class="a-sub" id="a-sub">Mostrador, cola y cocina trabajando al mismo tiempo</div>
+      </div>
+      <div class="a-bubble" id="a-b1" style="left: 1130px; top: 540px;">¿Todavía hay pan de yema?</div>
+      <div class="a-bubble alt" id="a-b2" style="left: 90px; top: 478px;">Quiero encargar para mañana…</div>
+      <div class="a-bubble cor" id="a-b3" style="left: 1420px; top: 330px;">¿Efectivo o tarjeta?</div>
+      <div id="a-curtain"></div>
+    </div>
+  </div>
+
+  <script>
+    // deterministic pseudo-random for decoration jitter
+    let _s = 20260;
+    const rnd = () => { _s = (_s * 16807) % 2147483647; return (_s - 1) / 2147483646; };
+    const NS = "http://www.w3.org/2000/svg";
+    const $ = (id) => document.getElementById(id);
+    const add = (parent, html) => { parent.insertAdjacentHTML("beforeend", html); };
+
+    /* ---------- bread vocabulary (origin at centre) ---------- */
+    const bread = {
+      baguette: (len = 150, rot = 0) => `<g transform="rotate(${rot})"><rect x="${-len/2}" y="-14" width="${len}" height="28" rx="14" fill="#C9782D"/><rect x="${-len/2+8}" y="-11" width="${len-16}" height="12" rx="6" fill="#E8A04A"/>${[-0.3,-0.1,0.1,0.3].map(f=>`<path d="M${len*f-8} 6 L${len*f+4} -8" stroke="#F6D08A" stroke-width="6" stroke-linecap="round"/>`).join("")}</g>`,
+      boule: (r = 44, rot = 0) => `<g transform="rotate(${rot})"><circle r="${r}" fill="#C57629"/><path d="M${-r*0.7} ${-r*0.2} A${r*0.8} ${r*0.8} 0 0 1 ${r*0.6} ${-r*0.55}" stroke="#E8A04A" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M${-r*0.4} ${-r*0.35} L${r*0.4} ${r*0.35} M${r*0.4} ${-r*0.35} L${-r*0.4} ${r*0.35}" stroke="#F6D08A" stroke-width="6" stroke-linecap="round"/></g>`,
+      croissant: (s = 1, rot = 0) => `<g transform="rotate(${rot}) scale(${s})"><path d="M-56 14 C-60 -22 -28 -40 0 -40 C28 -40 60 -22 56 14 C46 4 34 -6 22 -8 C12 -2 -12 -2 -22 -8 C-34 -6 -46 4 -56 14Z" fill="#E5A03F"/><path d="M-22 -8 C-20 -24 -10 -36 0 -40 M22 -8 C20 -24 10 -36 0 -40 M-40 2 C-38 -16 -30 -30 -22 -36 M40 2 C38 -16 30 -30 22 -36" stroke="#B5671F" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-30 -22 C-12 -34 12 -34 30 -22" stroke="#F8D285" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
+      concha: (r = 36, top = "#F27A9A") => `<g><ellipse cx="0" cy="8" rx="${r}" ry="${r*0.72}" fill="#F0C98A"/><ellipse cx="0" cy="-2" rx="${r*0.92}" ry="${r*0.6}" fill="${top}"/><path d="M${-r*0.5} ${-r*0.35} q${r*0.18} ${r*0.5} 0 ${r*0.8} M0 ${-r*0.55} q${r*0.14} ${r*0.55} 0 ${r*0.95} M${r*0.5} ${-r*0.35} q${-r*0.18} ${r*0.5} 0 ${r*0.8}" stroke="#FFF3DF" stroke-width="3" fill="none" opacity="0.8" stroke-linecap="round"/></g>`,
+      bun: (r = 30) => `<g><ellipse rx="${r}" ry="${r*0.78}" fill="#D98B3B"/><ellipse cx="${-r*0.18}" cy="${-r*0.28}" rx="${r*0.55}" ry="${r*0.28}" fill="#EDB368"/><path d="M${-r*0.1} ${-r*0.6} q${r*0.2} ${r*0.5} 0 ${r*1}" stroke="#A9601F" stroke-width="3" fill="none"/></g>`,
+      donut: (r = 34, glaze = "#F26B3A") => `<g><circle r="${r}" fill="#D98B3B"/><path d="M0 ${-r*0.88} A${r*0.88} ${r*0.88} 0 1 1 0 ${r*0.88} A${r*0.88} ${r*0.88} 0 1 1 0 ${-r*0.88}Z M0 ${-r*0.3} A${r*0.3} ${r*0.3} 0 1 0 0 ${r*0.3} A${r*0.3} ${r*0.3} 0 1 0 0 ${-r*0.3}Z" fill="${glaze}" fill-rule="evenodd"/>${[0,1,2,3,4,5].map(i=>`<rect x="${Math.cos(i*1.05)*r*0.58-5}" y="${Math.sin(i*1.05)*r*0.58-2}" width="10" height="4" rx="2" fill="#FFF3DF" transform="rotate(${i*40} ${Math.cos(i*1.05)*r*0.58} ${Math.sin(i*1.05)*r*0.58})"/>`).join("")}</g>`,
+      loaf: (w = 110, h = 56) => `<g><path d="M${-w/2} ${h/2} V${-h/6} Q${-w/2} ${-h/2} ${-w/4} ${-h/2} H${w/4} Q${w/2} ${-h/2} ${w/2} ${-h/6} V${h/2}Z" fill="#C57629"/><path d="M${-w/2+8} ${-h/6} Q${-w/2+10} ${-h/2+8} ${-w/4} ${-h/2+8} H${w/4} Q${w/2-10} ${-h/2+8} ${w/2-8} ${-h/6}" stroke="#E8A04A" stroke-width="7" fill="none" stroke-linecap="round"/></g>`,
+      yema: (r = 32) => `<g><ellipse rx="${r}" ry="${r*0.7}" fill="#F0C98A"/><ellipse cy="${-r*0.1}" rx="${r*0.8}" ry="${r*0.46}" fill="#F5B642"/><circle cx="${-r*0.2}" cy="${-r*0.2}" r="4" fill="#FFF3DF" opacity="0.8"/><circle cx="${r*0.25}" cy="${-r*0.05}" r="3" fill="#FFF3DF" opacity="0.8"/></g>`,
+    };
+    const breadAt = (kind, x, y, ...a) => `<g transform="translate(${x} ${y})">${bread[kind](...a)}</g>`;
+
+    /* ---------- wall tiles, floor tiles, counter tiles, bricks ---------- */
+    (() => {
+      let h = ""; for (let y = 0; y < 800; y += 56) { h += `<path d="M-60 ${y}H1980"/>`; for (let x = ((y / 56) % 2 ? 0 : 56); x < 1980; x += 112) h += `<path d="M${x} ${y}v56"/>`; }
+      add($("a-tiles"), h);
+      let f = ""; for (let i = -6; i < 28; i++) f += `<path d="M${i * 120} 800 L${960 + (i * 120 - 960) * 2.6} 1100"/>`; f += `<path d="M-60 880H1980M-60 960H1980M-60 1050H1980"/>`;
+      add($("a-floortiles"), f);
+      let c = ""; for (let x = 570; x < 2070; x += 60) c += `<path d="M${x} 768v130"/>`; c += `<path d="M570 810H2070M570 854H2070"/>`;
+      add($("a-countertiles"), c);
+      let b = ""; for (let y = 400; y < 800; y += 40) { b += `<path d="M90 ${y}H510"/>`; for (let x = 90 + ((y / 40) % 2 ? 0 : 35); x < 510; x += 70) b += `<path d="M${x} ${y}v40"/>`; }
+      add($("a-bricks"), b);
+    })();
+
+    /* ---------- pendant lamps ---------- */
+    [[880, 200], [1460, 215]].forEach(([x, len], i) => {
+      add($("a-lamps"), `<g id="a-lamp${i}"><path d="M${x} -20 V${len}" stroke="#2A1A14" stroke-width="5"/><path d="M${x-48} ${len+52} Q${x-40} ${len} ${x} ${len} Q${x+40} ${len} ${x+48} ${len+52}Z" fill="${i%2 ? '#F26B3A' : '#F5B642'}"/><ellipse cx="${x}" cy="${len+52}" rx="48" ry="9" fill="#FFE3A8"/><ellipse class="a-lampglow" cx="${x}" cy="${len+60}" rx="170" ry="300" fill="url(#a-g-lamp)" opacity="0.4"/></g>`);
+    });
+
+    /* ---------- racks with baskets ---------- */
+    (() => {
+      let h = `<rect x="560" y="400" width="30" height="400" fill="#4B2A1B"/><rect x="540" y="400" width="12" height="400" fill="#2A1A14"/>`;
+      [[470, 0], [560, 1], [650, 2]].forEach(([y, k]) => { h += `<rect x="520" y="${y}" width="190" height="14" rx="4" fill="#6B3A22"/>`; });
+      add($("a-racks"), h);
+      // baskets on the three levels: baguettes standing, loaves, rolls
+      [[530, 466, "baguettes"], [622, 556, "boules"], [530, 646, "buns"]].forEach(([x, y, kind], i) => {
+        let g = "";
+        if (kind === "baguettes") for (let k = 0; k < 6; k++) g += `<g transform="translate(${x + 14 + k * 24} ${y - 22}) rotate(${-10 + k * 4})"><rect x="-10" y="-70" width="20" height="84" rx="10" fill="#C9782D"/><rect x="-6" y="-66" width="7" height="60" rx="4" fill="#E8A04A"/></g>`;
+        if (kind === "boules") for (let k = 0; k < 3; k++) g += breadAt("boule", x + 36 + k * 52, y - 30, 28 + (k % 2) * 3, k * 14);
+        if (kind === "buns") for (let k = 0; k < 4; k++) g += breadAt("bun", x + 30 + k * 40, y - 22, 24);
+        g += `<path d="M${x-6} ${y-8} H${x+170} L${x+156} ${y+34} H${x+8}Z" fill="#B0763B"/><path d="M${x-2} ${y+4} H${x+166} M${x+4} ${y+18} H${x+160}" stroke="#7B4B22" stroke-width="3"/>`;
+        add($("a-racks"), g);
+      });
+      // oven tray with rolls
+      let t = ""; for (let k = 0; k < 5; k++) t += breadAt("bun", 205 + k * 48, 666, 26);
+      t += `<rect x="170" y="682" width="260" height="10" rx="4" fill="#8E8E96"/>`;
+      add($("a-oven-tray"), t);
+      // steam wisps
+      for (let k = 0; k < 4; k++) add($("a-steam"), `<path class="a-wisp" d="M${220 + k * 60} 320 q-22 -34 0 -66 q22 -34 0 -66" stroke="#FFF3DF" stroke-width="7" fill="none" stroke-linecap="round" opacity="0"/>`);
+    })();
+
+    /* ---------- display case: three shelves of bread ---------- */
+    (() => {
+      const shelfY = [545, 640, 728];
+      shelfY.forEach((y, i) => { if (i < 2) add($("a-shelves"), `<rect x="712" y="${y}" width="856" height="10" fill="#5A3622"/><rect x="712" y="${y+10}" width="856" height="5" fill="#FFE3A8" opacity="0.55"/>`); });
+      const rows = [
+        { y: 545, items: ["croissant", "croissant", "concha", "concha", "donut", "donut", "concha", "croissant", "croissant", "yema", "yema"] },
+        { y: 640, items: ["baguette", "baguette", "bun", "bun", "boule", "boule", "loaf", "bun", "bun", "boule"] },
+        { y: 728, items: ["concha", "concha", "donut", "bun", "boule", "boule", "bun", "concha", "yema", "croissant", "croissant", "bun"] },
+      ];
+      const tops = ["#F27A9A", "#F5B642", "#FFF3DF", "#F27A9A"];
+      rows.forEach((row, ri) => {
+        const n = row.items.length, x0 = 750, x1 = 1530, step = (x1 - x0) / (n - 1);
+        row.items.forEach((k, i) => {
+          const x = x0 + i * step + (rnd() - 0.5) * 8, base = row.y - 4;
+          let g = "";
+          if (k === "croissant") g = breadAt("croissant", x, base - 34, 0.78, (rnd() - 0.5) * 16);
+          if (k === "concha") g = breadAt("concha", x, base - 24, 34, tops[(i + ri) % 4]);
+          if (k === "donut") g = breadAt("donut", x, base - 30, 32, ["#F26B3A", "#F27A9A", "#2EC4B6", "#F5B642"][(i + ri) % 4]);
+          if (k === "yema") g = breadAt("yema", x, base - 22, 32);
+          if (k === "bun") g = breadAt("bun", x, base - 24, 30);
+          if (k === "boule") g = breadAt("boule", x, base - 36, 38 + (i % 2) * 2, (rnd() - 0.5) * 40);
+          if (k === "baguette") g = breadAt("baguette", x, base - 20, 110, i % 2 ? -8 : 6);
+          if (k === "loaf") g = breadAt("loaf", x, base - 30, 96, 52);
+          add($("a-case-bread"), g);
+        });
+      });
+      // price tags
+      [[800, 556], [1040, 650], [1280, 556], [1480, 650]].forEach(([x, y], i) => {
+        add($("a-tags"), `<g transform="translate(${x} ${y}) rotate(${i % 2 ? 4 : -4})"><rect x="-34" y="0" width="68" height="30" rx="5" fill="#FFF3DF"/><rect x="-26" y="8" width="52" height="5" rx="2" fill="#F26B3A"/><rect x="-26" y="18" width="34" height="5" rx="2" fill="#14303D" opacity="0.6"/></g>`);
+      });
+      // bread under the cloche, bags on counter
+      add($("a-cloche-bread"), breadAt("croissant", 610, 718, 0.62, 0) + breadAt("concha", 574, 722, 18, "#F27A9A") + breadAt("concha", 648, 722, 18, "#F5B642"));
+      add($("a-bags"), `<g><path d="M1500 744 L1492 676 H1560 L1552 744Z" fill="#F0C98A"/><path d="M1492 676 l14 -12 h40 l14 12" fill="#D9A867"/><rect x="1498" y="700" width="48" height="10" fill="#F26B3A"/></g><g><path d="M1566 744 L1560 690 H1612 L1606 744Z" fill="#FFF3DF"/><rect x="1564" y="712" width="44" height="8" fill="#2EC4B6"/></g>`);
+    })();
+
+    /* ---------- people ---------- */
+    // limb: upper arm + forearm as nested groups so poses are two angles
+    const person = (o) => {
+      const id = o.id, sk = o.skin, top = o.top, bot = o.bottom, hair = o.hair;
+      const arm = (side, p) => {
+        const sx = side * 46;
+        return `<g transform="translate(${sx} -318)"><g id="${id}-ua${side > 0 ? 'R' : 'L'}"><path d="M0 0 L0 74" stroke="${top}" stroke-width="23" stroke-linecap="round"/><g transform="translate(0 74)"><g id="${id}-fa${side > 0 ? 'R' : 'L'}"><path d="M0 0 L0 70" stroke="${o.sleeve || top}" stroke-width="20" stroke-linecap="round"/><circle cx="0" cy="76" r="12" fill="${sk}"/>${p || ""}</g></g></g></g>`;
+      };
+      const hairShape = {
+        short: `<path d="M-31 -400 Q-30 -440 0 -442 Q32 -440 31 -400 Q20 -420 0 -418 Q-20 -420 -31 -400Z" fill="${hair}"/>`,
+        long: `<path d="M-34 -398 Q-36 -446 0 -446 Q36 -446 34 -398 L38 -330 Q22 -320 18 -340 L18 -400 Q0 -424 -18 -400 L-18 -340 Q-22 -320 -38 -330Z" fill="${hair}"/>`,
+        bun: `<circle cx="0" cy="-452" r="20" fill="${hair}"/><path d="M-31 -398 Q-30 -440 0 -442 Q32 -440 31 -398 Q18 -422 0 -420 Q-18 -422 -31 -398Z" fill="${hair}"/>`,
+        curly: `<g fill="${hair}"><circle cx="-24" cy="-420" r="18"/><circle cx="0" cy="-432" r="20"/><circle cx="24" cy="-420" r="18"/><circle cx="-30" cy="-398" r="12"/><circle cx="30" cy="-398" r="12"/></g>`,
+        cap: `<path d="M-33 -404 Q-34 -452 0 -452 Q34 -452 33 -404Z" fill="#FFF3DF"/><rect x="-36" y="-410" width="72" height="12" rx="6" fill="#FFF3DF"/><path d="M-33 -404 H33" stroke="#D9C8AE" stroke-width="3"/>`,
+        none: "",
+      }[o.hairStyle || "short"];
+      const face = o.back ? "" : `<circle cx="-11" cy="-388" r="3.6" fill="#2A1A14"/><circle cx="11" cy="-388" r="3.6" fill="#2A1A14"/><path d="M-9 -372 Q0 -364 9 -372" stroke="#2A1A14" stroke-width="3.4" fill="none" stroke-linecap="round"/>${o.blush ? `<circle cx="-20" cy="-376" r="6" fill="#F27A9A" opacity="0.5"/><circle cx="20" cy="-376" r="6" fill="#F27A9A" opacity="0.5"/>` : ""}`;
+      return `<g transform="translate(${o.x} ${o.y}) scale(${o.s})"><g id="${id}-pos"><g id="${id}">
+        <ellipse cx="0" cy="2" rx="60" ry="9" fill="#000" opacity="0.28"/>
+        <g id="${id}-legs"><path d="M-28 -182 H-3 L-6 -8 H-24Z" fill="${bot}"/><path d="M3 -182 H28 L24 -8 H6Z" fill="${bot}"/><path d="M-30 -10 H-3 Q0 -2 -4 0 H-30Q-34 -6 -30 -10Z" fill="${o.shoe || "#241714"}"/><path d="M3 -10 H30 Q34 -6 30 0 H4 Q0 -2 3 -10Z" fill="${o.shoe || "#241714"}"/></g>${o.dress ? `<path d="M-40 -200 Q-62 -120 -66 -56 Q0 -40 66 -56 Q62 -120 40 -200Z" fill="${o.dress}"/><path d="M-64 -62 Q0 -46 64 -62" stroke="#00000022" stroke-width="5" fill="none"/>` : ""}
+        ${arm(-1, o.handL)}
+        <path d="M-42 -328 Q-47 -296 -37 -246 Q-33 -212 -41 -176 H41 Q33 -212 37 -246 Q47 -296 42 -328 Q0 -343 -42 -328Z" fill="${top}"/>
+        ${o.apron ? `<path d="M-34 -312 H34 L42 -176 H-42Z" fill="${o.apron}"/><rect x="-34" y="-312" width="68" height="8" fill="${o.apron}"/>` : ""}
+        ${o.stripe ? `<rect x="-46" y="-262" width="92" height="14" fill="${o.stripe}" opacity="0.9"/>` : ""}
+        <rect x="-10" y="-352" width="20" height="30" rx="8" fill="${sk}"/>
+        <g id="${id}-head"><ellipse cx="0" cy="-394" rx="32" ry="37" fill="${sk}"/>${hairShape}${face}</g>
+        ${arm(1, o.handR)}
+      </g></g></g>`;
+    };
+    const PEOPLE = [
+      // behind the counter (smaller, partly hidden by it)
+      { id: "p-baker", staff: 1, x: 640, y: 770, s: 0.84, skin: "#C98B62", top: "#FFF3DF", bottom: "#2A3B47", hair: "#2A1A14", hairStyle: "cap", apron: "#F26B3A", handR: `<rect x="-60" y="60" width="130" height="14" rx="4" fill="#8E8E96"/><g transform="translate(-4 42)">${bread.bun(18)}</g><g transform="translate(34 42)">${bread.bun(18)}</g>` },
+      { id: "p-cash", staff: 1, x: 1745, y: 770, s: 0.88, skin: "#F0B88E", top: "#2EC4B6", bottom: "#14303D", hair: "#7A2E1F", hairStyle: "bun", apron: "#FFF3DF", blush: 1, handL: `<g transform="translate(-6 70)"><path d="M0 0 L-38 -58 H6 L6 0Z" fill="#F0C98A"/><rect x="-32" y="-30" width="34" height="8" fill="#F26B3A"/></g>` },
+      // customers in front of the counter
+      { id: "p-c1", x: 1020, y: 1010, s: 0.96, skin: "#E8A97C", top: "#7A4FD6", bottom: "#E8A97C", dress: "#7A4FD6", shoe: "#F26B3A", hair: "#2A1A14", hairStyle: "long", back: false, blush: 1, handR: "" },
+      { id: "p-c2", x: 330, y: 1018, s: 1.02, skin: "#8A5A3C", top: "#F5B642", bottom: "#5B2A6E", hair: "#1A1210", hairStyle: "short", handL: `<g transform="translate(0 78) rotate(-10)"><rect x="-17" y="-28" width="34" height="56" rx="6" fill="#14303D"/><rect x="-13" y="-24" width="26" height="46" rx="3" fill="#8EC9D6"/></g>`, handR: `<g transform="translate(0 78) rotate(10)"><rect x="-17" y="-28" width="0" height="0" fill="none"/></g>` },
+      { id: "p-c3", x: 1330, y: 1030, s: 0.96, skin: "#F2C29B", top: "#F26B3A", bottom: "#0F4F5C", shoe: "#FFF3DF", hair: "#C98B3B", hairStyle: "curly", blush: 1, handL: `<g transform="translate(0 74) rotate(-90)"><rect x="-10" y="-10" width="20" height="110" rx="10" fill="#C9782D"/></g>` },
+      { id: "p-c4", x: 1560, y: 1010, s: 0.92, skin: "#C98B62", top: "#FFC9A3", bottom: "#3A4B57", hair: "#6B6B73", hairStyle: "short", stripe: "#F26B3A", handR: `<g transform="translate(6 70)"><path d="M0 0 L-12 -66 H44 L34 0Z" fill="#FFF3DF"/><rect x="-6" y="-38" width="40" height="8" fill="#2EC4B6"/></g>` },
+    ];
+    PEOPLE.forEach(p => add($(p.staff ? "a-staff" : "a-people"), person(p)));
+
+    /* ---------- timeline ---------- */
+    const tl = gsap.timeline({ paused: true });
+    const bodies = ["p-baker", "p-cash", "p-c1", "p-c2", "p-c3", "p-c4"];
+
+    // reveal from the dark: lamps ignite, then the room
+    tl.to("#a-curtain", { opacity: 0, duration: 1.1, ease: "power2.inOut" }, 0.0);
+    tl.fromTo(".a-lampglow", { opacity: 0 }, { opacity: 0.4, duration: 1.4, ease: "power2.out", stagger: 0.18 }, 0.2);
+
+    // slow dolly with parallax between layers
+    tl.fromTo("#a-cam", { scale: 1.0, x: 0, y: 0, transformOrigin: "62% 62%" }, { scale: 1.075, x: -26, y: -8, duration: 14, ease: "none" }, 0);
+    tl.fromTo("#a-wall", { x: 14 }, { x: -10, duration: 14, ease: "none" }, 0);
+    tl.fromTo("#a-back", { x: 8 }, { x: -6, duration: 14, ease: "none" }, 0);
+    tl.fromTo("#a-fore", { x: 0, scale: 1 }, { x: -70, scale: 1.08, duration: 14, ease: "none", transformOrigin: "50% 100%" }, 0);
+
+    // title: per-word blur-in, then the subtitle; the title lands and stays still
+    tl.fromTo("#a-kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.9);
+    tl.fromTo("#a-h1 .w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.16 }, 1.2);
+    tl.fromTo("#a-sub", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 2.6);
+
+    // ambient life: oven pulse, steam, gentle sway of every figure (finite, phase-shifted)
+    for (let i = 0; i < 7; i++) tl.to("#a-oven-pulse", { opacity: 0.22, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.4 + i * 1.9);
+    for (let i = 0; i < 4; i++) tl.fromTo(`.a-wisp:nth-of-type(${i + 1})`, { opacity: 0, y: 0 }, { opacity: 0.5, y: -40, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.6 + i * 1.2);
+    bodies.forEach((id, i) => {
+      tl.to(`#${id}`, { y: -4, rotation: i % 2 ? 0.8 : -0.8, svgOrigin: "0 0", duration: 1.25 + (i % 3) * 0.2, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0.2 + i * 0.17);
+      tl.to(`#${id}-head`, { rotation: i % 2 ? 3 : -3, svgOrigin: "0 -352", duration: 1.6 + (i % 2) * 0.3, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0.3 + i * 0.2);
+    });
+
+    // customers step into place (from the right)
+    [["p-c1", 1020, 1.3, 2.4], ["p-c3", 1330, 1.5, 2.8], ["p-c4", 1560, 1.7, 3.0], ["p-c2", 330, 1.2, 2.6]].forEach(([id, x, t, d]) => {
+      const dir = id === "p-c2" ? -1 : 1;
+      tl.fromTo(`#${id}-pos`, { x: dir * 420, opacity: 0 }, { x: 0, opacity: 1, duration: d, ease: "power3.out" }, t);
+      for (let k = 0; k < 5; k++) tl.fromTo(`#${id}-legs`, { y: 0 }, { y: -9, duration: d / 10, ease: "sine.inOut", yoyo: true, repeat: 1 }, t + k * (d / 5) * 0.8);
+    });
+
+    // gestures: customer points at the case, baker offers a tray, cashier hands over a bag
+    tl.fromTo("#p-c1-uaR", { rotation: 0 }, { rotation: -100, svgOrigin: "0 0", duration: 0.9, ease: "power3.out" }, 3.4);
+    tl.fromTo("#p-c1-faR", { rotation: 0 }, { rotation: -18, svgOrigin: "0 0", duration: 0.9, ease: "power3.out" }, 3.4);
+    tl.to("#p-c1-uaR", { rotation: -90, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 3 }, 4.4);
+    tl.to("#p-c1-uaR", { rotation: 0, duration: 0.8, ease: "power3.inOut" }, 8.6);
+    tl.fromTo("#p-baker-uaR", { rotation: 0 }, { rotation: -70, svgOrigin: "0 0", duration: 1.0, ease: "power3.out" }, 2.8);
+    tl.fromTo("#p-baker-faR", { rotation: 0 }, { rotation: -22, svgOrigin: "0 0", duration: 1.0, ease: "power3.out" }, 2.8);
+    tl.to("#p-baker-uaR", { rotation: -40, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 4.2);
+    tl.fromTo("#p-cash-uaL", { rotation: 0 }, { rotation: 74, svgOrigin: "0 0", duration: 0.9, ease: "power3.out" }, 5.4);
+    tl.to("#p-cash-uaL", { rotation: 86, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 3 }, 6.4);
+    tl.fromTo("#p-c4-uaR", { rotation: 0 }, { rotation: -48, svgOrigin: "0 0", duration: 0.9, ease: "power3.out" }, 5.6);
+    tl.fromTo("#p-c2-uaL", { rotation: 0 }, { rotation: 52, svgOrigin: "0 0", duration: 0.9, ease: "power3.out" }, 3.6);
+    tl.fromTo("#p-c2-faL", { rotation: 0 }, { rotation: 80, svgOrigin: "0 0", duration: 0.9, ease: "power3.out" }, 3.6);
+
+    // speech bubbles: pop with a small spring, linger for a read, leave together
+    [["#a-b1", 4.2, 5.0], ["#a-b2", 5.6, 4.6], ["#a-b3", 7.0, 4.0]].forEach(([id, t, hold]) => {
+      tl.fromTo(id, { opacity: 0, scale: 0.6, y: 16, transformOrigin: "34px 100%" }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, t);
+      tl.to(id, { opacity: 0, y: -12, duration: 0.4, ease: "power2.in" }, t + hold);
+    });
+
+    // exit: the room darkens as the camera settles on the display case
+    tl.to("#a-title", { opacity: 0, duration: 0.5, ease: "power2.in" }, 11.6);
+    tl.to("#a-curtain", { opacity: 1, duration: 1.1, ease: "power2.in" }, 12.9);
+    // retimed to the voice-over: the scene's 14 s of motion now last 12.555 s
+    tl.paused(false).timeScale(14 / 12.555);
+    window.__timelines["a"] = gsap.timeline({ paused: true }).add(tl, 0);
+  </script>
+</template>

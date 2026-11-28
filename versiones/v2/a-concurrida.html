@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; font-family: "Inter", sans-serif; color: #fff4e0; }
+    .clip { position: absolute; inset: 0; }
+    .world { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    .layer { position: absolute; inset: 0; }
+    .shelf { position: absolute; left: 0; width: 1920px; height: 14px; background: #5b3a20; }
+    .bread { position: absolute; width: 96px; height: 58px; border-radius: 50% 50% 42% 42%; box-shadow: inset 0 -10px 0 rgba(0,0,0,0.18); }
+    .counter-top { position: absolute; left: -40px; top: 600px; width: 2000px; height: 46px; background: #8a5a2e; border-radius: 6px; }
+    .counter-body { position: absolute; left: -40px; top: 646px; width: 2000px; height: 460px; background: #3b2415; }
+    .display { position: absolute; left: 0; top: 330px; width: 1920px; height: 270px; background: linear-gradient(180deg, rgba(255,230,190,0.10), rgba(255,230,190,0.02)); border-bottom: 3px solid rgba(255,230,190,0.25); }
+    .person { position: absolute; width: 110px; height: 230px; }
+    .person .head { position: absolute; left: 32px; top: 0; width: 46px; height: 46px; border-radius: 50%; }
+    .person .body { position: absolute; left: 6px; top: 52px; width: 98px; height: 178px; border-radius: 46px 46px 14px 14px; }
+    .ticket { position: absolute; padding: 16px 26px; border-radius: 14px; background: #fff4e0; color: #2a1c12; font-weight: 800; font-size: 32px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); border-left: 10px solid #d9822b; }
+    .glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 75% 35%, rgba(255,190,110,0.22), rgba(0,0,0,0) 60%); }
+    .caption { position: absolute; left: 90px; top: 90px; width: 1000px; padding: 26px 36px; border-radius: 20px; background: rgba(29,20,14,0.97); }
+    .kicker { font-weight: 700; font-size: 30px; letter-spacing: 0.18em; text-transform: uppercase; color: #d9822b; }
+    .title { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 72px; line-height: 1.05; margin-top: 10px; color: #fff4e0; }
+    .sub { font-size: 32px; color: rgba(255,244,224,0.9); margin-top: 12px; }
+  </style>
+  <div id="root" data-composition-id="a" data-width="1920" data-height="1080">
+    <div id="a-bg" class="clip" data-start="0" data-duration="13" data-track-index="0">
+      <div class="layer" style="background: radial-gradient(ellipse at 70% 30%, #4a3020 0%, #1d140e 70%);"></div>
+    </div>
+
+    <div id="a-world" class="clip" data-start="0" data-duration="13" data-track-index="1">
+      <div class="world" id="a-cam">
+        <div class="layer" id="a-back"></div>
+        <div class="layer" id="a-mid"></div>
+        <div class="layer" id="a-staff"></div>
+        <div class="layer" id="a-counter"></div>
+        <div class="layer" id="a-front"></div>
+        <div class="layer" id="a-tickets"></div>
+      </div>
+      <div class="glow"></div>
+    </div>
+
+    <div id="a-cap" class="clip" data-start="0.6" data-duration="12" data-track-index="2">
+      <div class="caption">
+        <div class="kicker">Una mañana en la panadería</div>
+        <div class="title">Mucha gente, muchos pedidos</div>
+        <div class="sub">Mostrador, cola y cocina trabajando al mismo tiempo</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const COL = ["#2f6f68", "#8b3a3a", "#b07a2a", "#4f5f8a", "#6b4a8a"];
+    const SKIN = ["#c68a5a", "#8d5a34", "#e0b08a"];
+    const BREAD = ["#c97a3a", "#e0a25e", "#f0c27a"];
+    const back = document.getElementById("a-back");
+    const mid = document.getElementById("a-mid");
+    const counter = document.getElementById("a-counter");
+    const front = document.getElementById("a-front");
+    const staff = document.getElementById("a-staff");
+    const tickets = document.getElementById("a-tickets");
+
+    // Back wall: two shelves of bread, generated deterministically
+    [250, 420].forEach((y, row) => {
+      const s = document.createElement("div"); s.className = "shelf"; s.style.top = (y + 60) + "px"; back.appendChild(s);
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement("div"); b.className = "bread";
+        b.style.left = (60 + i * 150 + (row % 2) * 40) + "px"; b.style.top = y + "px";
+        b.style.background = BREAD[(i + row) % 3]; back.appendChild(b);
+      }
+    });
+    // Display case and staff behind counter
+    const disp = document.createElement("div"); disp.className = "display"; mid.appendChild(disp);
+    function person(parent, x, y, colorIdx, skinIdx, id) {
+      const p = document.createElement("div"); p.className = "person"; p.id = id;
+      p.style.left = x + "px"; p.style.top = y + "px";
+      p.innerHTML = '<div class="head" style="background:' + SKIN[skinIdx] + '"></div><div class="body" style="background:' + COL[colorIdx] + '"></div>';
+      parent.appendChild(p); return p;
+    }
+    const worker = person(staff, 1400, 330, 0, 1, "a-worker");
+    person(staff, 1560, 340, 3, 2, "a-worker2");
+    // Counter in front of staff
+    const ct = document.createElement("div"); ct.className = "counter-top"; counter.appendChild(ct);
+    const cb = document.createElement("div"); cb.className = "counter-body"; counter.appendChild(cb);
+
+    // Customers in the foreground queue, entering from the left
+    const QX = [70, 260, 450, 640, 830, 1020, 1210];
+    const q = QX.map((x, i) => person(front, 0, 760, i % COL.length, i % SKIN.length, "a-c" + i));
+
+    // Tickets that appear over the counter
+    const TK = [["Pedido nuevo", 1150, 430], ["Encargo", 300, 430], ["Venta", 760, 470], ["Mermas", 1500, 470]];
+    const tk = TK.map(([t, x, y], i) => { const d = document.createElement("div"); d.className = "ticket"; d.textContent = t; d.style.left = x + "px"; d.style.top = y + "px"; tickets.appendChild(d); return d; });
+
+    const tl = gsap.timeline({ paused: true });
+    // Camera drift through the scene
+    tl.fromTo("#a-cam", { scale: 1.06, x: 40 }, { scale: 1.0, x: -20, duration: 13, ease: "none" }, 0);
+    // Staff bob and gentle parallax on the middle layer
+    tl.fromTo("#a-worker", { y: 0 }, { y: -10, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0.2);
+    tl.fromTo("#a-worker2", { y: 0 }, { y: -8, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 4 }, 1.0);
+    // Customers walk in one by one, then wait with a small bob
+    q.forEach((el, i) => {
+      const t = 0.8 + i * 0.85;
+      tl.fromTo(el, { x: -260, opacity: 0 }, { x: QX[i], opacity: 1, duration: 1.6, ease: "power3.out" }, t);
+      tl.fromTo(el, { y: 0 }, { y: -8, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 3 }, t + 1.6);
+    });
+    // Tickets pop in as the rush grows
+    tk.forEach((el, i) => {
+      const t = 2.6 + i * 1.7;
+      tl.fromTo(el, { opacity: 0, scale: 0.6, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, t);
+    });
+    // Caption
+    tl.fromTo("#a-cap .caption", { opacity: 1, y: -6 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.0);
+    tl.to("#a-cap .caption", { opacity: 0, duration: 0.6, ease: "power2.in" }, 11.6);
+    // Exit: wipe the whole scene to the right so the next beat enters cleanly
+    tl.fromTo("#a-world", { clipPath: "inset(0 0% 0 0%)" }, { clipPath: "inset(0 0% 0 100%)", duration: 0.9, ease: "power2.inOut" }, 12.1);
+    window.__timelines["a"] = tl;
+  </script>
+</template>

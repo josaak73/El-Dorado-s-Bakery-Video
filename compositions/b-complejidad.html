@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root {
+      --night:#0B1F2A; --coral:#F26B3A; --gold:#F5B642; --aqua:#2EC4B6; --violet:#7A4FD6; --sky:#8EC9D6; --cream:#FFF3DF;
+      position:absolute; inset:0; overflow:hidden; background:var(--night); font-family:"Inter",sans-serif; color:var(--cream);
+    }
+    #b-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 48%, #1B4250 0%, #0B1F2A 72%); }
+    #b-dots { position:absolute; inset:0; background-image:radial-gradient(rgba(142,201,214,0.2) 2px, transparent 2.3px); background-size:46px 46px; opacity:0.5; }
+    .b-blob { position:absolute; border-radius:50%; }
+    #b-bl1 { left:-260px; top:-280px; width:860px; height:860px; background:rgba(242,107,58,0.10); }
+    #b-bl2 { left:1380px; top:560px; width:820px; height:820px; background:rgba(122,79,214,0.12); }
+    svg.links { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+    svg.links line { stroke:#F5B642; stroke-width:4; stroke-linecap:round; opacity:0.75; stroke-dasharray:3 12; }
+    .card { position:absolute; left:0; top:0; width:370px; padding:20px 26px 22px; border-radius:20px; background:var(--cream); color:#1B2A33; font-size:31px; font-weight:700; line-height:1.15; box-shadow:0 22px 44px rgba(0,0,0,0.45); border-left:12px solid var(--coral); opacity:0; }
+    .card small { display:block; font-family:"Outfit",sans-serif; font-size:26px; font-weight:800; color:#51636D; margin-bottom:6px; letter-spacing:0.12em; text-transform:uppercase; }
+    .card.alt { border-left-color:var(--aqua); } .card.warn { border-left-color:var(--violet); } .card.gold { border-left-color:var(--gold); }
+    #b-vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 50%, rgba(11,31,42,0) 38%, rgba(11,31,42,0.82) 100%); opacity:0; z-index:4; }
+    #b-cap { position:absolute; left:90px; bottom:84px; padding:26px 38px 28px; border-radius:26px; background:rgba(11,31,42,0.94); box-shadow:0 24px 50px rgba(0,0,0,0.5); z-index:6; opacity:0; }
+    .b-kicker { font-weight:700; font-size:27px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+    .b-title { font-family:"Outfit",sans-serif; font-weight:800; font-size:70px; line-height:1.05; margin-top:8px; }
+    .b-title .hl { color:var(--coral); }
+    .b-sub { font-size:31px; color:#CFE3E8; margin-top:10px; }
+    #b-note { position:absolute; right:70px; top:48px; padding:8px 20px; border-radius:20px; background:rgba(255,243,223,0.92); color:var(--night); font-size:21px; font-weight:600; z-index:6; opacity:0; }
+  </style>
+  <div id="root" data-composition-id="b" data-width="1920" data-height="1080">
+    <div id="b-world" class="clip" data-start="0" data-duration="13.306" data-track-index="0">
+      <div id="b-bg"><div id="b-dots"></div><div class="b-blob" id="b-bl1"></div><div class="b-blob" id="b-bl2"></div></div>
+      <svg class="links" id="b-links" viewBox="0 0 1920 1080"></svg>
+      <div id="b-cards" data-layout-allow-overlap></div>
+      <div id="b-vig"></div>
+      <div id="b-note">Ejemplos ilustrativos de tipos de registro</div>
+      <div id="b-cap">
+        <div class="b-kicker">Lo que pasa sin un sistema</div>
+        <div class="b-title">La información queda <span class="hl">dispersa</span></div>
+        <div class="b-sub">Productos, ventas y encargos en lugares distintos</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Cards are conceptual: they describe kinds of records, not real data.
+    const CARDS = [
+      ["Stock", "Pan de yema · ¿cuánto queda?", "", 170, 150, -4],
+      ["Venta", "Registro pendiente", "alt", 640, 110, 3],
+      ["Encargo", "Anticipo por confirmar", "warn", 1160, 170, -2],
+      ["Merma", "Motivo sin anotar", "gold", 1500, 400, 4],
+      ["Lista", "Hoja de cálculo 3", "", 300, 470, 2],
+      ["Pedido", "Entregar ¿cuándo?", "alt", 900, 430, -3],
+      ["Inventario", "Conteo sin cuadrar", "warn", 1330, 640, 3],
+      ["Cliente", "Teléfono en nota", "gold", 120, 760, -3],
+      ["Recibo", "Sin registrar", "alt", 640, 800, 2],
+      ["Stock", "Bolsa de picos · ¿y el mínimo?", "", 1100, 840, -2]
+    ];
+    const LINKS = [[0,1],[1,5],[5,2],[2,6],[4,5],[7,4],[8,5],[6,9],[3,6],[0,4],[8,7],[9,3]];
+    const ORIGIN = [1000, 600]; // the display case of the previous scene
+    const board = document.getElementById("b-cards");
+    const cards = CARDS.map(([tag, text, kind, x, y, rot], i) => {
+      const d = document.createElement("div"); d.className = "card " + kind; d.id = "b-card" + i;
+      d.style.left = x + "px"; d.style.top = y + "px";
+      d.innerHTML = "<small>" + tag + "</small>" + text; board.appendChild(d); return { el: d, cx: x + 185, cy: y + 58, rot, x, y };
+    });
+    const svg = document.getElementById("b-links");
+    const lines = LINKS.map(([a, b], i) => {
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", cards[a].cx); l.setAttribute("y1", cards[a].cy); l.setAttribute("x2", cards[b].cx); l.setAttribute("y2", cards[b].cy); l.setAttribute("id", "b-line" + i);
+      svg.appendChild(l); return l;
+    });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b-bl1", { x: 0, y: 0 }, { x: 120, y: 60, duration: 11, ease: "none" }, 0);
+    tl.fromTo("#b-bl2", { x: 0, y: 0 }, { x: -120, y: -60, duration: 11, ease: "none" }, 0);
+    // cards burst out of the counter area and settle with a slight spring
+    cards.forEach((c, i) => {
+      tl.fromTo(c.el, { x: ORIGIN[0] - c.cx, y: ORIGIN[1] - c.cy, scale: 0.25, rotation: c.rot * 6, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: c.rot, opacity: 1, duration: 1.0, ease: "back.out(1.25)" }, 0.3 + i * 0.26);
+    });
+    // connectors are drawn after the cards exist
+    lines.forEach((l, i) => { tl.fromTo(l, { opacity: 0 }, { opacity: 0.75, duration: 0.5, ease: "power1.out" }, 3.4 + i * 0.16); });
+    // gentle drift, always returning to the rest position before the scene ends
+    cards.forEach((c, i) => { tl.to(c.el, { y: i % 2 ? 7 : -7, duration: 1.2 + (i % 3) * 0.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 3.6 + (i % 4) * 0.2); });
+    // caption and the closing vignette
+    tl.fromTo("#b-cap", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 1.2);
+    tl.fromTo("#b-note", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.8);
+    tl.to("#b-vig", { opacity: 1, duration: 4.5, ease: "power1.inOut" }, 4.5);
+    tl.to("#b-cap", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.2);
+    tl.to("#b-note", { opacity: 0, duration: 0.3 }, 10.2);
+    // retimed to the voice-over: the scene's 11 s of motion now last 13.306 s
+    tl.paused(false).timeScale(11 / 13.306);
+    window.__timelines["b"] = gsap.timeline({ paused: true }).add(tl, 0);
+  </script>
+</template>

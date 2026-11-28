@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root {
+      --night:#0B1F2A; --coral:#F26B3A; --gold:#F5B642; --aqua:#2EC4B6; --violet:#7A4FD6; --sky:#8EC9D6; --lime:#D6F26B; --cream:#FFF3DF;
+      position:absolute; inset:0; overflow:hidden; background:var(--night); font-family:"Inter",sans-serif; color:var(--cream);
+    }
+    #c-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 48%, #1B4250 0%, #0B1F2A 72%); }
+    #c-dots { position:absolute; inset:0; background-image:radial-gradient(rgba(142,201,214,0.2) 2px, transparent 2.3px); background-size:46px 46px; opacity:0.5; }
+    .c-blob { position:absolute; border-radius:50%; }
+    #c-bl1 { left:-260px; top:-280px; width:860px; height:860px; background:rgba(242,107,58,0.12); }
+    #c-bl2 { left:1380px; top:560px; width:820px; height:820px; background:rgba(46,196,182,0.12); }
+    .card { position:absolute; left:0; top:0; width:370px; padding:20px 26px 22px; border-radius:20px; background:var(--cream); color:#1B2A33; font-size:31px; font-weight:700; line-height:1.15; box-shadow:0 22px 44px rgba(0,0,0,0.45); border-left:12px solid var(--coral); }
+    .card small { display:block; font-family:"Outfit",sans-serif; font-size:26px; font-weight:800; color:#51636D; margin-bottom:6px; letter-spacing:0.12em; text-transform:uppercase; }
+    .card.alt { border-left-color:var(--aqua); } .card.warn { border-left-color:var(--violet); } .card.gold { border-left-color:var(--gold); }
+    #c-title { position:absolute; left:110px; top:120px; width:960px; z-index:6; }
+    .c-kicker { font-weight:700; font-size:30px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); opacity:0; }
+    .c-line { display:block; font-family:"Outfit",sans-serif; font-weight:800; font-size:92px; line-height:1.04; letter-spacing:-0.02em; margin-top:8px; white-space:nowrap; }
+    .c-line.accent { color:var(--coral); }
+    .c-line .w { display:inline-block; opacity:0; }
+    .mod { position:absolute; width:290px; height:104px; border-radius:24px; font-family:"Outfit",sans-serif; font-weight:800; font-size:36px; display:flex; align-items:center; justify-content:center; text-align:center; opacity:0; box-shadow:0 18px 36px rgba(0,0,0,0.4); z-index:5; }
+    .m0 { background:var(--aqua); color:var(--night); } .m1 { background:var(--coral); color:var(--night); } .m2 { background:var(--gold); color:var(--night); }
+    .m3 { background:var(--violet); color:var(--cream); } .m4 { background:var(--sky); color:var(--night); } .m5 { background:var(--lime); color:var(--night); }
+    #c-fan { position:absolute; inset:0; perspective:2100px; perspective-origin:62% 50%; z-index:3; }
+    .scr { position:absolute; width:760px; border-radius:20px; overflow:hidden; background:var(--cream); box-shadow:0 36px 70px rgba(0,0,0,0.55); opacity:0; }
+    .scr .bar { height:30px; background:#F1E4CE; display:flex; align-items:center; gap:8px; padding:0 12px; }
+    .scr .bar i { width:11px; height:11px; border-radius:50%; display:block; } .scr .bar .a { background:#F26B3A; } .scr .bar .b { background:#F5B642; } .scr .bar .c { background:#2EC4B6; }
+    .scr img { display:block; width:760px; height:428px; object-fit:cover; object-position:top left; }
+    #c-vig { position:absolute; inset:0; pointer-events:none; z-index:8; background:radial-gradient(ellipse at 50% 50%, rgba(11,31,42,0) 38%, rgba(11,31,42,0.82) 100%); }
+    #c-label { position:absolute; left:1000px; top:880px; padding:9px 22px; border-radius:22px; background:rgba(255,243,223,0.94); color:var(--night); font-size:24px; font-weight:700; z-index:7; opacity:0; }
+  </style>
+  <div id="root" data-composition-id="c" data-width="1920" data-height="1080">
+    <div id="c-world" class="clip" data-start="0" data-duration="13.403" data-track-index="0">
+      <div id="c-bg"><div id="c-dots"></div><div class="c-blob" id="c-bl1"></div><div class="c-blob" id="c-bl2"></div></div>
+      <div id="c-cards" data-layout-allow-overlap></div>
+      <div id="c-title">
+        <div class="c-kicker" id="c-kicker">Solución</div>
+        <div class="c-line" id="c-line1">Sistema de Inventario</div>
+        <div class="c-line accent" id="c-line2">Panadería El Dorado</div>
+      </div>
+      <div id="c-mods"></div>
+      <div id="c-fan" data-layout-allow-overflow>
+        <div class="scr" id="c-s3" style="left:1030px; top:150px;"><div class="bar"><i class="a"></i><i class="b"></i><i class="c"></i></div><img src="assets/img/ui-productos.jpg" alt="Productos (captura real)"/></div>
+        <div class="scr" id="c-s2" style="left:1000px; top:250px;"><div class="bar"><i class="a"></i><i class="b"></i><i class="c"></i></div><img src="assets/img/ui-stats.jpg" alt="Estadísticas (captura real)"/></div>
+        <div class="scr" id="c-s1" style="left:970px; top:350px;"><div class="bar"><i class="a"></i><i class="b"></i><i class="c"></i></div><img src="assets/img/ui-panel.jpg" alt="Panel administrativo (captura real)"/></div>
+      </div>
+      <div id="c-vig"></div>
+      <div id="c-label">Capturas reales del sistema desplegado</div>
+    </div>
+  </div>
+  <script>
+    // same ten conceptual records (and positions) as the previous scene, so the cut is invisible
+    const CARDS = [
+      ["Stock", "Pan de yema · ¿cuánto queda?", "", 170, 150, -4], ["Venta", "Registro pendiente", "alt", 640, 110, 3],
+      ["Encargo", "Anticipo por confirmar", "warn", 1160, 170, -2], ["Merma", "Motivo sin anotar", "gold", 1500, 400, 4],
+      ["Lista", "Hoja de cálculo 3", "", 300, 470, 2], ["Pedido", "Entregar ¿cuándo?", "alt", 900, 430, -3],
+      ["Inventario", "Conteo sin cuadrar", "warn", 1330, 640, 3], ["Cliente", "Teléfono en nota", "gold", 120, 760, -3],
+      ["Recibo", "Sin registrar", "alt", 640, 800, 2], ["Stock", "Bolsa de picos · ¿y el mínimo?", "", 1100, 840, -2]
+    ];
+    // everything lines up into a 5x2 strip at the bottom-left, then folds into the module chips
+    const GRID = [[110,520],[510,520],[110,660],[510,660],[110,800],[510,800],[910,520],[910,660],[910,800],[1310,520]];
+    const wrap = document.getElementById("c-cards");
+    const cards = CARDS.map(([tag, text, kind, x, y, rot], i) => {
+      const d = document.createElement("div"); d.className = "card " + kind; d.id = "c-card" + i;
+      d.style.left = x + "px"; d.style.top = y + "px"; d.style.transform = "rotate(" + rot + "deg)";
+      d.innerHTML = "<small>" + tag + "</small>" + text; wrap.appendChild(d); return { el: d, x, y, rot };
+    });
+    const MODS = ["Inventario", "Ventas", "Encargos", "Estadísticas", "Mermas", "Clientes"];
+    const modWrap = document.getElementById("c-mods");
+    const modEls = MODS.map((m, i) => {
+      const d = document.createElement("div"); d.className = "mod m" + i; d.id = "c-mod" + i; d.textContent = m;
+      d.style.left = (110 + (i % 3) * 310) + "px"; d.style.top = (560 + Math.floor(i / 3) * 128) + "px"; modWrap.appendChild(d); return d;
+    });
+    ["c-line1", "c-line2"].forEach(id => { const el = document.getElementById(id); el.innerHTML = el.textContent.trim().split(" ").map(w => '<span class="w">' + w + '</span>').join(" "); });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c-bl1", { x: 0, y: 0 }, { x: 120, y: 60, duration: 14, ease: "none" }, 0);
+    tl.fromTo("#c-bl2", { x: 0, y: 0 }, { x: -120, y: -60, duration: 14, ease: "none" }, 0);
+    tl.fromTo("#c-vig", { opacity: 1 }, { opacity: 0, duration: 1.0, ease: "power2.out" }, 0);
+    // 1) records leave their scattered spots and line up
+    cards.forEach((c, i) => {
+      tl.fromTo(c.el, { x: 0, y: 0, rotation: c.rot, scale: 1, opacity: 1 }, { x: GRID[i][0] - c.x, y: GRID[i][1] - c.y, rotation: 0, scale: 0.8, duration: 1.3, ease: "power3.inOut" }, 0.2 + i * 0.05);
+    });
+    // 2) they fold away while the module chips take their place
+    cards.forEach((c, i) => { tl.to(c.el, { opacity: 0, scale: 0.5, duration: 0.45, ease: "power2.in" }, 2.2 + i * 0.05); });
+    modEls.forEach((m, i) => { tl.fromTo(m, { opacity: 0, scale: 0.7, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.5)" }, 2.7 + i * 0.1); });
+    // 3) the name arrives word by word and stays still
+    tl.fromTo("#c-kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.4);
+    tl.fromTo("#c-line1 .w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.14 }, 2.8);
+    tl.fromTo("#c-line2 .w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out", stagger: 0.16 }, 3.5);
+    // 4) the real screens fan out in perspective, front screen last
+    [["#c-s3", 5.0, 16, -14], ["#c-s2", 5.5, 10, -8], ["#c-s1", 6.0, 4, -2]].forEach(([id, t, ry, rz]) => {
+      tl.fromTo(id, { opacity: 0, x: 260, y: 120, rotationY: -40, rotationZ: 6, transformPerspective: 2100 }, { opacity: 1, x: 0, y: 0, rotationY: -ry, rotationZ: rz * 0.4, duration: 1.2, ease: "power3.out" }, t);
+    });
+    tl.fromTo("#c-fan", { x: 0 }, { x: -50, duration: 8, ease: "sine.inOut" }, 6.4);
+    tl.fromTo("#c-label", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 7.2);
+    // exit toward the technology scene
+    tl.to(["#c-title", "#c-mods"], { opacity: 0, filter: "blur(10px)", duration: 0.5, ease: "power2.in" }, 12.8);
+    tl.to(["#c-fan", "#c-label"], { opacity: 0, x: -140, filter: "blur(10px)", duration: 0.6, ease: "power3.in" }, 12.9);
+    // retimed to the voice-over: the scene's 14 s of motion now last 13.403 s
+    tl.paused(false).timeScale(14 / 13.403);
+    window.__timelines["c"] = gsap.timeline({ paused: true }).add(tl, 0);
+  </script>
+</template>

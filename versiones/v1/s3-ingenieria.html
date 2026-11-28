@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; font-family: "Inter", sans-serif; color: #fff4e0; }
+    .clip { position: absolute; inset: 0; }
+    .in { position: absolute; }
+    .full { position: absolute; inset: 0; }
+    .kicker { font-weight: 700; font-size: 28px; letter-spacing: 0.22em; text-transform: uppercase; color: #d9822b; }
+    .h2 { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 84px; line-height: 1.05; color: #fff4e0; }
+    .lead { font-size: 34px; line-height: 1.35; color: rgba(255,244,224,0.78); }
+    .card { width: 480px; padding: 40px; border-radius: 26px; background: rgba(255,244,224,0.08); border: 1px solid rgba(255,244,224,0.22); }
+    .label { font-size: 28px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #d9822b; }
+    .stack { font-family: "Outfit", sans-serif; font-size: 58px; font-weight: 800; color: #fff4e0; margin-top: 14px; line-height: 1.1; }
+    .detail { font-size: 28px; color: rgba(255,244,224,0.78); margin-top: 14px; }
+    .step { width: 330px; min-height: 170px; padding: 28px; border-radius: 22px; background: #1f6f6a; color: #fff4e0; font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 700; line-height: 1.15; }
+    .step small { display: block; font-family: "Inter", sans-serif; font-size: 28px; font-weight: 600; opacity: 0.85; margin-bottom: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .arrow { font-size: 60px; color: #d9822b; font-weight: 700; }
+  </style>
+  <div data-hf-id="hf-3xc5" id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-tvje" id="s3-bg" class="clip" data-start="0" data-duration="35" data-track-index="0">
+      <div data-hf-id="hf-afb0" class="full" style="background: radial-gradient(circle at 20% 10%, #2d1f14 0%, #1d140e 60%);"></div>
+    </div>
+    <div data-hf-id="hf-6k20" id="s3-stack" class="clip" data-start="0.4" data-duration="15.2" data-track-index="1">
+      <div data-hf-id="hf-whcy" class="in" style="left:120px; top:200px; width:1680px;">
+        <div data-hf-id="hf-3qbv" class="kicker">Tecnologías verificadas en el código</div>
+        <div data-hf-id="hf-peq3" class="h2" style="margin-top:20px; margin-bottom:50px;">Tres aplicaciones coordinadas</div>
+        <div data-hf-id="hf-c5bu" style="display:flex; gap:40px;">
+          <div data-hf-id="hf-l5xl" class="card sc1"><div data-hf-id="hf-4cg6" class="label">Panel web</div><div data-hf-id="hf-rokm" class="stack">Astro + Vue</div><div data-hf-id="hf-fhq8" class="detail">TypeScript y TailwindCSS</div></div>
+          <div data-hf-id="hf-p41m" class="card sc2"><div data-hf-id="hf-bppy" class="label">Backend</div><div data-hf-id="hf-ci66" class="stack">C# + Entity Framework</div><div data-hf-id="hf-2b9a" class="detail">API REST con PostgreSQL (Supabase)</div></div>
+          <div data-hf-id="hf-t25n" class="card sc3"><div data-hf-id="hf-4php" class="label">Punto de venta</div><div data-hf-id="hf-4tf8" class="stack">Flutter + Dart</div><div data-hf-id="hf-n1w3" class="detail">Cola local y sincronización</div></div>
+        </div>
+      </div>
+    </div>
+    <div data-hf-id="hf-unuj" id="s3-trace" class="clip" data-start="15.6" data-duration="19.2" data-track-index="1">
+      <div data-hf-id="hf-etom" class="in" style="left:120px; top:200px; width:1680px;">
+        <div data-hf-id="hf-xsl8" class="kicker">Trazabilidad del diseño</div>
+        <div data-hf-id="hf-1ny2" class="h2" style="margin-top:20px; margin-bottom:56px;">Del requisito al diagrama</div>
+        <div data-hf-id="hf-hlaa" style="display:flex; align-items:center; gap:26px;">
+          <div data-hf-id="hf-p1a2" class="step tr1"><small data-hf-id="hf-0uuf">Requisito</small>Funcional RF</div>
+          <div data-hf-id="hf-toyl" class="arrow tra1">→</div>
+          <div data-hf-id="hf-21x3" class="step tr2"><small data-hf-id="hf-dsko">Caso de uso</small>CU-01 … CU-17</div>
+          <div data-hf-id="hf-ixzo" class="arrow tra2">→</div>
+          <div data-hf-id="hf-wd4b" class="step tr3"><small data-hf-id="hf-ei29">Diagramas</small>Secuencia y actividades</div>
+          <div data-hf-id="hf-0duf" class="arrow tra3">→</div>
+          <div data-hf-id="hf-8445" class="step tr4"><small data-hf-id="hf-hrdr">Clases</small>Frontera, control, entidad</div>
+        </div>
+        <div data-hf-id="hf-rsl9" class="lead trn" style="margin-top:58px;">Matriz de trazabilidad: requisitos funcionales, de negocio y de usuario relacionados.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const fadeIn = (sel, t, d = 0.7, y = 26) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const fadeOut = (sel, t, d = 0.5) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    fadeIn("#s3-stack .kicker", 0.4, 0.6);
+    fadeIn("#s3-stack .h2", 0.6, 0.7);
+    fadeIn("#s3-stack .sc1", 1.2, 0.8);
+    fadeIn("#s3-stack .sc2", 2.2, 0.8);
+    fadeIn("#s3-stack .sc3", 3.2, 0.8);
+    fadeOut("#s3-stack .in", 14.2, 0.6);
+    fadeIn("#s3-trace .kicker", 15.6, 0.6);
+    fadeIn("#s3-trace .h2", 15.8, 0.7);
+    fadeIn("#s3-trace .tr1", 16.6, 0.6);
+    fadeIn("#s3-trace .tra1", 17.2, 0.3, 0);
+    fadeIn("#s3-trace .tr2", 17.5, 0.6);
+    fadeIn("#s3-trace .tra2", 18.1, 0.3, 0);
+    fadeIn("#s3-trace .tr3", 18.4, 0.6);
+    fadeIn("#s3-trace .tra3", 19.0, 0.3, 0);
+    fadeIn("#s3-trace .tr4", 19.3, 0.6);
+    fadeIn("#s3-trace .trn", 21.0, 0.8);
+    tl.fromTo("#s3-stack .in", { scale: 1 }, { scale: 1.02, duration: 14, ease: "none" }, 0.4);
+    tl.fromTo("#s3-trace .in", { scale: 1 }, { scale: 1.02, duration: 19, ease: "none" }, 15.6);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

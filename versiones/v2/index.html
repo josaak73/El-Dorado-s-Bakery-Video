@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!--
+      Video v2 (2:40, 160 s). Escenas en compositions/:
+      A 0–13   panadería concurrida (ilustración animada)
+      B 13–25  complejidad: registros dispersos que se conectan
+      C 25–40  transformación: rejilla, módulos y revelado del panel
+      D 40–60  arquitectura y trazabilidad
+      E 60–140 demostración: acceso, panel, estadísticas, ventas, órdenes, productos, POS
+      F 140–160 cierre con logo
+      La versión anterior está en versiones/v1/.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="160" data-width="1920" data-height="1080">
+      <div id="a" data-composition-id="a" data-composition-src="compositions/a-concurrida.html"
+           data-start="0" data-duration="13" data-track-index="1" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+      <div id="b" data-composition-id="b" data-composition-src="compositions/b-complejidad.html"
+           data-start="13" data-duration="12" data-track-index="2" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+      <div id="c" data-composition-id="c" data-composition-src="compositions/c-transformacion.html"
+           data-start="25" data-duration="15" data-track-index="3" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+      <div id="d" data-composition-id="d" data-composition-src="compositions/d-tecnologias.html"
+           data-start="40" data-duration="20" data-track-index="4" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+      <div id="e" data-composition-id="e" data-composition-src="compositions/e-demo.html"
+           data-start="60" data-duration="80" data-track-index="5" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+      <div id="f" data-composition-id="f" data-composition-src="compositions/f-cierre.html"
+           data-start="140" data-duration="20" data-track-index="6" data-track-kind="graphics"
+           data-width="1920" data-height="1080" class="clip"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

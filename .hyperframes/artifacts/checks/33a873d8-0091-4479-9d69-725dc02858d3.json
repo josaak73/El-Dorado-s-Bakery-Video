@@ -1,0 +1,2962 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 15,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 341 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/a-concurrida.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-w2\"> has data-start=\"8.659\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-w2",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"8.659\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-w3a\"> has data-start=\"18.099\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-w3a",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"18.099\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-w3b\"> has data-start=\"20.982\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-w3b",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"20.982\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-w3c\"> has data-start=\"26.836\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-w3c",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"26.836\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-w4a\"> has data-start=\"29.239\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-w4a",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"29.239\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-w4b\"> has data-start=\"33.613\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-w4b",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"33.613\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-w5a\"> has data-start=\"40.8\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-w5a",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"40.8\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-w5b\"> has data-start=\"45.931\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-w5b",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"45.931\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-w6\"> has data-start=\"48.095\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-w6",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"48.095\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-p1\"> has data-start=\"54.526\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-p1",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"54.526\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-p2\"> has data-start=\"63.104\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-p2",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"63.104\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"e-v-p3\"> has data-start=\"71.473\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#e-v-p3",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"71.473\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#e-b3\" for transformOrigin between 29.24s and 30.44s.",
+        "selector": "#e-b3",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#e-b3\" for transformOrigin between 54.12s and 55.52s.",
+        "selector": "#e-b3",
+        "dataAttributes": {},
+        "sourceFile": "/home/zack/Documentos/Programming/video-Panaderia/compositions/e-demo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      }
+    ],
+    "filesScanned": 9
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 38,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-board > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1510.84,
+          "top": 86.8,
+          "right": 1857.82,
+          "bottom": 132.12,
+          "width": 346.98,
+          "height": 45.31
+        },
+        "containerSelector": "#a-vignette",
+        "text": "HOY HORNEAMOS",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 1510.84,
+          "y": 86.8,
+          "width": 346.98,
+          "height": 45.31
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-board > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1543.12,
+          "top": 143.71,
+          "right": 1676.54,
+          "bottom": 184.81,
+          "width": 133.42,
+          "height": 41.1
+        },
+        "containerSelector": "#a-vignette",
+        "text": "Baguette",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 1543.12,
+          "y": 143.71,
+          "width": 133.42,
+          "height": 41.1
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-board > g:nth-of-type(1) > text:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1543.12,
+          "top": 186.92,
+          "right": 1670.21,
+          "bottom": 228.01,
+          "width": 127.1,
+          "height": 41.1
+        },
+        "containerSelector": "#a-vignette",
+        "text": "Conchas",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 1543.12,
+          "y": 186.92,
+          "width": 127.1,
+          "height": 41.1
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-board > g:nth-of-type(1) > text:nth-of-type(3)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1543.12,
+          "top": 230.12,
+          "right": 1685.87,
+          "bottom": 271.22,
+          "width": 142.76,
+          "height": 41.1
+        },
+        "containerSelector": "#a-vignette",
+        "text": "Cuernitos",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 1543.12,
+          "y": 230.12,
+          "width": 142.76,
+          "height": 41.1
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-board > g:nth-of-type(1) > text:nth-of-type(4)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1543.12,
+          "top": 273.33,
+          "right": 1731.42,
+          "bottom": 314.43,
+          "width": 188.3,
+          "height": 41.1
+        },
+        "containerSelector": "#a-vignette",
+        "text": "Pan de yema",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 1543.12,
+          "y": 273.33,
+          "width": 188.3,
+          "height": 41.1
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-kicker",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 110,
+          "top": 58,
+          "right": 757.98,
+          "bottom": 94,
+          "width": 647.98,
+          "height": 36
+        },
+        "containerSelector": "#a-vignette",
+        "text": "Una mañana en la panadería",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 110,
+          "y": 58,
+          "width": 647.98,
+          "height": 36
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-h1 > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 110,
+          "top": 93,
+          "right": 362.27,
+          "bottom": 199,
+          "width": 252.27,
+          "height": 106
+        },
+        "containerSelector": "#a-vignette",
+        "text": "Mucha",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 110,
+          "y": 93,
+          "width": 252.27,
+          "height": 106
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-h1 > span:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 376.14,
+          "top": 93,
+          "right": 614.88,
+          "bottom": 199,
+          "width": 238.73,
+          "height": 106
+        },
+        "containerSelector": "#a-vignette",
+        "text": "gente,",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 376.14,
+          "y": 93,
+          "width": 238.73,
+          "height": 106
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-h1 > span:nth-of-type(3)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 110,
+          "top": 177,
+          "right": 399.47,
+          "bottom": 283,
+          "width": 289.47,
+          "height": 106
+        },
+        "containerSelector": "#a-vignette",
+        "text": "muchos",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 110,
+          "y": 177,
+          "width": 289.47,
+          "height": 106
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-h1 > span:nth-of-type(4)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 413.34,
+          "top": 177,
+          "right": 711.64,
+          "bottom": 283,
+          "width": 298.3,
+          "height": 106
+        },
+        "containerSelector": "#a-vignette",
+        "text": "pedidos",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 413.34,
+          "y": 177,
+          "width": 298.3,
+          "height": 106
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-sub",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 110,
+          "top": 288,
+          "right": 916.97,
+          "bottom": 327,
+          "width": 806.97,
+          "height": 39
+        },
+        "containerSelector": "#a-vignette",
+        "text": "Mostrador, cola y cocina trabajando al mismo tiempo",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 110,
+          "y": 288,
+          "width": 806.97,
+          "height": 39
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-b2",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 116,
+          "top": 491,
+          "right": 619.23,
+          "bottom": 534,
+          "width": 503.23,
+          "height": 43
+        },
+        "containerSelector": "#a-vignette",
+        "text": "Quiero encargar para mañana…",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 116,
+          "y": 491,
+          "width": 503.23,
+          "height": 43
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-b3",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1446,
+          "top": 343,
+          "right": 1751.06,
+          "bottom": 386,
+          "width": 305.06,
+          "height": 43
+        },
+        "containerSelector": "#a-vignette",
+        "text": "¿Efectivo o tarjeta?",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 1446,
+          "y": 343,
+          "width": 305.06,
+          "height": 43
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-wall",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -149.29,
+          "top": -83.91,
+          "right": 2000.47,
+          "bottom": 885.58,
+          "width": 2149.75,
+          "height": 969.5
+        },
+        "containerSelector": "#a-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -82.68,
+          "top": -41.76,
+          "right": 1940.61,
+          "bottom": 1096.34,
+          "width": 2023.3,
+          "height": 1138.1
+        },
+        "overflow": {
+          "left": 66.61,
+          "right": 59.86,
+          "top": 42.15
+        },
+        "dataAttributes": {
+          "data-svg-origin": "-60 -40"
+        },
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": -149.29,
+          "y": -83.91,
+          "width": 2149.75,
+          "height": 969.5
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-back",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -116.44,
+          "top": 156.36,
+          "right": 758.07,
+          "bottom": 822.36,
+          "width": 874.51,
+          "height": 666
+        },
+        "containerSelector": "#a-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -82.68,
+          "top": -41.76,
+          "right": 1940.61,
+          "bottom": 1096.34,
+          "width": 2023.3,
+          "height": 1138.1
+        },
+        "overflow": {
+          "left": 33.76
+        },
+        "dataAttributes": {
+          "data-svg-origin": "-30 188"
+        },
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": -116.44,
+          "y": 156.36,
+          "width": 874.51,
+          "height": 666
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-floor",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -3674.03,
+          "top": 801.28,
+          "right": 7175.89,
+          "bottom": 1117.42,
+          "width": 10849.92,
+          "height": 316.14
+        },
+        "containerSelector": "#a-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -82.68,
+          "top": -41.76,
+          "right": 1940.61,
+          "bottom": 1096.34,
+          "width": 2023.3,
+          "height": 1138.1
+        },
+        "overflow": {
+          "left": 3591.35,
+          "right": 5235.28,
+          "bottom": 21.08
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": -3674.03,
+          "y": 801.28,
+          "width": 10849.92,
+          "height": 316.14
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-counter",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 486.37,
+          "top": 325.73,
+          "right": 2098.68,
+          "bottom": 923.52,
+          "width": 1612.31,
+          "height": 597.79
+        },
+        "containerSelector": "#a-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -82.68,
+          "top": -41.76,
+          "right": 1940.61,
+          "bottom": 1096.34,
+          "width": 2023.3,
+          "height": 1138.1
+        },
+        "overflow": {
+          "right": 158.07
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": 486.37,
+          "y": 325.73,
+          "width": 1612.31,
+          "height": 597.79
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 9.006,
+        "selector": "#a-fore",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -238.1,
+          "top": 671.75,
+          "right": 1990.27,
+          "bottom": 1117.42,
+          "width": 2228.37,
+          "height": 445.67
+        },
+        "containerSelector": "#a-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -82.68,
+          "top": -41.76,
+          "right": 1940.61,
+          "bottom": 1096.34,
+          "width": 2023.3,
+          "height": 1138.1
+        },
+        "overflow": {
+          "left": 155.42,
+          "right": 49.66,
+          "bottom": 21.08
+        },
+        "dataAttributes": {
+          "data-svg-origin": "960 1100"
+        },
+        "sourceFile": "compositions/a-concurrida.html",
+        "bbox": {
+          "x": -238.1,
+          "y": 671.75,
+          "width": 2228.37,
+          "height": 445.67
+        },
+        "firstSeen": 9.006,
+        "lastSeen": 9.006,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.006
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 27.019,
+        "selector": "#c-card3",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 702.42,
+          "top": 681.55,
+          "right": 919.52,
+          "bottom": 713.95,
+          "width": 217.1,
+          "height": 32.41
+        },
+        "containerSelector": "#c-card5",
+        "text": "Motivo sin anotar",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.15,
+        "dataAttributes": {},
+        "sourceFile": "compositions/c-transformacion.html",
+        "bbox": {
+          "x": 702.42,
+          "y": 681.55,
+          "width": 217.1,
+          "height": 32.41
+        },
+        "firstSeen": 27.019,
+        "lastSeen": 27.019,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.019
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 27.019,
+        "selector": "#c-card5",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 680.82,
+          "top": 752.5,
+          "right": 925.25,
+          "bottom": 787.62,
+          "width": 244.43,
+          "height": 35.12
+        },
+        "containerSelector": "#c-card7",
+        "text": "Entregar ¿cuándo?",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.89,
+        "dataAttributes": {},
+        "sourceFile": "compositions/c-transformacion.html",
+        "bbox": {
+          "x": 680.82,
+          "y": 752.5,
+          "width": 244.43,
+          "height": 35.12
+        },
+        "firstSeen": 27.019,
+        "lastSeen": 27.019,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.019
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 27.019,
+        "selector": "#c-card5 > small:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 680.37,
+          "top": 723,
+          "right": 783.43,
+          "bottom": 752.68,
+          "width": 103.06,
+          "height": 29.68
+        },
+        "containerSelector": "#c-card7",
+        "text": "Pedido",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/c-transformacion.html",
+        "bbox": {
+          "x": 680.37,
+          "y": 723,
+          "width": 103.06,
+          "height": 29.68
+        },
+        "firstSeen": 27.019,
+        "lastSeen": 27.019,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 27.019,
+        "selector": "#c-bl1",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -249.79,
+          "top": -274.9,
+          "right": 610.21,
+          "bottom": 585.1,
+          "width": 860,
+          "height": 860
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 249.79,
+          "top": 274.9
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/c-transformacion.html",
+        "bbox": {
+          "x": -249.79,
+          "y": -274.9,
+          "width": 860,
+          "height": 860
+        },
+        "firstSeen": 27.019,
+        "lastSeen": 27.019,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 27.019,
+        "selector": "#c-bl2",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1369.79,
+          "top": 554.9,
+          "right": 2189.79,
+          "bottom": 1374.9,
+          "width": 820,
+          "height": 820
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 269.79,
+          "bottom": 294.9
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/c-transformacion.html",
+        "bbox": {
+          "x": 1369.79,
+          "y": 554.9,
+          "width": 820,
+          "height": 820
+        },
+        "firstSeen": 27.019,
+        "lastSeen": 27.019,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.019
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 45.031,
+        "selector": "#d-bl1",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -300,
+          "top": -300,
+          "right": 600,
+          "bottom": 600,
+          "width": 900,
+          "height": 900
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 300,
+          "top": 300
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/d-tecnologias.html",
+        "bbox": {
+          "x": -300,
+          "y": -300,
+          "width": 900,
+          "height": 900
+        },
+        "firstSeen": 45.031,
+        "lastSeen": 45.031,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.031
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 45.031,
+        "selector": "#d-bl2",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1350,
+          "top": 620,
+          "right": 2150,
+          "bottom": 1420,
+          "width": 800,
+          "height": 800
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 230,
+          "bottom": 340
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/d-tecnologias.html",
+        "bbox": {
+          "x": 1350,
+          "y": 620,
+          "width": 800,
+          "height": 800
+        },
+        "firstSeen": 45.031,
+        "lastSeen": 45.031,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.031
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 58.361,
+        "selector": "#x-ly4 > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 430.58,
+          "top": 764.5,
+          "right": 451.42,
+          "bottom": 807.5,
+          "width": 20.84,
+          "height": 43
+        },
+        "containerSelector": "#x-coin",
+        "text": "4",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/d2-ingenieria.html",
+        "bbox": {
+          "x": 430.58,
+          "y": 764.5,
+          "width": 20.84,
+          "height": 43
+        },
+        "firstSeen": 58.361,
+        "lastSeen": 58.361,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          58.361
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "info",
+        "time": 63.044,
+        "selector": "div.row.hd > div:nth-of-type(6) > span:nth-of-type(1)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 1660.34,
+          "top": 260.01,
+          "right": 1737.14,
+          "bottom": 287.75,
+          "width": 76.79,
+          "height": 27.74
+        },
+        "text": "INTERFAZ",
+        "fixHint": "Text is 77px x 28px inside 77px x 28px and overflows by up to 45px; widen the text box to at least ~122px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 45
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/d2-ingenieria.html",
+        "bbox": {
+          "x": 1660.34,
+          "y": 260.01,
+          "width": 76.79,
+          "height": 27.74
+        },
+        "firstSeen": 63.044,
+        "lastSeen": 63.044,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          63.044
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "info",
+        "time": 63.044,
+        "selector": "#x-hit > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 268.57,
+          "top": 668.17,
+          "right": 809.81,
+          "bottom": 725.31,
+          "width": 541.24,
+          "height": 57.13
+        },
+        "text": "Almacenar la venta localmente ante pérdida de conectividad y sincronizarla al restablecerse la conexión.",
+        "fixHint": "Text is 541px x 57px inside 541px x 57px and overflows by up to 28px; increase the text box height to at least ~85px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "bottom": 28
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/d2-ingenieria.html",
+        "bbox": {
+          "x": 268.57,
+          "y": 668.17,
+          "width": 541.24,
+          "height": 57.13
+        },
+        "firstSeen": 63.044,
+        "lastSeen": 63.044,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          63.044
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 63.044,
+        "selector": "#x-b1",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1232.87,
+          "top": -215.25,
+          "right": 2132.87,
+          "bottom": 684.75,
+          "width": 900,
+          "height": 900
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 212.87,
+          "top": 215.25
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/d2-ingenieria.html",
+        "bbox": {
+          "x": 1232.87,
+          "y": -215.25,
+          "width": 900,
+          "height": 900
+        },
+        "firstSeen": 63.044,
+        "lastSeen": 63.044,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          63.044
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 63.044,
+        "selector": "#x-b2",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -221.68,
+          "top": 666.43,
+          "right": 598.32,
+          "bottom": 1486.43,
+          "width": 820,
+          "height": 820
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 221.68,
+          "bottom": 406.43
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/d2-ingenieria.html",
+        "bbox": {
+          "x": -221.68,
+          "y": 666.43,
+          "width": 820,
+          "height": 820
+        },
+        "firstSeen": 63.044,
+        "lastSeen": 63.044,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          63.044
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 81.057,
+        "selector": "#e-b1",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1161.26,
+          "top": -367.95,
+          "right": 2261.26,
+          "bottom": 732.05,
+          "width": 1100,
+          "height": 1100
+        },
+        "containerSelector": "#e-ground",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 341.26,
+          "top": 367.95
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/e-demo.html",
+        "bbox": {
+          "x": 1161.26,
+          "y": -367.95,
+          "width": 1100,
+          "height": 1100
+        },
+        "firstSeen": 81.057,
+        "lastSeen": 135.094,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          81.057,
+          99.069,
+          117.082,
+          135.094
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 81.057,
+        "selector": "#e-b2",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -398.58,
+          "top": 550.63,
+          "right": 501.42,
+          "bottom": 1450.63,
+          "width": 900,
+          "height": 900
+        },
+        "containerSelector": "#e-ground",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 398.58,
+          "bottom": 370.63
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/e-demo.html",
+        "bbox": {
+          "x": -398.58,
+          "y": 550.63,
+          "width": 900,
+          "height": 900
+        },
+        "firstSeen": 81.057,
+        "lastSeen": 135.094,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          81.057,
+          99.069,
+          117.082,
+          135.094
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 81.057,
+        "selector": "#e-b3",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1441.38,
+          "top": 701.38,
+          "right": 2186.62,
+          "bottom": 1446.62,
+          "width": 745.24,
+          "height": 745.24
+        },
+        "containerSelector": "#e-ground",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 266.62,
+          "bottom": 366.62
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/e-demo.html",
+        "bbox": {
+          "x": 1441.38,
+          "y": 701.38,
+          "width": 745.24,
+          "height": 745.24
+        },
+        "firstSeen": 81.057,
+        "lastSeen": 135.094,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          81.057,
+          99.069,
+          117.082,
+          135.094
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 81.057,
+        "selector": "#e-b1",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1161.26,
+          "top": -367.95,
+          "right": 2261.26,
+          "bottom": 732.05,
+          "width": 1100,
+          "height": 1100
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 341.26,
+          "top": 367.95
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/e-demo.html",
+        "bbox": {
+          "x": 1161.26,
+          "y": -367.95,
+          "width": 1100,
+          "height": 1100
+        },
+        "firstSeen": 81.057,
+        "lastSeen": 135.094,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          81.057,
+          99.069,
+          117.082,
+          135.094
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 81.057,
+        "selector": "#e-b2",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -398.58,
+          "top": 550.63,
+          "right": 501.42,
+          "bottom": 1450.63,
+          "width": 900,
+          "height": 900
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 398.58,
+          "bottom": 370.63
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/e-demo.html",
+        "bbox": {
+          "x": -398.58,
+          "y": 550.63,
+          "width": 900,
+          "height": 900
+        },
+        "firstSeen": 81.057,
+        "lastSeen": 135.094,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          81.057,
+          99.069,
+          117.082,
+          135.094
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 81.057,
+        "selector": "#e-b3",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1441.38,
+          "top": 701.38,
+          "right": 2186.62,
+          "bottom": 1446.62,
+          "width": 745.24,
+          "height": 745.24
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 266.62,
+          "bottom": 366.62
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/e-demo.html",
+        "bbox": {
+          "x": 1441.38,
+          "y": 701.38,
+          "width": 745.24,
+          "height": 745.24
+        },
+        "firstSeen": 81.057,
+        "lastSeen": 135.094,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          81.057,
+          99.069,
+          117.082,
+          135.094
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 153.107,
+        "selector": "#f-bl1",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1358.95,
+          "top": -289.47,
+          "right": 2258.95,
+          "bottom": 610.53,
+          "width": 900,
+          "height": 900
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 338.95,
+          "top": 289.47
+        },
+        "dataAttributes": {
+          "data-hf-id": "hf-f6x2"
+        },
+        "sourceFile": "compositions/f-cierre.html",
+        "bbox": {
+          "x": 1358.95,
+          "y": -289.47,
+          "width": 900,
+          "height": 900
+        },
+        "firstSeen": 153.107,
+        "lastSeen": 153.107,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          153.107
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 153.107,
+        "selector": "#f-bl2",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 921.05,
+          "top": 689.47,
+          "right": 1721.05,
+          "bottom": 1489.47,
+          "width": 800,
+          "height": 800
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 409.47
+        },
+        "dataAttributes": {
+          "data-hf-id": "hf-b8t1"
+        },
+        "sourceFile": "compositions/f-cierre.html",
+        "bbox": {
+          "x": 921.05,
+          "y": 689.47,
+          "width": 800,
+          "height": 800
+        },
+        "firstSeen": 153.107,
+        "lastSeen": 153.107,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          153.107
+        ]
+      }
+    ],
+    "duration": 162.113,
+    "samples": [
+      9.006,
+      27.019,
+      45.031,
+      63.044,
+      81.057,
+      99.069,
+      117.082,
+      135.094,
+      153.107
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 38,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      9.006,
+      45.031,
+      81.057,
+      117.082,
+      153.107
+    ],
+    "checked": 58,
+    "passed": 58
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 12 text elements stay under it for 0.5 s or more, the smallest \"Merma\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Merma",
+        "selector": "#b-card3 > small:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b-complejidad.html",
+        "bbox": {
+          "x": 1307.03,
+          "y": 465.14,
+          "width": 79.98,
+          "height": 38.6
+        },
+        "time": 14.073,
+        "times": [
+          13.261,
+          13.532,
+          13.803,
+          14.073,
+          14.344,
+          14.615,
+          14.885,
+          15.156,
+          15.156,
+          15.426,
+          15.697,
+          15.968
+        ],
+        "fontPx": 17.69,
+        "floorPx": 28,
+        "seconds": 11.909,
+        "elements": [
+          {
+            "selector": "#b-card3 > small:nth-of-type(1)",
+            "text": "Merma",
+            "fontPx": 17.69,
+            "time": 14.073,
+            "seconds": 11.909
+          },
+          {
+            "selector": "#b-card9 > small:nth-of-type(1)",
+            "text": "Stock",
+            "fontPx": 18.22,
+            "time": 15.968,
+            "seconds": 10.014
+          },
+          {
+            "selector": "#b-card8 > small:nth-of-type(1)",
+            "text": "Recibo",
+            "fontPx": 18.79,
+            "time": 15.697,
+            "seconds": 10.285
+          },
+          {
+            "selector": "#b-card2 > small:nth-of-type(1)",
+            "text": "Encargo",
+            "fontPx": 19.55,
+            "time": 13.803,
+            "seconds": 12.179
+          },
+          {
+            "selector": "#b-card1 > small:nth-of-type(1)",
+            "text": "Venta",
+            "fontPx": 20.06,
+            "time": 13.532,
+            "seconds": 12.45
+          },
+          {
+            "selector": "#b-card7 > small:nth-of-type(1)",
+            "text": "Cliente",
+            "fontPx": 20.5,
+            "time": 15.426,
+            "seconds": 10.556
+          },
+          {
+            "selector": "#b-note",
+            "text": "Ejemplos ilustrativos de tipos de registro",
+            "fontPx": 21,
+            "time": 15.156,
+            "seconds": 10.014
+          },
+          {
+            "selector": "#b-card0 > small:nth-of-type(1)",
+            "text": "Stock",
+            "fontPx": 21.6,
+            "time": 13.261,
+            "seconds": 12.721
+          },
+          {
+            "selector": "#b-card6 > small:nth-of-type(1)",
+            "text": "Inventario",
+            "fontPx": 21.97,
+            "time": 15.156,
+            "seconds": 10.826
+          },
+          {
+            "selector": "#b-card5 > small:nth-of-type(1)",
+            "text": "Pedido",
+            "fontPx": 23.22,
+            "time": 14.885,
+            "seconds": 11.097
+          },
+          {
+            "selector": "#b-card4 > small:nth-of-type(1)",
+            "text": "Lista",
+            "fontPx": 24.26,
+            "time": 14.615,
+            "seconds": 11.367
+          },
+          {
+            "selector": "div.b-kicker",
+            "text": "Lo que pasa sin un sistema",
+            "fontPx": 27,
+            "time": 14.344,
+            "seconds": 11.096
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 21 text elements stay under it for 0.5 s or more, the smallest \"Encargo\" at 17 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Encargo",
+        "selector": "#c-card2 > small:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/c-transformacion.html",
+        "bbox": {
+          "x": 1196.76,
+          "y": 188.93,
+          "width": 154.09,
+          "height": 38.32
+        },
+        "time": 25.981,
+        "times": [
+          25.981,
+          25.981,
+          25.981,
+          25.981,
+          25.981,
+          25.981,
+          25.981,
+          25.981,
+          25.981,
+          25.981,
+          26.793,
+          26.793,
+          27.064,
+          27.064,
+          27.064,
+          27.064,
+          27.064,
+          27.064,
+          27.335,
+          27.335,
+          33.018
+        ],
+        "fontPx": 17.03,
+        "floorPx": 28,
+        "seconds": 2.707,
+        "elements": [
+          {
+            "selector": "#c-card2 > small:nth-of-type(1)",
+            "text": "Encargo",
+            "fontPx": 17.03,
+            "time": 25.981,
+            "seconds": 2.707
+          },
+          {
+            "selector": "#c-card8 > small:nth-of-type(1)",
+            "text": "Recibo",
+            "fontPx": 17.68,
+            "time": 25.981,
+            "seconds": 2.978
+          },
+          {
+            "selector": "#c-card3 > small:nth-of-type(1)",
+            "text": "Merma",
+            "fontPx": 18.42,
+            "time": 25.981,
+            "seconds": 2.707
+          },
+          {
+            "selector": "#c-card9 > small:nth-of-type(1)",
+            "text": "Stock",
+            "fontPx": 18.89,
+            "time": 25.981,
+            "seconds": 2.978
+          },
+          {
+            "selector": "#c-card4 > small:nth-of-type(1)",
+            "text": "Lista",
+            "fontPx": 19.41,
+            "time": 25.981,
+            "seconds": 2.707
+          },
+          {
+            "selector": "#c-card5 > small:nth-of-type(1)",
+            "text": "Pedido",
+            "fontPx": 20.08,
+            "time": 25.981,
+            "seconds": 2.707
+          },
+          {
+            "selector": "#c-card2",
+            "text": "Anticipo por confirmar",
+            "fontPx": 20.31,
+            "time": 27.064,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#c-card0 > small:nth-of-type(1)",
+            "text": "Stock",
+            "fontPx": 20.35,
+            "time": 25.981,
+            "seconds": 2.436
+          },
+          {
+            "selector": "#c-card6 > small:nth-of-type(1)",
+            "text": "Inventario",
+            "fontPx": 20.49,
+            "time": 25.981,
+            "seconds": 2.707
+          },
+          {
+            "selector": "#c-card1 > small:nth-of-type(1)",
+            "text": "Venta",
+            "fontPx": 20.63,
+            "time": 25.981,
+            "seconds": 2.436
+          },
+          {
+            "selector": "#c-card7 > small:nth-of-type(1)",
+            "text": "Cliente",
+            "fontPx": 20.71,
+            "time": 25.981,
+            "seconds": 2.707
+          },
+          {
+            "selector": "#c-card8",
+            "text": "Sin registrar",
+            "fontPx": 21.08,
+            "time": 27.335,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#c-card3",
+            "text": "Motivo sin anotar",
+            "fontPx": 21.96,
+            "time": 27.064,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#c-card9",
+            "text": "Bolsa de picos · ¿y el mínimo?",
+            "fontPx": 22.52,
+            "time": 27.335,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#c-card4",
+            "text": "Hoja de cálculo 3",
+            "fontPx": 23.14,
+            "time": 27.064,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#c-card5",
+            "text": "Entregar ¿cuándo?",
+            "fontPx": 23.94,
+            "time": 27.064,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#c-label",
+            "text": "Capturas reales del sistema desplegado",
+            "fontPx": 24,
+            "time": 33.018,
+            "seconds": 5.684
+          },
+          {
+            "selector": "#c-card0",
+            "text": "Pan de yema · ¿cuánto queda?",
+            "fontPx": 24.26,
+            "time": 26.793,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#c-card6",
+            "text": "Conteo sin cuadrar",
+            "fontPx": 24.43,
+            "time": 27.064,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#c-card1",
+            "text": "Registro pendiente",
+            "fontPx": 24.6,
+            "time": 26.793,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#c-card7",
+            "text": "Teléfono en nota",
+            "fontPx": 24.69,
+            "time": 27.064,
+            "seconds": 1.624
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 17 text elements stay under it for 0.5 s or more, the smallest \"cola de ventas\" at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "cola de ventas",
+        "selector": "#d-csql > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/d-tecnologias.html",
+        "bbox": {
+          "x": 1345.16,
+          "y": 966.91,
+          "width": 147.09,
+          "height": 25.02
+        },
+        "time": 46.279,
+        "times": [
+          41.678,
+          41.949,
+          42.22,
+          42.22,
+          42.49,
+          42.49,
+          43.302,
+          43.302,
+          43.573,
+          43.844,
+          44.926,
+          44.926,
+          45.197,
+          45.467,
+          45.738,
+          46.279,
+          46.821
+        ],
+        "fontPx": 20.99,
+        "floorPx": 28,
+        "seconds": 7.308,
+        "elements": [
+          {
+            "selector": "#d-csql > b:nth-of-type(1)",
+            "text": "cola de ventas",
+            "fontPx": 20.99,
+            "time": 46.279,
+            "seconds": 7.308
+          },
+          {
+            "selector": "div.sub",
+            "text": "alojado en Supabase",
+            "fontPx": 22.99,
+            "time": 44.926,
+            "seconds": 8.661
+          },
+          {
+            "selector": "#d-api > div:nth-of-type(3) > b:nth-of-type(2)",
+            "text": "ASP.NET Core",
+            "fontPx": 23.96,
+            "time": 43.302,
+            "seconds": 10.285
+          },
+          {
+            "selector": "#d-cweb > b:nth-of-type(1)",
+            "text": "Astro 6",
+            "fontPx": 24.12,
+            "time": 41.678,
+            "seconds": 11.909
+          },
+          {
+            "selector": "#d-cweb > b:nth-of-type(5)",
+            "text": "Chart.js",
+            "fontPx": 24.38,
+            "time": 42.49,
+            "seconds": 11.097
+          },
+          {
+            "selector": "#d-api > div:nth-of-type(3) > b:nth-of-type(3)",
+            "text": "Entity Framework Core 10",
+            "fontPx": 24.68,
+            "time": 43.573,
+            "seconds": 10.014
+          },
+          {
+            "selector": "#d-cweb > b:nth-of-type(2)",
+            "text": "Vue 3",
+            "fontPx": 24.77,
+            "time": 41.949,
+            "seconds": 11.638
+          },
+          {
+            "selector": "#d-cpos > b:nth-of-type(1)",
+            "text": "Flutter",
+            "fontPx": 24.85,
+            "time": 44.926,
+            "seconds": 8.661
+          },
+          {
+            "selector": "#d-cweb > b:nth-of-type(3)",
+            "text": "TypeScript",
+            "fontPx": 24.99,
+            "time": 42.22,
+            "seconds": 11.367
+          },
+          {
+            "selector": "#d-cweb > b:nth-of-type(4)",
+            "text": "Tailwind 4",
+            "fontPx": 24.99,
+            "time": 42.49,
+            "seconds": 11.097
+          },
+          {
+            "selector": "#d-api > div:nth-of-type(3) > b:nth-of-type(1)",
+            "text": ".NET 10",
+            "fontPx": 24.99,
+            "time": 43.302,
+            "seconds": 10.285
+          },
+          {
+            "selector": "#d-api > div:nth-of-type(3) > b:nth-of-type(4)",
+            "text": "JWT",
+            "fontPx": 24.99,
+            "time": 43.844,
+            "seconds": 9.743
+          },
+          {
+            "selector": "#d-cpos > b:nth-of-type(2)",
+            "text": "Dart",
+            "fontPx": 24.99,
+            "time": 45.197,
+            "seconds": 8.39
+          },
+          {
+            "selector": "#d-cpos > b:nth-of-type(3)",
+            "text": "Riverpod",
+            "fontPx": 24.99,
+            "time": 45.467,
+            "seconds": 8.12
+          },
+          {
+            "selector": "#d-api > div:nth-of-type(2)",
+            "text": "13 controladores REST",
+            "fontPx": 25.05,
+            "time": 42.22,
+            "seconds": 11.367
+          },
+          {
+            "selector": "#d-sql > div:nth-of-type(3)",
+            "text": "SQLite local",
+            "fontPx": 25.99,
+            "time": 45.738,
+            "seconds": 7.849
+          },
+          {
+            "selector": "#d-note",
+            "text": "Una API central atiende al panel web y al punto de venta; el POS guarda ventas en local y las sincroniza.",
+            "fontPx": 26,
+            "time": 46.821,
+            "seconds": 7.037
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"autenticación y reglas de acceso\" (5 words) is on screen 0.03 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "autenticación y reglas de acceso",
+        "selector": "#x-ly2 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/d2-ingenieria.html",
+        "bbox": {
+          "x": 289.25,
+          "y": 472.2,
+          "width": 349.15,
+          "height": 30.24000000000001
+        },
+        "time": 55.21,
+        "words": 5,
+        "seconds": 0.034,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"venta\" (1 word) is on screen 0.14 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "venta",
+        "selector": "#x-coin",
+        "dataAttributes": {},
+        "sourceFile": "compositions/d2-ingenieria.html",
+        "bbox": {
+          "x": 426.07,
+          "y": 769.86,
+          "width": 67.86000000000001,
+          "height": 32.27999999999997
+        },
+        "time": 58.407,
+        "words": 1,
+        "seconds": 0.136,
+        "floorSeconds": 0.4
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 45 text elements stay under it for 0.5 s or more, the smallest \"FrmPuntoVenta\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "FrmPuntoVenta",
+        "selector": "#x-classes > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/d2-ingenieria.html",
+        "bbox": {
+          "x": 338.94,
+          "y": 937.43,
+          "width": 165.01,
+          "height": 26.6
+        },
+        "time": 64.142,
+        "times": [
+          54.669,
+          54.94,
+          55.21,
+          56.022,
+          56.564,
+          60.623,
+          60.623,
+          60.623,
+          60.623,
+          60.623,
+          60.623,
+          60.623,
+          60.623,
+          60.623,
+          60.623,
+          60.623,
+          60.623,
+          64.142,
+          64.142,
+          64.142,
+          64.142,
+          64.412,
+          64.412,
+          64.683,
+          64.683,
+          64.683,
+          67.66,
+          67.93,
+          67.93,
+          68.201,
+          68.201,
+          68.201,
+          68.201,
+          68.472,
+          68.472,
+          68.472,
+          68.472,
+          68.472,
+          68.472,
+          68.472,
+          68.472,
+          68.472,
+          68.472,
+          68.742,
+          68.742
+        ],
+        "fontPx": 21.85,
+        "floorPx": 28,
+        "seconds": 3.518,
+        "elements": [
+          {
+            "selector": "#x-classes > b:nth-of-type(1)",
+            "text": "FrmPuntoVenta",
+            "fontPx": 21.85,
+            "time": 64.142,
+            "seconds": 3.518
+          },
+          {
+            "selector": "#x-ly1 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "donde nace la venta",
+            "fontPx": 22,
+            "time": 54.669,
+            "seconds": 5.955
+          },
+          {
+            "selector": "#x-coin",
+            "text": "venta",
+            "fontPx": 22,
+            "time": 54.94,
+            "seconds": 3.789
+          },
+          {
+            "selector": "#x-ly2 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "autenticación y reglas de acceso",
+            "fontPx": 22,
+            "time": 55.21,
+            "seconds": 5.414
+          },
+          {
+            "selector": "#x-ly3 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "register_sale, dentro de la base",
+            "fontPx": 22,
+            "time": 56.022,
+            "seconds": 4.602
+          },
+          {
+            "selector": "#x-ly4 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "dato guardado y auditado",
+            "fontPx": 22,
+            "time": 56.564,
+            "seconds": 4.06
+          },
+          {
+            "selector": "#x-classes > span:nth-of-type(1)",
+            "text": "Frontera",
+            "fontPx": 22,
+            "time": 64.142,
+            "seconds": 3.518
+          },
+          {
+            "selector": "#x-classes > span:nth-of-type(2)",
+            "text": "Control",
+            "fontPx": 22,
+            "time": 64.142,
+            "seconds": 3.518
+          },
+          {
+            "selector": "#x-classes > span:nth-of-type(3)",
+            "text": "Entidad",
+            "fontPx": 22,
+            "time": 64.142,
+            "seconds": 3.518
+          },
+          {
+            "selector": "b.cc",
+            "text": "SincronizacionController",
+            "fontPx": 22.59,
+            "time": 64.412,
+            "seconds": 3.248
+          },
+          {
+            "selector": "#x-classes > b:nth-of-type(2)",
+            "text": "IndicadorSincronizacion",
+            "fontPx": 23,
+            "time": 64.412,
+            "seconds": 3.248
+          },
+          {
+            "selector": "#x-classes > b:nth-of-type(4)",
+            "text": "VentaLocal",
+            "fontPx": 23,
+            "time": 64.683,
+            "seconds": 2.977
+          },
+          {
+            "selector": "#x-classes > b:nth-of-type(5)",
+            "text": "Venta",
+            "fontPx": 23,
+            "time": 64.683,
+            "seconds": 2.977
+          },
+          {
+            "selector": "#x-src",
+            "text": "Fuente: Matriz de Trazabilidad de Requisitos (RTM) del documento de ingeniería del proyecto",
+            "fontPx": 23,
+            "time": 64.683,
+            "seconds": 5.413
+          },
+          {
+            "selector": "div.row.hd > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Requisito funcional",
+            "fontPx": 23.28,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "div.row.hd > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Caso de uso",
+            "fontPx": 23.28,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "div.row.hd > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "Secuencia",
+            "fontPx": 23.28,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "div.row.hd > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Actividades",
+            "fontPx": 23.28,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "div.row.hd > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "Interfaz",
+            "fontPx": 23.28,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "#x-hit > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Almacenar la venta localmente ante pérdida de conectividad y sincronizarla al restablecerse la conexión.",
+            "fontPx": 23.28,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "#x-hit > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "CU-14: Sincronizar Venta Offline",
+            "fontPx": 23.28,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "#x-hit > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "DS-14: Sincronizar Venta Offline",
+            "fontPx": 23.28,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "#x-hit > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "DA-14: Sincronización de Ventas Pendientes",
+            "fontPx": 23.28,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "#x-hit > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "IU-18 IU-14",
+            "fontPx": 23.28,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "div.row.hd > div:nth-of-type(1)",
+            "text": "ID",
+            "fontPx": 24.25,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "div.id.cell",
+            "text": "RF3.5",
+            "fontPx": 24.25,
+            "time": 60.623,
+            "seconds": 7.037
+          },
+          {
+            "selector": "#x-stats > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "requisitos funcionales",
+            "fontPx": 26.3,
+            "time": 67.66,
+            "seconds": 2.436
+          },
+          {
+            "selector": "#x-stats > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "diagramas de secuencia",
+            "fontPx": 26.65,
+            "time": 67.93,
+            "seconds": 2.166
+          },
+          {
+            "selector": "#x-stats > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "casos de uso",
+            "fontPx": 26.89,
+            "time": 67.93,
+            "seconds": 2.166
+          },
+          {
+            "selector": "#x-stats > div:nth-of-type(5) > div:nth-of-type(2)",
+            "text": "prototipos de interfaz",
+            "fontPx": 26.91,
+            "time": 68.201,
+            "seconds": 1.895
+          },
+          {
+            "selector": "#x-stats > div:nth-of-type(4) > div:nth-of-type(2)",
+            "text": "diagramas de actividades",
+            "fontPx": 26.98,
+            "time": 68.201,
+            "seconds": 1.895
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(1)",
+            "text": "Seguridad",
+            "fontPx": 27,
+            "time": 68.201,
+            "seconds": 1.895
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(1) > i:nth-of-type(1)",
+            "text": "7",
+            "fontPx": 27,
+            "time": 68.201,
+            "seconds": 1.895
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(2)",
+            "text": "Productos e inventario",
+            "fontPx": 27,
+            "time": 68.472,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(2) > i:nth-of-type(1)",
+            "text": "6",
+            "fontPx": 27,
+            "time": 68.472,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(3)",
+            "text": "Mermas",
+            "fontPx": 27,
+            "time": 68.472,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(3) > i:nth-of-type(1)",
+            "text": "5",
+            "fontPx": 27,
+            "time": 68.472,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(4)",
+            "text": "Ventas",
+            "fontPx": 27,
+            "time": 68.472,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(4) > i:nth-of-type(1)",
+            "text": "7",
+            "fontPx": 27,
+            "time": 68.472,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(5)",
+            "text": "Encargos",
+            "fontPx": 27,
+            "time": 68.472,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(5) > i:nth-of-type(1)",
+            "text": "7",
+            "fontPx": 27,
+            "time": 68.472,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(6)",
+            "text": "Clientes",
+            "fontPx": 27,
+            "time": 68.472,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(6) > i:nth-of-type(1)",
+            "text": "4",
+            "fontPx": 27,
+            "time": 68.472,
+            "seconds": 1.624
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(7)",
+            "text": "Reportes y estadísticas",
+            "fontPx": 27,
+            "time": 68.742,
+            "seconds": 1.354
+          },
+          {
+            "selector": "#x-mods > b:nth-of-type(7) > i:nth-of-type(1)",
+            "text": "8",
+            "fontPx": 27,
+            "time": 68.742,
+            "seconds": 1.354
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 13 text elements stay under it for 0.5 s or more, the smallest \"panaderia-el-dorado.netlify.app\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "panaderia-el-dorado.netlify.app",
+        "selector": "#e-fw > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/e-demo.html",
+        "bbox": {
+          "x": 308.19,
+          "y": 147.67,
+          "width": 239.8,
+          "height": 22.55
+        },
+        "time": 89.04,
+        "times": [
+          70.908,
+          71.719,
+          79.297,
+          89.04,
+          89.04,
+          100.407,
+          111.774,
+          119.081,
+          125.847,
+          126.389,
+          133.967,
+          142.086,
+          142.086
+        ],
+        "fontPx": 15.65,
+        "floorPx": 28,
+        "seconds": 5.143,
+        "elements": [
+          {
+            "selector": "#e-fw > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+            "text": "panaderia-el-dorado.netlify.app",
+            "fontPx": 15.65,
+            "time": 89.04,
+            "seconds": 5.143
+          },
+          {
+            "selector": "#e-fp > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+            "text": "Orion POS · aplicación de escritorio",
+            "fontPx": 18,
+            "time": 142.086,
+            "seconds": 8.39
+          },
+          {
+            "selector": "#e-note-w",
+            "text": "Grabación real del sistema desplegado · datos de prueba",
+            "fontPx": 19,
+            "time": 71.719,
+            "seconds": 5.143
+          },
+          {
+            "selector": "#e-note-p",
+            "text": "Grabación real de la aplicación de escritorio",
+            "fontPx": 19,
+            "time": 126.389,
+            "seconds": 5.413
+          },
+          {
+            "selector": "#e-chip-login",
+            "text": "01 · Acceso",
+            "fontPx": 24,
+            "time": 70.908,
+            "seconds": 7.848
+          },
+          {
+            "selector": "#e-chip-panel",
+            "text": "02 · Panel",
+            "fontPx": 24,
+            "time": 79.297,
+            "seconds": 9.202
+          },
+          {
+            "selector": "#e-chip-stats",
+            "text": "03 · Estadísticas",
+            "fontPx": 24,
+            "time": 89.04,
+            "seconds": 10.826
+          },
+          {
+            "selector": "#e-chip-ventas",
+            "text": "04 · Ventas",
+            "fontPx": 24,
+            "time": 100.407,
+            "seconds": 10.556
+          },
+          {
+            "selector": "#e-chip-ordenes",
+            "text": "05 · Órdenes",
+            "fontPx": 24,
+            "time": 111.774,
+            "seconds": 6.496
+          },
+          {
+            "selector": "#e-chip-prod",
+            "text": "06 · Productos",
+            "fontPx": 24,
+            "time": 119.081,
+            "seconds": 5.413
+          },
+          {
+            "selector": "#e-chip-pos1",
+            "text": "07 · Punto de venta",
+            "fontPx": 24,
+            "time": 125.847,
+            "seconds": 7.579
+          },
+          {
+            "selector": "#e-chip-pos2",
+            "text": "07 · Punto de venta",
+            "fontPx": 24,
+            "time": 133.967,
+            "seconds": 7.848
+          },
+          {
+            "selector": "#e-chip-pos3",
+            "text": "07 · Punto de venta",
+            "fontPx": 24,
+            "time": 142.086,
+            "seconds": 7.849
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"panaderia-el-dorado.netlify.app\" (5 words) is on screen 0.37 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "panaderia-el-dorado.netlify.app",
+        "selector": "#e-fw > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/e-demo.html",
+        "bbox": {
+          "x": 1019.45,
+          "y": 39.32,
+          "width": 350.1400000000001,
+          "height": 39.029999999999994
+        },
+        "time": 111.368,
+        "words": 5,
+        "seconds": 0.372,
+        "floorSeconds": 1.5
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"Encargos\" at 26 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Encargos",
+        "selector": "b.c2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/f-cierre.html",
+        "bbox": {
+          "x": 1135.27,
+          "y": 779.92,
+          "width": 112.46,
+          "height": 32.45
+        },
+        "time": 155.618,
+        "times": [
+          155.618,
+          155.618,
+          155.618,
+          155.888,
+          155.888,
+          156.159
+        ],
+        "fontPx": 25.77,
+        "floorPx": 28,
+        "seconds": 6.495,
+        "elements": [
+          {
+            "selector": "b.c2",
+            "text": "Encargos",
+            "fontPx": 25.77,
+            "time": 155.618,
+            "seconds": 6.495
+          },
+          {
+            "selector": "b.c4",
+            "text": "Mermas",
+            "fontPx": 26.14,
+            "time": 155.888,
+            "seconds": 6.225
+          },
+          {
+            "selector": "b.c1",
+            "text": "Ventas",
+            "fontPx": 26.97,
+            "time": 155.618,
+            "seconds": 6.495
+          },
+          {
+            "selector": "b.c0",
+            "text": "Inventario",
+            "fontPx": 27,
+            "time": 155.618,
+            "seconds": 6.495
+          },
+          {
+            "selector": "b.c3",
+            "text": "Estadísticas",
+            "fontPx": 27,
+            "time": 155.888,
+            "seconds": 6.225
+          },
+          {
+            "selector": "b.c5",
+            "text": "Clientes",
+            "fontPx": 27,
+            "time": 156.159,
+            "seconds": 5.954
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.2709999999999999,
+    "samples": 599
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,142 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #140d08; font-family: "Inter", sans-serif; color: #fff4e0; }
+    .clip { position: absolute; inset: 0; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; display: block; }
+    .cam img.stacked { opacity: 0; }
+    .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,13,8,0.0) 70%, rgba(20,13,8,0.35) 100%); pointer-events: none; }
+    .cap { position: absolute; left: 90px; top: 60px; width: 1100px; padding: 24px 34px; border-radius: 20px; background: rgba(29,20,14,0.97); opacity: 0; }
+    .kicker { font-weight: 700; font-size: 30px; letter-spacing: 0.18em; text-transform: uppercase; color: #d9822b; }
+    .ttl { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 60px; line-height: 1.05; margin-top: 8px; }
+    .sub { font-size: 30px; color: rgba(255,244,224,0.92); margin-top: 8px; }
+  </style>
+  <div id="root" data-composition-id="e" data-width="1920" data-height="1080">
+
+    <!-- 1 · Acceso -->
+    <div id="e1" class="clip" data-layout-allow-overflow data-start="0" data-duration="7" data-track-index="1">
+      <div class="cam" id="e1-cam">
+        <img id="e1-a" src="assets/capturas/v2/login-01-vacio.png" alt="" />
+        <img id="e1-b" class="stacked" src="assets/capturas/v2/login-02-usuario.png" alt="" />
+        <img id="e1-c" class="stacked" src="assets/capturas/v2/login-03-credenciales.png" alt="" />
+      </div>
+      <div class="cap" id="e1-cap"><div class="kicker">Acceso</div><div class="ttl">Inicio de sesión</div><div class="sub">Usuario y contraseña; la contraseña se muestra oculta</div></div>
+    </div>
+
+    <!-- 2 · Panel -->
+    <div id="e2" class="clip" data-start="7" data-duration="13" data-track-index="2">
+      <div class="cam" id="e2-cam"><img id="e2-a" src="assets/capturas/v2/dashboard-01-cargado.png" alt="" /></div>
+      <div class="cap" id="e2-cap"><div class="kicker">Panel administrativo</div><div class="ttl">La operación del día</div><div class="sub">Ventas, órdenes activas y productos con bajo stock</div></div>
+    </div>
+
+    <!-- 3 · Estadísticas -->
+    <div id="e3" class="clip" data-start="20" data-duration="14" data-track-index="3">
+      <div class="cam" id="e3-cam">
+        <img id="e3-a" src="assets/capturas/v2/estadisticas-01-superior.png" alt="" />
+        <img id="e3-b" class="stacked" src="assets/capturas/v2/estadisticas-03-mermas.png" alt="" />
+      </div>
+      <div class="cap" id="e3-cap"><div class="kicker">Reportes</div><div class="ttl">Estadísticas por periodo</div><div class="sub">Ventas y mermas en gráficas separadas</div></div>
+    </div>
+
+    <!-- 4 · Ventas -->
+    <div id="e4" class="clip" data-layout-allow-overflow data-start="34" data-duration="14" data-track-index="4">
+      <div class="cam" id="e4-cam">
+        <img id="e4-a" src="assets/capturas/v2/ventas-01-lista.png" alt="" />
+        <img id="e4-b" class="stacked" src="assets/capturas/v2/ventas-02-detalle.png" alt="" />
+      </div>
+      <div class="cap" id="e4-cap"><div class="kicker">Ventas</div><div class="ttl">Registro e historial</div><div class="sub">Formulario de registro (sin enviar); luego el detalle de una venta</div></div>
+    </div>
+
+    <!-- 5 · Órdenes -->
+    <div id="e5" class="clip" data-layout-allow-overflow data-start="48" data-duration="12" data-track-index="5">
+      <div class="cam" id="e5-cam">
+        <img id="e5-a" src="assets/capturas/v2/ordenes-01-panel.png" alt="" />
+        <img id="e5-b" class="stacked" src="assets/capturas/v2/ordenes-02-detalle.png" alt="" />
+      </div>
+      <div class="cap" id="e5-cap"><div class="kicker">Encargos</div><div class="ttl">Órdenes y seguimiento</div><div class="sub">Estado, saldo pendiente y detalle de cada orden</div></div>
+    </div>
+
+    <!-- 6 · Productos -->
+    <div id="e6" class="clip" data-start="60" data-duration="8" data-track-index="6">
+      <div class="cam" id="e6-cam"><img id="e6-a" src="assets/capturas/v2/productos-01-lista.png" alt="" /></div>
+      <div class="cap" id="e6-cap"><div class="kicker">Inventario</div><div class="ttl">Productos y stock</div><div class="sub">Listado con existencias y precio por producto</div></div>
+    </div>
+
+    <!-- 7 · Punto de venta (Flutter, captura real) -->
+    <div id="e7" class="clip" data-layout-allow-overflow data-start="68" data-duration="12" data-track-index="7">
+      <div class="cam" id="e7-cam">
+        <img id="e7-a" src="assets/capturas/pos/pos-01-inicio.png" alt="" />
+        <img id="e7-b" class="stacked" src="assets/capturas/pos/pos-02-credenciales.png" alt="" />
+        <img id="e7-c" class="stacked" src="assets/capturas/pos/pos-03-dashboard.png" alt="" />
+        <img id="e7-d" class="stacked" src="assets/capturas/pos/pos-04-ventas-cerradas.png" alt="" />
+      </div>
+      <div class="cap" id="e7-cap"><div class="kicker">Punto de venta</div><div class="ttl">Aplicación Flutter</div><div class="sub">Captura real de la aplicación de escritorio</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Zoom helpers: a region r (in 1920x1080 px) is pushed to fill ~86% of the frame.
+    const SCALE_MAX = 1.9;
+    const regionScale = (r) => Math.min(SCALE_MAX, 0.86 * Math.min(1920 / r.w, 1080 / r.h));
+    function push(camSel, t, d, r) {
+      const s = regionScale(r);
+      tl.to(camSel, { scale: s, x: 960 - (r.x + r.w / 2) * s, y: 540 - (r.y + r.h / 2) * s, duration: d, ease: "power3.inOut" }, t);
+    }
+    function centerZoom(camSel, t, d, s) {
+      tl.to(camSel, { scale: s, x: 960 * (1 - s), y: 540 * (1 - s), duration: d, ease: "power3.inOut" }, t);
+    }
+    function reset(camSel, t, d) { tl.to(camSel, { scale: 1, x: 0, y: 0, duration: d, ease: "power3.inOut" }, t); }
+    function show(id, t, d = 0.45) { tl.to(id, { opacity: 1, duration: d, ease: "power2.out" }, t); }
+    function hide(id, t, d = 0.45) { tl.to(id, { opacity: 0, duration: d, ease: "power2.in" }, t); }
+    function capIn(id, t) { tl.fromTo(id, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, t); }
+    function capOut(id, t) { tl.to(id, { opacity: 0, duration: 0.5, ease: "power2.in" }, t); }
+
+    // 1 · Login: the three states of the sequence, then a slow push on the form
+    show("#e1-a", 0, 0.01);
+    show("#e1-b", 2.3); hide("#e1-a", 2.3);
+    show("#e1-c", 4.6); hide("#e1-b", 4.6);
+    centerZoom("#e1-cam", 0, 7, 1.12);
+    capIn("#e1-cap", 0.4); capOut("#e1-cap", 6.2);
+
+    // 2 · Panel: wide view, then the sales/orders KPIs, then low stock
+    capIn("#e2-cap", 7.4); capOut("#e2-cap", 10.6);
+    push("#e2-cam", 10.4, 2.6, { x: 320, y: 380, w: 470, h: 155 });
+    push("#e2-cam", 13.6, 2.6, { x: 310, y: 560, w: 835, h: 510 });
+    reset("#e2-cam", 17.4, 2.0);
+
+    // 3 · Estadísticas: KPIs, daily trend, then the mermas tab
+    capIn("#e3-cap", 20.4); capOut("#e3-cap", 23.6);
+    push("#e3-cam", 24.0, 2.4, { x: 310, y: 270, w: 1060, h: 150 });
+    push("#e3-cam", 27.0, 2.8, { x: 310, y: 487, w: 1595, h: 360 });
+    show("#e3-b", 30.4, 0.5);
+    push("#e3-cam", 31.0, 2.6, { x: 310, y: 487, w: 1595, h: 360 });
+
+    // 4 · Ventas: list, the sale form (not submitted), then the detail
+    capIn("#e4-cap", 34.4); capOut("#e4-cap", 37.4);
+    push("#e4-cam", 35.4, 2.4, { x: 721, y: 174, w: 1168, h: 791 });
+    reset("#e4-cam", 37.9, 0.4);
+    push("#e4-cam", 38.4, 2.2, { x: 310, y: 158, w: 380, h: 907 });
+    show("#e4-b", 41.0, 0.6);
+    centerZoom("#e4-cam", 41.2, 6.4, 1.18);
+
+    // 5 · Órdenes: panel, the list, then the order detail
+    capIn("#e5-cap", 48.4); capOut("#e5-cap", 51.2);
+    push("#e5-cam", 51.6, 2.4, { x: 715, y: 360, w: 1180, h: 705 });
+    show("#e5-b", 54.6, 0.6);
+    centerZoom("#e5-cam", 54.8, 4.4, 1.12);
+
+    // 6 · Productos: listing with stock and price
+    capIn("#e6-cap", 60.4); capOut("#e6-cap", 63.2);
+    push("#e6-cam", 63.4, 3.6, { x: 700, y: 158, w: 1190, h: 907 });
+
+    // 7 · Punto de venta: four real screens with a slow drift
+    capIn("#e7-cap", 68.4); capOut("#e7-cap", 71.0);
+    show("#e7-a", 68, 0.01);
+    show("#e7-b", 71.0); hide("#e7-a", 71.0);
+    show("#e7-c", 74.0); hide("#e7-b", 74.0);
+    show("#e7-d", 77.0); hide("#e7-c", 77.0);
+    centerZoom("#e7-cam", 68, 12, 1.04);
+
+    window.__timelines["e"] = tl;
+  </script>
+</template>

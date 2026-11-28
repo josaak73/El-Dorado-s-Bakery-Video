@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; font-family: "Inter", sans-serif; color: #fff4e0; }
+    .clip { position: absolute; inset: 0; }
+    .in { position: absolute; }
+    .full { position: absolute; inset: 0; }
+    .kicker { font-weight: 700; font-size: 28px; letter-spacing: 0.22em; text-transform: uppercase; color: #d9822b; }
+    .title { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 118px; line-height: 1.02; letter-spacing: -0.02em; color: #fff4e0; }
+    .h2 { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 84px; line-height: 1.05; color: #fff4e0; }
+    .lead { font-size: 34px; line-height: 1.35; color: rgba(255,244,224,0.78); }
+    .bullet { display: flex; align-items: center; font-size: 44px; font-weight: 600; color: #fff4e0; padding: 22px 34px; border-radius: 18px; background: rgba(255,244,224,0.08); border-left: 8px solid #d9822b; width: 1200px; }
+  </style>
+  <div data-hf-id="hf-4473" id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-8s2g" id="s5-bg" class="clip" data-start="0" data-duration="35" data-track-index="0">
+      <div data-hf-id="hf-9sws" class="full" style="background: radial-gradient(circle at 80% 20%, #3a2716 0%, #1d140e 65%);"></div>
+    </div>
+    <div data-hf-id="hf-r781" id="s5-value" class="clip" data-start="0.4" data-duration="19.6" data-track-index="1">
+      <div data-hf-id="hf-5qz5" class="in" style="left:120px; top:300px; width:1680px;">
+        <div data-hf-id="hf-3fge" class="kicker">Valor esperado</div>
+        <div data-hf-id="hf-zl73" class="h2" style="margin-top:20px; margin-bottom:50px;">Control, trazabilidad y seguimiento</div>
+        <div data-hf-id="hf-mxx0" class="bullet v1" style="margin-bottom:22px;">Inventario y mermas registrados en el sistema</div>
+        <div data-hf-id="hf-v4m2" class="bullet v2" style="margin-bottom:22px;">Ventas y encargos con historial consultable</div>
+        <div data-hf-id="hf-g49c" class="bullet v3">Estadísticas para apoyar decisiones</div>
+      </div>
+    </div>
+    <div data-hf-id="hf-mfy9" id="s5-close" class="clip" data-start="20.5" data-duration="14.5" data-track-index="1">
+      <div data-hf-id="hf-rsi5" class="in" style="left:120px; top:340px; width:1680px;">
+        <div data-hf-id="hf-pzqt" class="kicker">Gracias</div>
+        <div data-hf-id="hf-fv04" class="title" style="margin-top:26px;">Panadería El Dorado</div>
+        <div data-hf-id="hf-w9qq" class="lead" style="margin-top:34px;">Sistema de Inventario · Ingeniería de Software</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const fadeIn = (sel, t, d = 0.7, y = 26) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const fadeOut = (sel, t, d = 0.5) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    fadeIn("#s5-value .kicker", 0.4, 0.6);
+    fadeIn("#s5-value .h2", 0.6, 0.7);
+    fadeIn("#s5-value .v1", 1.4, 0.6, 30);
+    fadeIn("#s5-value .v2", 4.0, 0.6, 30);
+    fadeIn("#s5-value .v3", 6.6, 0.6, 30);
+    fadeOut("#s5-value .in", 18.6, 0.8);
+    fadeIn("#s5-close .kicker", 20.5, 0.6);
+    fadeIn("#s5-close .title", 20.8, 0.9);
+    fadeIn("#s5-close .lead", 21.6, 0.7);
+    tl.fromTo("#s5-value .in", { scale: 1 }, { scale: 1.02, duration: 19, ease: "none" }, 0.4);
+    tl.fromTo("#s5-close .in", { scale: 1 }, { scale: 1.02, duration: 15, ease: "none" }, 20.5);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

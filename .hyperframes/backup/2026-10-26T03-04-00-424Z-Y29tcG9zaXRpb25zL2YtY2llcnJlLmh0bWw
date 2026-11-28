@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root {
+      --night:#0B1F2A; --coral:#F26B3A; --gold:#F5B642; --aqua:#2EC4B6; --violet:#7A4FD6; --sky:#8EC9D6; --lime:#D6F26B; --cream:#FFF3DF;
+      position:absolute; inset:0; overflow:hidden; background:var(--night); font-family:"Inter",sans-serif; color:var(--cream);
+    }
+    #f-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 30% 45%, #3A2A22 0%, #0B1F2A 62%); }
+    #f-glow { position:absolute; left:60px; top:130px; width:760px; height:760px; border-radius:50%; background:radial-gradient(circle, rgba(245,182,66,0.45) 0%, rgba(242,107,58,0.18) 45%, rgba(242,107,58,0) 70%); }
+    #f-dots { position:absolute; inset:0; background-image:radial-gradient(rgba(142,201,214,0.16) 2px, transparent 2.3px); background-size:46px 46px; opacity:0.5; }
+    .f-blob { position:absolute; border-radius:50%; }
+    #f-bl1 { left:1380px; top:-300px; width:900px; height:900px; background:rgba(122,79,214,0.12); }
+    #f-bl2 { left:900px; top:700px; width:800px; height:800px; background:rgba(46,196,182,0.10); }
+    #f-logo { position:absolute; left:140px; top:190px; width:560px; height:640px; }
+    #f-logo img { width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 20px 40px rgba(0,0,0,0.45)); }
+    #f-copy { position:absolute; left:790px; top:290px; width:1060px; }
+    .f-kicker { font-weight:700; font-size:32px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+    .f-name { font-family:"Outfit",sans-serif; font-weight:800; font-size:122px; line-height:1.02; letter-spacing:-0.02em; margin-top:12px; }
+    .f-name .accent { color:var(--coral); display:block; }
+    .f-name .w { display:inline-block; opacity:0; }
+    #f-rule { height:7px; width:0px; background:var(--gold); margin-top:34px; border-radius:4px; }
+    .f-val { font-size:38px; color:#E7F1F3; margin-top:26px; opacity:0; }
+    #f-chips { position:absolute; left:790px; top:760px; display:flex; gap:12px; flex-wrap:nowrap; width:1100px; }
+    #f-chips b { padding:10px 20px; border-radius:26px; font-family:"Outfit",sans-serif; font-weight:800; font-size:27px; opacity:0; white-space:nowrap; }
+    .c0 { background:var(--aqua); color:var(--night); } .c1 { background:var(--coral); color:var(--night); } .c2 { background:var(--gold); color:var(--night); }
+    .c3 { background:var(--violet); color:var(--cream); } .c4 { background:var(--sky); color:var(--night); } .c5 { background:var(--lime); color:var(--night); }
+  </style>
+  <div data-hf-id="hf-cbl7" id="root" data-composition-id="f" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-vnm1" id="f-world" class="clip" data-start="0" data-duration="14.9" data-track-index="0">
+      <div data-hf-id="hf-2dwn" id="f-bg"><div data-hf-id="hf-tk1u" id="f-dots"></div><div data-hf-id="hf-f6x2" class="f-blob" id="f-bl1"></div><div data-hf-id="hf-b8t1" class="f-blob" id="f-bl2"></div><div data-hf-id="hf-y2m5" id="f-glow"></div></div>
+      
+      <div style="z-index: 1" data-hf-id="hf-krlw" id="f-copy" data-layout-allow-overflow="">
+        <div data-hf-id="hf-3ww0" class="f-kicker" id="f-kicker">Sistema de Inventario</div>
+        <div data-hf-id="hf-qrqq" class="f-name" id="f-name"><span data-hf-id="hf-9x6r" class="w">Panadería</span><span data-hf-id="hf-srpz" class="accent"><span data-hf-id="hf-nwz5" class="w">El</span> <span data-hf-id="hf-842p" class="w">Dorado</span></span></div>
+        <div data-hf-id="hf-bltw" id="f-rule"></div>
+        <div data-hf-id="hf-v3a4" class="f-val" id="f-val">Control, trazabilidad y seguimiento de la operación</div>
+      </div>
+      <div style="z-index: 2" data-hf-id="hf-4fbn" id="f-chips"><b data-hf-id="hf-f3kj" class="c0">Inventario</b><b data-hf-id="hf-e42e" class="c1">Ventas</b><b data-hf-id="hf-0knc" class="c2">Encargos</b><b data-hf-id="hf-0og8" class="c3">Estadísticas</b><b data-hf-id="hf-54r7" class="c4">Mermas</b><b data-hf-id="hf-yn1i" class="c5">Clientes</b></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f-bl1", { x: 0, y: 0 }, { x: -120, y: 60, duration: 14.9, ease: "none" }, 0);
+    tl.fromTo("#f-bl2", { x: 0, y: 0 }, { x: 120, y: -60, duration: 14.9, ease: "none" }, 0);
+    tl.fromTo("#f-glow", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.2, ease: "power2.out" }, 0.1);
+        tl.fromTo("#f-kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 1.6);
+    tl.fromTo("#f-name .w", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out", stagger: 0.2 }, 2.1);
+    tl.fromTo("#f-rule", { width: 0 }, { width: 660, duration: 1.1, ease: "power3.inOut" }, 3.4);
+    tl.fromTo("#f-val", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 4.0);
+    tl.fromTo("#f-chips b", { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)", stagger: 0.12 }, 4.8);
+    window.__timelines["f"] = tl;
+  </script>
+</template>

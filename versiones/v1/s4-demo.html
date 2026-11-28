@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; font-family: "Inter", sans-serif; color: #fff4e0; }
+    .clip { position: absolute; inset: 0; }
+    .full { position: absolute; inset: 0; }
+    .full img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shade { background: linear-gradient(180deg, rgba(29,20,14,0) 60%, rgba(29,20,14,0.9) 100%); }
+    .caption { position: absolute; left: 90px; bottom: 80px; background: rgba(29,20,14,0.97); padding: 26px 40px; border-radius: 20px; }
+    .cap-title { font-family: "Outfit", sans-serif; font-size: 62px; font-weight: 800; color: #fff4e0; }
+    .cap-sub { font-size: 28px; color: rgba(255,244,224,0.78); margin-top: 8px; }
+    .tag { position: absolute; right: 60px; top: 56px; font-size: 28px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fff4e0; background: rgba(29,20,14,0.97); padding: 12px 20px; border-radius: 12px; }
+  </style>
+  <div data-hf-id="hf-2tvg" id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-st4v" id="s4-tag" class="clip" data-start="0" data-duration="30" data-track-index="4" style="z-index:10">
+      <div data-hf-id="hf-kw2s" class="tag">Demostración · despliegue web</div>
+    </div>
+    <div data-hf-id="hf-o8ns" id="s4-1" class="clip" data-start="0" data-duration="6" data-track-index="1">
+      <div data-hf-id="hf-528n" class="full"><img data-hf-id="hf-2osb" src="assets/capturas/01-panel.png" alt="" /></div>
+      <div data-hf-id="hf-nrx8" class="full shade"></div>
+      <div data-hf-id="hf-gsc6" class="caption"><div data-hf-id="hf-ti7l" class="cap-title">1 · Panel administrativo</div><div data-hf-id="hf-modx" class="cap-sub">Órdenes pendientes, bajo stock y top productos</div></div>
+    </div>
+    <div data-hf-id="hf-m9vm" id="s4-2" class="clip" data-start="6" data-duration="6" data-track-index="2">
+      <div data-hf-id="hf-53tj" class="full"><img data-hf-id="hf-ysq8" src="assets/capturas/stats-junio-ventas.png" alt="" /></div>
+      <div data-hf-id="hf-lslw" class="full shade"></div>
+      <div data-hf-id="hf-0o2i" class="caption"><div data-hf-id="hf-xpx1" class="cap-title">2 · Estadísticas de ventas</div><div data-hf-id="hf-l55l" class="cap-sub">Periodo 01–30 jun 2026 · 57 transacciones</div></div>
+    </div>
+    <div data-hf-id="hf-1gmf" id="s4-3" class="clip" data-start="12" data-duration="6" data-track-index="3">
+      <div data-hf-id="hf-4pii" class="full"><img data-hf-id="hf-iz6k" src="assets/capturas/03-ventas-19junio.png" alt="" /></div>
+      <div data-hf-id="hf-klot" class="full shade"></div>
+      <div data-hf-id="hf-12dj" class="caption"><div data-hf-id="hf-moor" class="cap-title">3 · Ventas registradas</div><div data-hf-id="hf-48uy" class="cap-sub">Historial filtrado por fecha · 19/06/2026</div></div>
+    </div>
+    <div data-hf-id="hf-92ot" id="s4-4" class="clip" data-start="18" data-duration="6" data-track-index="4">
+      <div data-hf-id="hf-4b7h" class="full"><img data-hf-id="hf-uuw1" src="assets/capturas/04-ordenes-enmascarado.png" alt="" /></div>
+      <div data-hf-id="hf-kzzu" class="full shade"></div>
+      <div data-hf-id="hf-5ino" class="caption"><div data-hf-id="hf-e3zi" class="cap-title">4 · Gestión de encargos</div><div data-hf-id="hf-4ebk" class="cap-sub">Órdenes con estado y total · nombres de clientes ocultos</div></div>
+    </div>
+    <div data-hf-id="hf-6v7e" id="s4-5" class="clip" data-start="24" data-duration="6" data-track-index="5">
+      <div data-hf-id="hf-73co" class="full"><img data-hf-id="hf-gs46" src="assets/capturas/05-productos.png" alt="" /></div>
+      <div data-hf-id="hf-mziz" class="full shade"></div>
+      <div data-hf-id="hf-5wyp" class="caption"><div data-hf-id="hf-0l62" class="cap-title">5 · Productos e inventario</div><div data-hf-id="hf-0hor" class="cap-sub">Stock por producto y alta de nuevos productos</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const fadeIn = (sel, t, d = 0.6) => tl.fromTo(sel, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
+    const fadeOut = (sel, t, d = 0.5) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+    [["#s4-1", 0], ["#s4-2", 6], ["#s4-3", 12], ["#s4-4", 18], ["#s4-5", 24]].forEach(([sel, t]) => {
+      tl.fromTo(`${sel} img`, { scale: 1.04 }, { scale: 1, duration: 6, ease: "none" }, t);
+      fadeIn(`${sel} .caption`, t + 0.4);
+      fadeOut(`${sel} .caption`, t + 5.2);
+    });
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

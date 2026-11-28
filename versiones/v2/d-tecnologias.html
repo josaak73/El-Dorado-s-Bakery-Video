@@ -1,0 +1,90 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1d140e; font-family: "Inter", sans-serif; color: #fff4e0; }
+    .clip { position: absolute; inset: 0; }
+    .field { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #2d1f14 0%, #1d140e 70%); }
+    .kicker { font-weight: 700; font-size: 30px; letter-spacing: 0.18em; text-transform: uppercase; color: #d9822b; }
+    .h2 { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 72px; line-height: 1.05; margin-top: 10px; }
+    .tech { position: absolute; width: 480px; height: 230px; padding: 30px 34px; border-radius: 24px; background: rgba(255,244,224,0.08); border: 1px solid rgba(255,244,224,0.24); box-shadow: 0 24px 50px rgba(0,0,0,0.4); }
+    .tech .label { font-size: 28px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d9822b; }
+    .tech .stack { font-family: "Outfit", sans-serif; font-size: 52px; font-weight: 800; margin-top: 12px; line-height: 1.1; }
+    .tech .detail { font-size: 28px; color: rgba(255,244,224,0.85); margin-top: 12px; }
+    .store { position: absolute; left: 720px; top: 600px; width: 480px; height: 110px; border-radius: 20px; background: #1f6f6a; display: flex; align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-weight: 700; font-size: 36px; text-align: center; }
+    svg.links { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    svg.links line, svg.links path { stroke: #d9822b; stroke-width: 4; fill: none; stroke-linecap: round; }
+    .step { position: absolute; top: 860px; width: 360px; height: 150px; border-radius: 20px; background: #1f6f6a; display: flex; flex-direction: column; justify-content: center; padding: 0 26px; opacity: 0; }
+    .step small { font-size: 28px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+    .step b { font-family: "Outfit", sans-serif; font-size: 32px; line-height: 1.1; font-weight: 700; margin-top: 4px; }
+    .arrow { position: absolute; top: 915px; font-size: 56px; color: #d9822b; font-weight: 800; opacity: 0; }
+    .note { position: absolute; left: 120px; top: 1020px; font-size: 28px; color: rgba(255,244,224,0.85); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="d" data-width="1920" data-height="1080">
+    <div id="d-field" class="clip" data-start="0" data-duration="20" data-track-index="0"><div class="field"></div></div>
+    <div id="d-head" class="clip" data-start="0.3" data-duration="19" data-track-index="1">
+      <div style="position:absolute; left:120px; top:70px;">
+        <div class="kicker">Tecnologías verificadas en el código</div>
+        <div class="h2">Tres aplicaciones, una misma API</div>
+      </div>
+    </div>
+    <div id="d-stack" class="clip" data-start="0.8" data-duration="15" data-track-index="2">
+      <div class="tech" id="d-web" style="left:140px; top:280px;">
+        <div class="label">Panel web</div><div class="stack">Astro + Vue</div><div class="detail">TypeScript y TailwindCSS</div>
+      </div>
+      <div class="tech" id="d-api" style="left:720px; top:280px;">
+        <div class="label">Backend</div><div class="stack">C# + Entity Framework</div><div class="detail">API REST para el panel y el POS</div>
+      </div>
+      <div class="tech" id="d-pos" style="left:1300px; top:280px;">
+        <div class="label">Punto de venta</div><div class="stack">Flutter + Dart</div><div class="detail">Cola local y sincronización</div>
+      </div>
+      <div class="store" id="d-db">Base de datos PostgreSQL (Supabase)</div>
+      <svg class="links" viewBox="0 0 1920 1080">
+        <line id="d-l1" x1="620" y1="395" x2="720" y2="395" />
+        <line id="d-l2" x1="1300" y1="395" x2="1200" y2="395" />
+        <line id="d-l3" x1="960" y1="510" x2="960" y2="600" />
+      </svg>
+    </div>
+    <div id="d-trace" class="clip" data-start="14" data-duration="6" data-track-index="3">
+      <div class="step" id="d-s1" style="left:120px;"><small>Requisito</small><b>Funcional</b></div>
+      <div class="arrow" id="d-a1" style="left:490px;">→</div>
+      <div class="step" id="d-s2" style="left:560px;"><small>Caso de uso</small><b>CU-01 a CU-17</b></div>
+      <div class="arrow" id="d-a2" style="left:930px;">→</div>
+      <div class="step" id="d-s3" style="left:1000px;"><small>Diagramas</small><b>Secuencia y actividades</b></div>
+      <div class="arrow" id="d-a3" style="left:1370px;">→</div>
+      <div class="step" id="d-s4" style="left:1440px;"><small>Clases</small><b>Frontera, control, entidad</b></div>
+      <div class="note" id="d-note">Matriz de trazabilidad: cada requisito enlaza casos de uso, diagramas y clases</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Three stack cards enter with depth (scale + offset)
+    tl.fromTo("#d-web", { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 0.8);
+    tl.fromTo("#d-api", { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 2.0);
+    tl.fromTo("#d-pos", { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 3.2);
+    // Connectors are drawn in after the cards land
+    [["#d-l1", 620, 720], ["#d-l2", 1300, 1200], ["#d-l3", 510, 600]].forEach(([id, a, b], i) => {
+      const el = document.querySelector(id);
+      const len = Math.hypot(b - a, i === 2 ? 90 : 0);
+      el.style.strokeDasharray = i === 2 ? 90 : 100 * 2; el.style.strokeDashoffset = i === 2 ? 90 : 200;
+    });
+    tl.to("#d-l1", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 4.4);
+    tl.to("#d-l2", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 4.8);
+    tl.fromTo("#d-db", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 5.4);
+    tl.to("#d-l3", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 5.9);
+    // Traceability row: the chain reads left to right
+    ["d-s1","d-s2","d-s3","d-s4"].forEach((id, i) => {
+      tl.fromTo("#" + id, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 14.6 + i * 0.5);
+    });
+    ["d-a1","d-a2","d-a3"].forEach((id, i) => {
+      tl.fromTo("#" + id, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 15.0 + i * 0.5);
+    });
+    tl.fromTo("#d-note", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 16.2);
+    // Exit
+    tl.to("#d-stack", { opacity: 0, duration: 0.5, ease: "power2.in" }, 13.9);
+    tl.to("#d-head", { opacity: 0, duration: 0.5, ease: "power2.in" }, 13.9);
+    // Gentle float keeps the stack alive while it is read
+    tl.to("#d-web", { y: -8, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 6.0);
+    tl.to("#d-api", { y: -8, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 6.6);
+    tl.to("#d-pos", { y: -8, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 7.2);
+    window.__timelines["d"] = tl;
+  </script>
+</template>
