@@ -8,7 +8,12 @@ A promotional video showcasing the software solution developed for **Panadería 
 ## About the Project 
 **Panadería El Dorado** is a software solution designed to support the daily operations of a bakery.
 
-The project consists of an administration module and a Point of Sales **(POS)** system, aiming to improve inventory management, sales operation and overall business organization.
+The project consists of an administration module and a Point of Sale **(POS)** system, aiming to improve inventory management, sales operation and overall business organization.
+
+<div align="center">
+  <img src="imagenes-sistema/login-vacio.png" width=48%>
+  <img src ="imagenes-sistema/dashboardPOS.png" width=48%>
+</div>
 
 ## Video Preview
 
@@ -37,5 +42,5 @@ Several external resources inspired the visual direction and editing of the vide
 |[German Romero](https://github.com/Romero56)|<img src = "https://github.com/Romero56.png" width = 150px > |
 
 ## References & Credits
-[^1]: https://youtu.be/l3HuAYXyOTo
-[^2]: https://youtu.be/P7Cz2IPe5J8
+[^1]: [Figma Motion Video](https://youtu.be/l3HuAYXyOTo)
+[^2]: [Animation Myth Design 2021](https://youtu.be/P7Cz2IPe5J8)
